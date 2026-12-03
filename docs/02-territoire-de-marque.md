@@ -32,7 +32,7 @@ Pas de référence nommée par la cliente : la comparaison porte sur les trois f
 | Face à | Ce qu'on partage | Ce qui nous distingue |
 |---|---|---|
 | **Profils Behance, Instagram** | Montrer le travail en images, vite | Un espace à elle : sans algorithme, sans distraction, dans l'ordre qu'elle choisit, à une adresse qu'elle peut donner |
-| **Portfolios sur modèle** (Squarespace, Cargo, Adobe Portfolio) | La simplicité, la grille d'images | Une mise en page éditoriale sur mesure, un carrousel et une couleur propres à chaque projet, un site rapide |
+| **Portfolios sur modèle** (Squarespace, Cargo, Adobe Portfolio) | La simplicité, la grille d'images | Une mise en page éditoriale sur mesure, un index des projets et une couleur propre à chaque projet, un site rapide |
 | **Sites de studios et d'agences** | Le niveau de finition | Une échelle humaine : elle parle en son nom, sans discours commercial |
 
 **En une phrase** : la finition d'un studio, la simplicité d'un book, à la première personne.

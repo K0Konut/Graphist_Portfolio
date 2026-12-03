@@ -14,7 +14,7 @@ S'appuie sur le PRD v0.3 (bilingue, Dashility, partage, WCAG AA, Lighthouse ≥ 
 | Adresses FR/EN | **Vue Router 4** | Pages et adresses de l'UX §1 ; liens natifs des composants interceptés par le routeur |
 | Pré-rendu | **vite-ssg** | Une page HTML complète par adresse : titres, descriptions et aperçus lus par les moteurs et les réseaux (UX §8), site lisible sans JavaScript. Déjà utilisé par Portfolio |
 | Balises `<head>` | `@unhead/vue` (fourni avec vite-ssg) | Titre, description, Open Graph, `hreflang` par page |
-| État partagé | **Aucune librairie** | Le seul état commun est le dernier projet vu (retour au carrousel) : une `ref` dans un composable suffit. Pas de Pinia |
+| État partagé | **Aucune librairie** | Le seul état commun est le dernier projet vu (retour à l'accueil) : une `ref` dans un composable suffit. Pas de Pinia |
 | Libellés FR/EN | Dictionnaire typé `src/content/textes.ts` (en place) | ~20 chaînes, ni pluriel ni format : pas de vue-i18n |
 | Contenu | **Dashility**, copié au build | Mandolina publie seule ; le site reste statique |
 | Mesure d'audience | `@dashility/client` | Sans cookies, déjà en place sur Portfolio |
@@ -60,7 +60,7 @@ docker/                           nginx.conf, compose.yml (en place)
 
 - Le routeur est la seule source des chemins : vite-ssg pré-rend la liste qu'il fournit (projets lus dans `content/`).
 - `SiteLayout` reçoit la langue, les liens du menu et l'adresse équivalente dans l'autre langue depuis la route.
-- Défilement remis en haut à chaque page ; le carrousel retrouve le dernier projet vu (`useDernierProjet`).
+- Défilement remis en haut à chaque page ; l'accueil retrouve le dernier projet vu (`useDernierProjet`). Les liens vers une ancre de la page en cours (lien d'évitement) restent au navigateur.
 
 ---
 
@@ -141,7 +141,7 @@ Le cron du serveur est passé de 5 minutes à 1 minute le 18/11/2026 : avec 5 mi
 ## 8. Performance et référencement
 
 - Pages pré-rendues, JavaScript chargé ensuite ; aucune police tierce ; Chivo en `woff2` par sous-ensembles.
-- Images : AVIF/WebP aux tailles utiles, `width`/`height` déclarés, chargement différé hors de l'écran (déjà en place dans le carrousel et la galerie).
+- Images : AVIF/WebP aux tailles utiles, `width`/`height` déclarés, chargement différé hors de l'écran (déjà en place sur l'accueil et dans la galerie).
 - Cache Nginx déjà réglé : fichiers empreintés `immutable`, HTML `no-cache`.
 - Par page : titre, description, `og:title`, `og:description`, `og:image` (couverture du projet, ou du premier projet), `og:locale`, `link rel="alternate" hreflang` FR/EN/x-default, `canonical`. Mentions légales en `noindex`.
 - `sitemap.xml` et `robots.txt` générés au build à partir des routes pré-rendues. Adresse absolue du site lue dans `SITE_URL` (aujourd'hui `https://mandolina.costamask.dev`), pour que le changement de domaine ne demande qu'une variable.
@@ -184,6 +184,6 @@ Une branche, une PR vers `dev` :
 4. `feat/dev/seo_et_partage` : balises par page, `hreflang`, `sitemap.xml`, `robots.txt`, favicon.
 5. `feat/dev/mesure_audience` : `@dashility/client`.
 6. `chore/dev/deploiement_contenu` : Nginx (redirection de `/`, 404 par langue, CSP), `deploiement.yml` (`repository_dispatch`, copie du contenu), secrets.
-7. `test/dev/parcours_e2e` : Playwright (carrousel → projet → précédent / suivant → retour, menu, changement de langue) et axe sur chaque page.
+7. `test/dev/parcours_e2e` : Playwright (accueil → projet → précédent / suivant → retour, header et menu, changement de langue) et axe sur chaque page.
 
 Puis la release (PR `dev` → `main`) à la demande du propriétaire, avec le vrai contenu publié par Mandolina.
