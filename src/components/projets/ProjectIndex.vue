@@ -31,7 +31,9 @@ function clavier(e: KeyboardEvent) {
   if (!pas) return
   e.preventDefault()
   const l = liens()
-  l[Math.min(Math.max(actif.value + pas, 0), l.length - 1)]?.focus()
+  // Depuis le lien focalisé : la souris a pu activer un autre projet entre-temps
+  const i = l.indexOf(e.target as HTMLAnchorElement)
+  l[Math.min(Math.max((i < 0 ? actif.value : i) + pas, 0), l.length - 1)]?.focus()
 }
 
 // Au doigt, pas de survol : le projet montré est celui qui passe en haut de la liste.
