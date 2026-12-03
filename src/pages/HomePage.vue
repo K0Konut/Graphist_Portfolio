@@ -1,22 +1,16 @@
 <script setup lang="ts">
-// Accueil (UX §3) : le carrousel plein écran sous le header, rien d'autre.
-import ProjectCarousel, { type ProjetCarte } from '../components/projets/ProjectCarousel.vue'
+// Accueil (UX §3) : l'index des projets et leur couverture, en plein écran sous l'île, rien d'autre.
+import ProjectIndex, { type ProjetIndex } from '../components/projets/ProjectIndex.vue'
 import { dernierProjet as actif } from '../composables/useDernierProjet'
 import type { Textes } from '../content/textes'
 
-defineProps<{ t: Textes; projets: ProjetCarte[]; aProposHref: string }>()
+defineProps<{ t: Textes; projets: ProjetIndex[]; aProposHref: string }>()
 </script>
 
 <template>
   <h1 class="visuellement-masque">{{ t.titreAccueil }}</h1>
   <div v-if="projets.length" class="accueil">
-    <ProjectCarousel
-      v-model:actif="actif"
-      :projets="projets"
-      :label="t.projets"
-      :voir-label="t.voir"
-      :annonce="t.annonce"
-    />
+    <ProjectIndex v-model:actif="actif" :projets="projets" :label="t.projets" />
   </div>
   <p v-else class="vide">
     {{ t.aucunProjet }} <a :href="aProposHref">{{ t.aPropos }}</a>
