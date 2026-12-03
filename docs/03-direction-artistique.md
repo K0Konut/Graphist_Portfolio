@@ -1,6 +1,6 @@
 # Direction artistique — Mandolina, graphiste
 
-Version 0.4 — 03/12/2026 — **statut : à valider** (v0.4 : accueil « Index et image » et header de costamask.dev, choisis par la cliente sur les maquettes ; v0.3 : île de navigation ; v0.2 : page projet d'après la maquette de la cliente)
+Version 0.5 — 03/12/2026 — **statut : à valider** (v0.5 : page projet « Colonne fixe », choisie par la cliente ; v0.4 : accueil « Index et image » et header de costamask.dev, choisis par la cliente sur les maquettes ; v0.3 : île de navigation ; v0.2 : page projet d'après la maquette de la cliente)
 
 S'appuie sur le PRD v0.4 (index des projets, aplat coloré par projet au survol, WCAG 2.2 AA) et le territoire de marque v0.1 (retenue, clarté, soin du détail ; « le site s'efface derrière les images »). Planche de tendance : `docs/06-maquettes/moodboard.html`.
 
@@ -70,7 +70,7 @@ Saisis dans Dashility (champ texte `RRGGBB`, avec ou sans `#`, PRD §7). Couleur
 | Scénographie de diplôme | `#B9EFED` | noir | 16,6:1 |
 | Jenlain | `#FFC885` | noir | 13,9:1 |
 
-**Aplats opaques** : dans l'index de l'accueil comme dans le bandeau de la page projet, l'aplat est posé sur du blanc, jamais sur une image ; c'est la colonne « aplat plein » qui compte, au-dessus de 4,5:1 pour les 17 projets (vérifié par les tests d'accessibilité). Le calque à 85 % de la maquette, posé sur l'image, a disparu avec le carrousel.
+**Aplats opaques** : dans l'index de l'accueil comme dans la colonne de la page projet, l'aplat est posé sur du blanc, jamais sur une image ; c'est la colonne « aplat plein » qui compte, au-dessus de 4,5:1 pour les 17 projets (vérifié par les tests d'accessibilité). Le calque à 85 % de la maquette, posé sur l'image, a disparu avec le carrousel.
 
 ---
 
@@ -82,7 +82,9 @@ Chivo est une grotesque au dessin ferme, avec des graisses très lourdes : c'est
 
 | Rôle | Graisse | Taille | Interligne |
 |---|---|---|---|
-| Titre de projet (page projet) | 800 | `clamp(2.5rem, 6vw, 4.5rem)` | 1,05 |
+| Titre de projet (colonne de la page projet) | 800 | `clamp(2rem, 3.4vw, 3rem)` | 1,05 |
+| Accroche (page projet) | 700 | 1,25rem | 1,15 |
+| Titre de page (À propos, mentions) | 800 | `clamp(2.5rem, 6vw, 4.5rem)` | 1,05 |
 | Nom du projet (index de l'accueil) | 700 | `clamp(1.125rem, 1.7vw, 1.375rem)` | 1,2 |
 | Discipline (index de l'accueil) | 400, opacité 70 % | 0,875rem | — |
 | Intertitre (À propos, mentions) | 700 | 1,5rem | 1,2 |
@@ -127,15 +129,15 @@ Mobile — accueil
 └───────────────────────┘
 ```
 
-- **Grille** : marges latérales de 24 px (mobile) à 48 px (ordinateur) pour l'accueil et les pages de texte ; les images de la page projet sont dans la largeur de contenu.
+- **Grille** : marges latérales de 24 px (mobile) à 48 px (ordinateur) pour l'accueil, les pages de texte et les deux colonnes de la page projet.
 - **Coins** : aucun arrondi, sauf les coins du bas du header (28 px) et le bouton « Menu » en pilule. **Ombres** : aucune. **Bordures** : aucune, sauf les soulignements, le contour du bouton « Menu » et le contour de focus.
-- **Page projet** (maquette de la cliente, 17/11/2026) :
-  - **bandeau** pleine largeur à la couleur du projet, titre « Client — Discipline » centré en 800, couleur du texte donnée par `aplat()` (noir, ou blanc sur le gris), comme les aplats de l'index ;
-  - **fond de page** teinté : la couleur du projet très diluée dans le blanc (environ 6 %), pour que la page « appartienne » au projet sans gêner la lecture ;
-  - **largeur de contenu** centrée (environ 1100 px au plus) pour le texte et la galerie ; marges latérales `--marge` sur mobile ;
-  - **présentation** sur deux colonnes alignées à gauche sur ordinateur (pas de justification), une sur mobile ;
-  - **galerie en mosaïque** : grille de six colonnes, chaque image en pleine largeur (6), moitié (3) ou tiers (2) ; images recadrées à la hauteur de leur rangée ; 8 px entre les images ;
-  - liens projet précédent / suivant en bas.
+- **Page projet « Colonne fixe »** (choix de la cliente parmi dix maquettes, 03/12/2026 ; remplace le bandeau et la mosaïque du 17/11/2026) :
+  - à gauche, une **colonne à l'aplat du projet** (36 % de la largeur, 340 px au moins), qui **reste en place** pendant que la page défile ; texte noir ou blanc selon `aplat()` ;
+  - dans la colonne, de haut en bas : titre « Client — Discipline » en 800, accroche en 700, présentation (intertitres à la taille du texte), et en bas la **fiche** sur deux colonnes : client, discipline, année, livrables (libellés en 400, valeurs en 700, en petit) ;
+  - si le texte dépasse la hauteur de l'écran, la colonne défile seule ;
+  - à droite, les **images une par une**, entières, jamais plus hautes que l'écran sous le header, 8 px entre elles ; puis projet précédent / suivant ;
+  - pas de fond teinté : la couleur du projet vit dans la colonne ;
+  - sur mobile (700 px et moins), la colonne passe au-dessus, en pleine largeur, et les images suivent en dessous.
 - **Accueil « Index et image »** (choix de la cliente, 03/12/2026) :
   - à gauche, la **liste des projets** : nom en 700, discipline en petit dans une colonne qui commence toujours au même endroit (la colonne des noms fait 18rem) ; le projet survolé ou focalisé est posé sur son **aplat**, texte noir ou blanc selon `aplat()` ;
   - à droite, la **couverture** du projet actif, entière (`object-fit: contain`), dans l'espace laissé par le header ; elle change en fondu ;
@@ -144,7 +146,7 @@ Mobile — accueil
   - **Barre noire suspendue au bord haut**, 60 px de haut, 1240 px de large au plus, centrée, coins du bas arrondis (28 px), **par-dessus le contenu**.
   - Sur ordinateur : logotype blanc à gauche (lien vers l'accueil), puis à droite Projets, À propos, Mentions légales et FR / EN ; un trait blanc souligne la page en cours.
   - Sur mobile (767 px et moins) : logotype et bouton « Menu » en pilule ; le menu s'ouvre en **plein écran noir**, liens en très grand (3,25rem, 800), langues en bas.
-  - Le contenu qui commence en haut (accueil, bandeau de la page projet, pages de texte) laisse un dégagement de 84 px (`--degagement`).
+  - Le contenu qui commence en haut (accueil, page projet, pages de texte) laisse un dégagement de 84 px (`--degagement`).
 
 ---
 

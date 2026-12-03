@@ -1,6 +1,6 @@
 # Design system — Mandolina, graphiste
 
-Version 0.3 — 03/12/2026 — **statut : à valider** (v0.3 : `ProjectIndex` remplace le carrousel et la carte, header de costamask.dev à la place de l'île ; v0.2 : carrousel)
+Version 0.4 — 03/12/2026 — **statut : à valider** (v0.4 : tokens de la page projet « Colonne fixe » ; v0.3 : `ProjectIndex` remplace le carrousel et la carte, header de costamask.dev à la place de l'île ; v0.2 : carrousel)
 
 S'appuie sur la DA v0.4 (« Aplats » : tokens de couleur, typographie, motion, index et header) et l'architecture UX v0.4 (pages, index, états). Vitrine : `npm run dev`, puis `/design-system.html` (développement seulement, absente du build).
 
@@ -21,12 +21,12 @@ S'appuie sur la DA v0.4 (« Aplats » : tokens de couleur, typographie, motion, 
 |---|---|---|
 | Couleurs | `--blanc`, `--noir`, `--gris`, `--gris-sur-noir` ; l'aplat de chaque projet et son texte viennent de `aplat()` (seule source du gris par défaut) | DA §3, UX §7 |
 | Police et graisses | `--police` (Chivo Variable), `--graisse-texte` 400, `--graisse-intertitre` 700, `--graisse-titre` 800 | DA §4 |
-| Tailles | `--taille-legende`, `--taille-texte`, `--taille-intertitre`, `--taille-lien-menu`, `--taille-titre-projet`, `--taille-titre-bandeau` | DA §4 |
+| Tailles | `--taille-legende`, `--taille-texte`, `--taille-intertitre`, `--taille-lien-menu`, `--taille-titre-projet` (pages de texte), `--taille-titre-colonne` et `--taille-accroche` (page projet) | DA §4 |
 | Interlignes | `--interligne-serre`, `--interligne-titre`, `--interligne-legende`, `--interligne-texte` | DA §4 |
 | Texte | `--mesure` (65ch), `--soulignement` (2 px), `--soulignement-decalage` (0,2em) | DA §4 |
 | Espacements | `--espace-1` à `--espace-6` (4 → 96 px), `--marge`, `--gouttiere` (header) | DA §5 |
 | Header | `--entete-hauteur` (60 px), `--entete-largeur` (1240 px), `--entete-rayon` (28 px), `--entete-logo`, `--degagement` (header + 24 px, pour le contenu qui commence en haut) | DA §5 |
-| Mise en page | `--hauteur-logo`, `--largeur-contenu`, `--teinte-fond`, `--contour-focus` | DA §5 |
+| Mise en page | `--hauteur-logo`, `--largeur-colonne` (36 %) et `--largeur-colonne-min` (340 px) pour la colonne de la page projet, `--contour-focus` | DA §5 |
 | Mouvement | `--duree-rapide` / `-standard` / `-lente`, `--ease-signature`, `--ease-sortie`, `--ease-trace` | DA §7 |
 
 **Police** : Chivo variable (version 2022, licence OFL) par `@fontsource-variable/chivo`, importée dans `base.css` ; le navigateur ne télécharge que les sous-ensembles utiles (latin, latin étendu). Pas d'appel à Google Fonts.
@@ -49,7 +49,7 @@ Remise à zéro, police et couleurs du `body`, liens soulignés au trait des tok
 | `ProjectIndex` | projets | accueil | fait |
 | `ProjectImage` | projets | accueil (dans l'index), projet | fait |
 | `ProjectPager` | projets | projet | fait |
-| `aplat()` | utils | index, bandeau | fait, testé |
+| `aplat()` | utils | index, colonne de la page projet | fait, testé |
 
 Pas de composant pour le texte riche ni pour les titres de page : une classe ou les tokens suffisent.
 
@@ -61,7 +61,7 @@ Pas de composant pour le texte riche ni pour les titres de page : une classe ou 
 
 Règle de la DA §3, testée sur les 17 couleurs de la cliente (`tests/unit/aplat.test.ts`).
 - Entrée : la valeur saisie dans Dashility. Une valeur qui n'est pas `RRGGBB` (avec ou sans `#`) donne `#727272`.
-- Sortie : `couleur`, `texte` (noir ou blanc, le plus contrasté), `opacite` (0,85, ou 1 si le pire cas passe sous 4,5:1). L'opacité servait au calque du carrousel ; l'index et le bandeau posent l'aplat opaque et ne l'utilisent plus.
+- Sortie : `couleur`, `texte` (noir ou blanc, le plus contrasté), `opacite` (0,85, ou 1 si le pire cas passe sous 4,5:1). L'opacité servait au calque du carrousel ; l'index et la colonne de la page projet posent l'aplat opaque et ne l'utilisent plus.
 
 ### `SiteLogo`
 
