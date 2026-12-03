@@ -103,7 +103,7 @@ function defiler() {
   list-style: none;
   margin: 0;
   overflow-y: auto;
-  padding: var(--degagement-ile) var(--marge) var(--espace-5);
+  padding: var(--degagement) var(--marge) var(--espace-5);
   scrollbar-width: thin;
 }
 
@@ -148,10 +148,10 @@ function defiler() {
   overflow: hidden;
 }
 
-/* La couverture entière, sans recadrage, dans l'espace laissé par l'île */
+/* La couverture entière, sans recadrage, dans l'espace laissé par le header */
 .couverture {
   position: absolute;
-  inset: var(--degagement-ile) var(--marge) var(--marge);
+  inset: var(--degagement) var(--marge) var(--marge);
   opacity: 0;
   transition: opacity var(--duree-standard) var(--ease-signature);
 }
@@ -183,7 +183,7 @@ function defiler() {
   }
 
   .couverture {
-    inset: var(--degagement-ile) var(--marge) 0;
+    inset: var(--degagement) var(--marge) 0;
   }
 
   .liste {

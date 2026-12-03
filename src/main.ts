@@ -32,6 +32,7 @@ export const createApp = ViteSSG(
       if (!lien || lien.target || lien.hasAttribute('download') || lien.origin !== location.origin)
         return
       if (!/^\/(fr|en)(\/|$)/.test(lien.pathname)) return
+      if (lien.pathname === location.pathname && lien.hash) return // lien d'évitement : le navigateur déplace le focus
       e.preventDefault()
       router.push(lien.pathname + lien.search + lien.hash)
     })
