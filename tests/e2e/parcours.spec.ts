@@ -95,12 +95,14 @@ test('sur mobile, le menu plein écran garde le focus, se ferme avec Échap et c
 })
 
 test('le lien d’évitement mène au contenu', async ({ page }) => {
-  await page.goto('/fr/a-propos')
+  // Barre oblique finale : la page pré-rendue, comme en production (sans elle, vite preview sert la coquille vide).
+  // Tab tombe sur le lien pré-rendu ; l'hydratation doit le garder, sinon le focus est perdu
+  await page.goto('/fr/a-propos/')
   await page.keyboard.press('Tab')
   const evitement = page.getByRole('link', { name: 'Aller au contenu' })
   await expect(evitement).toBeFocused()
   await page.keyboard.press('Enter')
-  await expect(page).toHaveURL('/fr/a-propos#contenu')
+  await expect(page).toHaveURL('/fr/a-propos/#contenu')
   await page.keyboard.press('Tab')
   await expect(page.locator('#contenu :focus')).toHaveCount(1)
 })
@@ -121,33 +123,34 @@ test('sur mobile, le projet montré est celui qui passe en haut de la liste', as
   await expect(actif(page)).toHaveAttribute('href', '/fr/projets/lutece-logo')
   await page.locator('.liste').evaluate((el) => {
     const pswc = el.querySelector<HTMLElement>('a[href="/fr/projets/pswc"]')!
-    el.scrollTop = pswc.offsetTop - el.offsetTop
+    el.scrollTop = pswc.offsetTop // la liste est le repère des offsetTop de ses liens
   })
   await expect(actif(page)).toHaveAttribute('href', '/fr/projets/pswc')
 })
 
-test('la mosaïque aligne les images de chaque rangée sur une même hauteur', async ({ page }) => {
+test('page projet : la colonne de texte reste en place pendant que les images défilent', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'une seule colonne sur mobile')
   await page.goto('/fr/projets/jenlain')
-  const hauteurs = await page
-    .locator('.rangee')
-    .evaluateAll((rangees) =>
-      rangees.map((r) =>
-        [...r.querySelectorAll('.image')].map((i) => Math.round(i.getBoundingClientRect().height)),
-      ),
-    )
-  // Contenu de démonstration : 1, 1, 2 et 3 images
-  expect(hauteurs.map((r) => r.length)).toEqual([1, 1, 2, 3])
-  for (const rangee of hauteurs) expect(new Set(rangee).size).toBe(1)
+  const colonne = page.locator('.colonne')
+  await page.evaluate(() => scrollTo(0, 1500))
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(500)
+  expect((await colonne.boundingBox())!.y).toBe(0)
+  await expect(page.locator('.galerie .image')).toHaveCount(3)
 })
 
-test('une rangée incomplète garde la largeur choisie : une moitié seule, deux tiers', async ({
+test('page projet : la fiche montre l’année et les livrables, et s’en passe s’ils sont vides', async ({
   page,
 }) => {
+  await page.goto('/fr/projets/jenlain')
+  await expect(page.locator('.accroche')).toBeVisible()
+  await expect(page.locator('.fiche')).toContainText('Année2022')
+  await expect(page.locator('.fiche dd')).toHaveCount(2 + 1 + 3)
+
+  // PSWC n'a ni accroche, ni année, ni livrables dans le contenu de démonstration
   await page.goto('/fr/projets/pswc')
-  const largeurs = await page
-    .locator('.rangee')
-    .evaluateAll((rangees) => rangees.map((r) => r.getBoundingClientRect().width))
-  const [pleine, moitie, tiers] = largeurs as [number, number, number]
-  expect(moitie / pleine).toBeCloseTo(0.5, 1)
-  expect(tiers / pleine).toBeCloseTo(2 / 3, 1)
+  await expect(page.locator('.accroche')).toHaveCount(0)
+  await expect(page.locator('.fiche dt')).toHaveText(['Client', 'Discipline'])
 })

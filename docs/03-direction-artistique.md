@@ -1,33 +1,33 @@
 # Direction artistique — Mandolina, graphiste
 
-Version 0.3 — 18/11/2026 — **statut : à valider** (v0.3 : l'île de navigation remplace le header et le menu plein écran ; v0.2 : page projet d'après la maquette de la cliente)
+Version 0.5 — 03/12/2026 — **statut : à valider** (v0.5 : page projet « Colonne fixe », choisie par la cliente ; v0.4 : accueil « Index et image » et header de costamask.dev, choisis par la cliente sur les maquettes ; v0.3 : île de navigation ; v0.2 : page projet d'après la maquette de la cliente)
 
-S'appuie sur le PRD v0.2 (carrousel à carte centrale, survol coloré par projet, WCAG 2.2 AA) et le territoire de marque v0.1 (retenue, clarté, soin du détail ; « le site s'efface derrière les images »). Planche de tendance : `docs/06-maquettes/moodboard.html`.
+S'appuie sur le PRD v0.4 (index des projets, aplat coloré par projet au survol, WCAG 2.2 AA) et le territoire de marque v0.1 (retenue, clarté, soin du détail ; « le site s'efface derrière les images »). Planche de tendance : `docs/06-maquettes/moodboard.html`.
 
 ---
 
 ## 1. Direction : « Aplats »
 
-Un book éditorial en noir et blanc, où **chaque projet apporte son propre aplat de couleur**. Le site n'a pas de couleur à lui : le blanc du papier, le noir de l'encre et le logotype. La couleur n'arrive qu'avec le travail de Mandolina, au survol d'un projet, comme un aplat posé sur l'image.
+Un book éditorial en noir et blanc, où **chaque projet apporte son propre aplat de couleur**. Le site n'a pas de couleur à lui : le blanc du papier, le noir de l'encre et le logotype. La couleur n'arrive qu'avec le travail de Mandolina, au survol d'un projet, comme un aplat posé sous son nom.
 
 Pourquoi : c'est la traduction directe de la retenue et de la promesse du territoire (« chaque projet, en grand, à sa juste place »), et c'est ce que montre la maquette de la cliente.
 
-**Le moment mémorable** (un seul) : l'aplat de couleur qui recouvre l'image au survol, avec la discipline et le client. Tout le reste est silencieux.
+**Le moment mémorable** (un seul) : sur l'accueil, l'aplat du projet survolé qui balaie sa ligne dans l'index, pendant que sa couverture apparaît à côté. Tout le reste est silencieux.
 
 ---
 
 ## 2. Référence visuelle
 
 Une seule, fournie par la cliente : sa maquette de l'accueil (header blanc, logotype « MANDOLINA » à gauche, menu à droite ; projets pleine hauteur bord à bord ; calque coloré semi-transparent avec titre souligné et sous-titre). On en retient :
-- le **header blanc** et le **logotype noir**, qui sont les seuls éléments de marque permanents ;
-- les **images bord à bord**, sans marge, sans coin arrondi, sans ombre ;
-- le **calque semi-transparent** qui laisse deviner l'image ;
-- la **hiérarchie du calque** : discipline en gras soulignée, client en dessous, en petit.
+- le **logotype**, seul élément de marque permanent ;
+- les **images sans coin arrondi ni ombre** ;
+- l'**aplat de couleur propre à chaque projet**, qui passe du calque posé sur l'image (maquette) à la ligne du projet dans l'index de l'accueil.
 
 Écarts assumés avec la maquette :
-- **Carrousel à carte centrale** (PRD) au lieu de trois colonnes égales : la carte du centre est plus large.
+- **Index et image** au lieu de trois colonnes égales : la liste des projets à gauche, la couverture du projet survolé à droite (choix de la cliente parmi dix maquettes, 03/12/2026). Il a remplacé le carrousel à carte centrale des versions précédentes.
+- **Header noir de costamask.dev** au lieu du header blanc (choix de la cliente, 03/12/2026).
 - **Texte noir sur les aplats** (blanc seulement sur le gris) au lieu du blanc de la maquette, illisible sur les couleurs claires (contraste 1,9:1 sur le bleu de Lutèce).
-- **Pas de bouton « Voir le projet »** : toute la carte est le lien (choix du 17/11/2026).
+- **Pas de bouton « Voir le projet »** : toute la ligne du projet est le lien (choix du 17/11/2026).
 
 ---
 
@@ -37,9 +37,9 @@ Une seule, fournie par la cliente : sa maquette de l'accueil (header blanc, logo
 
 | Jeton | Valeur | Rôle | Contraste |
 |---|---|---|---|
-| `--blanc` | `#FFFFFF` | Fond de toutes les pages ; logotype et liens dans l'île | 21:1 sur noir |
-| `--noir` | `#000000` | Texte, fond de l'île, focus | 21:1 sur blanc |
-| `--gris-sur-noir` | `#8C8C8C` | Langue non sélectionnée dans l'île | 6:1 sur noir |
+| `--blanc` | `#FFFFFF` | Fond de toutes les pages ; logotype et liens dans le header | 21:1 sur noir |
+| `--noir` | `#000000` | Texte, fond du header et du menu, focus | 21:1 sur blanc |
+| `--gris-sur-noir` | `#8C8C8C` | Langue non sélectionnée dans le menu, « / » entre les langues | 6:1 sur noir |
 | `--gris` | `#595959` | Texte secondaire (légendes, mentions) | 7:1 sur blanc |
 
 Noir pur, comme le logotype de la maquette : pas de noir teinté.
@@ -70,7 +70,7 @@ Saisis dans Dashility (champ texte `RRGGBB`, avec ou sans `#`, PRD §7). Couleur
 | Scénographie de diplôme | `#B9EFED` | noir | 16,6:1 |
 | Jenlain | `#FFC885` | noir | 13,9:1 |
 
-**Opacité du calque : 85 %**, comme la maquette. Vérifié dans le pire cas (image toute noire ou toute blanche sous le calque) : le texte reste au-dessus de 4,5:1 pour toutes les couleurs **sauf `#727272`** (3,6:1). Règle : si le pire cas passe sous 4,5:1, le calque devient **opaque** pour ce projet. Même calcul au build que pour la couleur du texte.
+**Aplats opaques** : dans l'index de l'accueil comme dans la colonne de la page projet, l'aplat est posé sur du blanc, jamais sur une image ; c'est la colonne « aplat plein » qui compte, au-dessus de 4,5:1 pour les 17 projets (vérifié par les tests d'accessibilité). Le calque à 85 % de la maquette, posé sur l'image, a disparu avec le carrousel.
 
 ---
 
@@ -82,16 +82,19 @@ Chivo est une grotesque au dessin ferme, avec des graisses très lourdes : c'est
 
 | Rôle | Graisse | Taille | Interligne |
 |---|---|---|---|
-| Titre de projet (page projet) | 800 | `clamp(2.5rem, 6vw, 4.5rem)` | 1,05 |
-| Titre du calque (discipline) | 800, souligné | `clamp(1.25rem, 1.6vw, 1.5rem)` | 1,15 |
-| Sous-titre du calque (client) | 400 | 0,875rem | 1,3 |
+| Titre de projet (colonne de la page projet) | 800 | `clamp(2rem, 3.4vw, 3rem)` | 1,05 |
+| Accroche (page projet) | 700 | 1,25rem | 1,15 |
+| Titre de page (À propos, mentions) | 800 | `clamp(2.5rem, 6vw, 4.5rem)` | 1,05 |
+| Nom du projet (index de l'accueil) | 700 | `clamp(1.125rem, 1.7vw, 1.375rem)` | 1,2 |
+| Discipline (index de l'accueil) | 400, opacité 70 % | 0,875rem | — |
 | Intertitre (À propos, mentions) | 700 | 1,5rem | 1,2 |
 | Texte courant | 400 | 1,0625rem (17 px) | 1,55 |
 | Légende, mentions | 400 | 0,875rem | 1,4 |
-| Liens de l'île | 700 | 1,25rem | 1,2 |
+| Liens du header | 500 | 1rem | — |
+| Liens du menu plein écran (mobile) | 800 | 3,25rem | 1 |
 
 - Échelle de rapport 1,25 autour de 17 px, avec les titres en `clamp()` pour suivre l'écran.
-- **Soulignement** du titre de calque : 2 px d'épaisseur, décalé de 0,2em, comme la maquette. C'est le seul ornement typographique du site.
+- **Soulignement** : 2 px d'épaisseur. Sous le lien du header de la page en cours ou survolé (trait qui se déroule de gauche à droite), et sous les liens du texte courant. C'est le seul ornement typographique du site.
 - Texte en casse normale partout (pas de libellés en capitales). Seul le logotype est en capitales, et c'est un dessin, pas du texte.
 - Lignes de texte courant limitées à 65 caractères (page projet, À propos).
 - Texte aligné à gauche partout.
@@ -104,47 +107,53 @@ Chivo est une grotesque au dessin ferme, avec des graisses très lourdes : c'est
 
 ```
 Ordinateur — accueil
-┌─────────────────────────────────────────────────────┐
-│ MANDOLINA                                       ≡   │  header blanc, ~96 px
-├──────────┬───────────────────────────┬──────────────┤
-│          │                           │              │
-│  voisine │      carte centrale       │   voisine    │  hauteur : écran − header
-│  ~22 %   │          ~56 %            │    ~22 %     │  bord à bord, sans espace
-│          │                           │              │
-└──────────┴───────────────────────────┴──────────────┘
+      ┌───────────────────────────────────────────┐
+      │ MANDOLINA     Projets  À propos  Mentions  FR / EN │  header noir suspendu, 60 px,
+      └───────────────────────────────────────────┘  coins du bas arrondis
+┌────────────────────────┬────────────────────────────┐
+│▓Lutèce — Logo  Identité▓│                            │
+│ PSWC           Identité │   couverture du projet     │  liste ~2/5, image ~3/5
+│ FR Skates — …  Communic.│   survolé, entière         │  hauteur : écran
+│ …                       │                            │
+└────────────────────────┴────────────────────────────┘
 
 Mobile — accueil
 ┌───────────────────────┐
-│ MANDOLINA          ≡  │
-├──┬─────────────────┬──┤
-│  │                 │  │  carte centrale ~80 %,
-│v │  carte centrale │ v│  voisines qui dépassent ~10 %
-│  │  (calque visible│  │
-│  │   en permanence)│  │
-└──┴─────────────────┴──┘
+│ MANDOLINA    [≡ Menu] │
+├───────────────────────┤
+│  couverture du projet │  ~46 % de la hauteur
+├───────────────────────┤
+│▓Lutèce — Logo▓▓▓▓▓▓▓▓▓│  le projet montré est celui
+│ PSWC                  │  qui passe en haut de la liste
+│ …                     │
+└───────────────────────┘
 ```
 
-- **Grille** : marges latérales de 24 px (mobile) à 48 px (ordinateur) pour le header et les pages de texte ; le carrousel et les images sont bord à bord.
-- **Coins** : aucun arrondi. **Ombres** : aucune. **Bordures** : aucune, sauf le soulignement du titre de calque et le contour de focus.
-- **Page projet** (maquette de la cliente, 17/11/2026) :
-  - **bandeau** pleine largeur à la couleur du projet, titre « Client — Discipline » centré en 800, couleur du texte donnée par `aplat()` (noir, ou blanc sur le gris), comme les calques ;
-  - **fond de page** teinté : la couleur du projet très diluée dans le blanc (environ 6 %), pour que la page « appartienne » au projet sans gêner la lecture ;
-  - **largeur de contenu** centrée (environ 1100 px au plus) pour le texte et la galerie ; marges latérales `--marge` sur mobile ;
-  - **présentation** sur deux colonnes alignées à gauche sur ordinateur (pas de justification), une sur mobile ;
-  - **galerie en mosaïque** : grille de six colonnes, chaque image en pleine largeur (6), moitié (3) ou tiers (2) ; images recadrées à la hauteur de leur rangée ; 8 px entre les images ;
-  - liens projet précédent / suivant en bas.
-- **Île de navigation** (choix du propriétaire, 18/11/2026, sur le modèle de la Dynamic Island) : remplace le header pleine largeur et le menu plein écran.
-  - Encoche **noire rattachée au bord haut de l'écran**, au centre, **par-dessus le contenu** : l'accueil prend toute la hauteur de l'écran. Coins du bas arrondis ; de part et d'autre, une épaule concave de 20 px la raccorde au bord haut (dessin du propriétaire, 18/11/2026).
-  - Fermée : le logotype en blanc (lien vers l'accueil) et un bouton « ••• ». Environ 216 × 48 px.
-  - Ouverte : l'île **s'agrandit** (environ 300 px de large, coins de 24 px) et montre À propos, Mentions légales et FR / EN en blanc ; « ••• » devient « × ».
-  - Le contenu qui commence en haut (bandeau de la page projet, pages de texte, texte du calque de la carte centrale) laisse un dégagement d'environ 72 px pour ne pas passer sous l'île.
+- **Grille** : marges latérales de 24 px (mobile) à 48 px (ordinateur) pour l'accueil, les pages de texte et les deux colonnes de la page projet.
+- **Coins** : aucun arrondi, sauf les coins du bas du header (28 px) et le bouton « Menu » en pilule. **Ombres** : aucune. **Bordures** : aucune, sauf les soulignements, le contour du bouton « Menu » et le contour de focus.
+- **Page projet « Colonne fixe »** (choix de la cliente parmi dix maquettes, 03/12/2026 ; remplace le bandeau et la mosaïque du 17/11/2026) :
+  - à gauche, une **colonne à l'aplat du projet** (36 % de la largeur, 340 px au moins), qui **reste en place** pendant que la page défile ; texte noir ou blanc selon `aplat()` ;
+  - dans la colonne, de haut en bas : titre « Client — Discipline » en 800, accroche en 700, présentation (intertitres à la taille du texte), et en bas la **fiche** sur deux colonnes : client, discipline, année, livrables (libellés en 400, valeurs en 700, en petit) ;
+  - si le texte dépasse la hauteur de l'écran, la colonne défile seule ;
+  - à droite, les **images une par une**, entières, jamais plus hautes que l'écran sous le header, 8 px entre elles ; puis projet précédent / suivant ;
+  - pas de fond teinté : la couleur du projet vit dans la colonne ;
+  - sur mobile (700 px et moins), la colonne passe au-dessus, en pleine largeur, et les images suivent en dessous.
+- **Accueil « Index et image »** (choix de la cliente, 03/12/2026) :
+  - à gauche, la **liste des projets** : nom en 700, discipline en petit dans une colonne qui commence toujours au même endroit (la colonne des noms fait 18rem) ; le projet survolé ou focalisé est posé sur son **aplat**, texte noir ou blanc selon `aplat()` ;
+  - à droite, la **couverture** du projet actif, entière (`object-fit: contain`), dans l'espace laissé par le header ; elle change en fondu ;
+  - sur mobile, la couverture passe au-dessus (environ 46 % de la hauteur), la liste en dessous, sans les disciplines.
+- **Header** (repris de costamask.dev, choix de la cliente, 03/12/2026) : remplace l'île de navigation du 18/11/2026.
+  - **Barre noire suspendue au bord haut**, 60 px de haut, 1240 px de large au plus, centrée, coins du bas arrondis (28 px), **par-dessus le contenu**.
+  - Sur ordinateur : logotype blanc à gauche (lien vers l'accueil), puis à droite Projets, À propos, Mentions légales et FR / EN ; un trait blanc souligne la page en cours.
+  - Sur mobile (767 px et moins) : logotype et bouton « Menu » en pilule ; le menu s'ouvre en **plein écran noir**, liens en très grand (3,25rem, 800), langues en bas.
+  - Le contenu qui commence en haut (accueil, page projet, pages de texte) laisse un dégagement de 84 px (`--degagement`).
 
 ---
 
 ## 6. Imagerie et icônes
 
-- **Images** : celles des projets, telles que fournies, recadrées en `object-fit: cover` dans les cartes, entières sur la page projet. Aucun filtre, aucun effet (pas de zoom au survol, pas de noir et blanc).
-- **Icônes** : quatre, dessinées en SVG au trait épais : plus (« ••• »), fermer, flèches précédent / suivant. Couleur héritée (blanc dans l'île, noir ailleurs).
+- **Images** : celles des projets, telles que fournies, entières sur l'accueil comme sur la page projet. Aucun filtre, aucun effet (pas de zoom au survol, pas de noir et blanc).
+- **Icônes** : flèches précédent / suivant, dessinées en SVG au trait épais (page projet), et les trois traits du bouton « Menu ». Couleur héritée.
 
 ---
 
@@ -154,25 +163,24 @@ Mobile — accueil
 
 | Jeton | Valeur | Usage |
 |---|---|---|
-| `--duree-rapide` | 150 ms | Disparition du calque, changement de focus |
-| `--duree-standard` | 250 ms | Apparition du calque |
-| `--duree-lente` | 500 ms | Recentrage du carrousel, ouverture de l'île |
+| `--duree-rapide` | 150 ms | Aplat qui quitte un projet, changement de focus |
+| `--duree-standard` | 250 ms | Aplat qui arrive sur un projet, fondu de la couverture, trait sous les liens du header |
+| `--duree-lente` | 500 ms | Ouverture du menu plein écran |
 | `--ease-signature` | `cubic-bezier(0.2, 0, 0, 1)` | 80 % des mouvements : départ net, arrivée douce |
-| `--ease-sortie` | `cubic-bezier(0.3, 0, 1, 1)` | Disparitions (calque, fermeture de l'île) |
+| `--ease-sortie` | `cubic-bezier(0.3, 0, 1, 1)` | Disparitions (aplat qui quitte un projet) |
+| `--ease-trace` | `cubic-bezier(0.22, 1, 0.36, 1)` | Trait sous les liens du header |
 
 **Ce qui s'anime**
-- **Calque de survol** (le moment mémorable) : l'aplat apparaît en opacité (250 ms) ; le titre puis le client montent de 8 px, décalés de 40 ms. Il disparaît plus vite qu'il n'apparaît (150 ms).
-- **Carrousel** : la carte choisie glisse au centre et s'élargit, ses voisines se resserrent (500 ms, `--ease-signature`), par transformations (`transform`) pour rester fluide.
-- **Île** : elle s'élargit et s'allonge en douceur (500 ms, `--ease-signature`), les liens apparaissent en fondu une fois la forme presque atteinte ; fermeture en 250 ms (`--ease-sortie`).
+- **Aplat de l'index** (le moment mémorable) : l'aplat du projet survolé balaie sa ligne de gauche à droite (250 ms, `--ease-signature`) et le texte prend la couleur lisible ; il quitte le projet plus vite qu'il n'arrive (150 ms, `--ease-sortie`). La couverture change en fondu (250 ms).
+- **Header** : le trait sous un lien se déroule de gauche à droite au survol (250 ms, `--ease-trace`). Le menu plein écran se déroule depuis le haut (500 ms, `--ease-signature`).
 
-**Ce qui ne s'anime jamais** : le défilement automatique du carrousel, les images (ni zoom, ni parallaxe), les apparitions au défilement de la page, le texte courant, les chargements (pas d'écran de chargement).
+**Ce qui ne s'anime jamais** : un défilement automatique, les images (ni zoom, ni parallaxe), les apparitions au défilement de la page, le texte courant, les chargements (pas d'écran de chargement).
 
 Écart volontaire avec la règle des trois couches de mouvement : pas de couche d'ambiance. La retenue du territoire l'emporte.
 
 **`prefers-reduced-motion: reduce`**
-- Le calque apparaît en fondu court (150 ms), sans déplacement du texte.
-- Le carrousel change de carte sans glissement (fondu de 150 ms).
-- L'île s'ouvre sans changer de forme progressivement : fondu court de son contenu.
+- L'aplat de l'index apparaît d'un coup, sans balayage ; la couverture change en fondu court (150 ms).
+- Le menu plein écran apparaît d'un coup, sans se dérouler.
 
 ---
 

@@ -17,10 +17,10 @@
   --taille-legende: 0.875rem;
   --taille-texte: 1.0625rem;
   --taille-intertitre: 1.5rem;
-  --taille-titre-calque: clamp(1.25rem, 1.6vw, 1.5rem);
   --taille-lien-menu: 3.25rem; /* liens du menu plein écran (mobile) */
   --taille-titre-projet: clamp(2.5rem, 6vw, 4.5rem);
-  --taille-titre-bandeau: clamp(1.5rem, 2.6vw, 2.25rem);
+  --taille-titre-colonne: clamp(2rem, 3.4vw, 3rem); /* titre de la page projet */
+  --taille-accroche: 1.25rem;
 
   --interligne-serre: 1.05;
   --interligne-titre: 1.15;
@@ -39,7 +39,6 @@
   --espace-5: 48px;
   --espace-6: 96px;
   --marge: clamp(24px, 4vw, 48px);
-  --marge-calque: clamp(16px, 2vw, 28px);
 
   /* Mise en page */
   --hauteur-logo: clamp(28px, 3.4vw, 44px);
@@ -51,28 +50,17 @@
   --gouttiere: clamp(1rem, 4vw, 3rem);
   /* Le contenu qui commence en haut de page laisse passer le header */
   --degagement: calc(var(--entete-hauteur) + var(--espace-4));
-  --largeur-centrale: 56vw;
-  --largeur-voisine: 22vw;
-  --largeur-contenu: 1100px; /* texte et galerie de la page projet */
-  --teinte-fond: 6%; /* part de la couleur du projet dans le fond de sa page */
+  --largeur-colonne: 36%; /* colonne de texte de la page projet */
+  --largeur-colonne-min: 340px;
   --contour-focus: 3px;
 
   /* Mouvement (DA §7) */
   --duree-rapide: 150ms;
   --duree-standard: 250ms;
   --duree-lente: 500ms;
-  --decalage-cascade: 40ms;
-  --deplacement-texte: 8px;
   --ease-signature: cubic-bezier(0.2, 0, 0, 1);
   --ease-sortie: cubic-bezier(0.3, 0, 1, 1);
   --ease-trace: cubic-bezier(0.22, 1, 0.36, 1); /* trait sous les liens du header */
-}
-
-@media (max-width: 700px) {
-  :root {
-    --largeur-centrale: 80vw;
-    --largeur-voisine: 10vw;
-  }
 }
 
 /* Mouvement réduit : fondus courts, aucun déplacement (DA §7) */
@@ -80,7 +68,5 @@
   :root {
     --duree-standard: var(--duree-rapide);
     --duree-lente: var(--duree-rapide);
-    --deplacement-texte: 0px;
-    --decalage-cascade: 0ms;
   }
 }

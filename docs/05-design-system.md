@@ -1,8 +1,8 @@
 # Design system — Mandolina, graphiste
 
-Version 0.2 — 17/11/2026 — **statut : à valider** (v0.2 : carrousel ; contour de focus de la carte au-dessus du calque)
+Version 0.4 — 03/12/2026 — **statut : à valider** (v0.4 : tokens de la page projet « Colonne fixe » ; v0.3 : `ProjectIndex` remplace le carrousel et la carte, header de costamask.dev à la place de l'île ; v0.2 : carrousel)
 
-S'appuie sur la DA v0.1 (« Aplats » : tokens de couleur, typographie, motion) et l'architecture UX v0.1 (pages, carrousel, états). Vitrine : `npm run dev`, puis `/design-system.html` (développement seulement, absente du build).
+S'appuie sur la DA v0.4 (« Aplats » : tokens de couleur, typographie, motion, index et header) et l'architecture UX v0.4 (pages, index, états). Vitrine : `npm run dev`, puis `/design-system.html` (développement seulement, absente du build).
 
 ---
 
@@ -11,7 +11,7 @@ S'appuie sur la DA v0.1 (« Aplats » : tokens de couleur, typographie, motion) 
 - **Tokens seulement** : aucun composant n'écrit de valeur en dur ; tout passe par `src/styles/tokens.css`.
 - **Textes en props** : chaque libellé (menu, boutons, noms accessibles) est passé par le parent, pour que l'i18n (phase 7) reste hors des composants.
 - **Liens natifs** : les composants rendent des `<a href>`. Le routeur (phase 7) pourra les intercepter sans changer leur forme.
-- **Mouvement réduit par les tokens** : sous `prefers-reduced-motion`, les durées passent à 150 ms et les déplacements à 0 ; les composants n'ont rien à gérer.
+- **Mouvement réduit par les tokens** : sous `prefers-reduced-motion`, les durées passent à 150 ms ; un composant ne gère lui-même que ce qui doit disparaître (balayage de l'aplat, déroulé du menu).
 
 ---
 
@@ -19,16 +19,15 @@ S'appuie sur la DA v0.1 (« Aplats » : tokens de couleur, typographie, motion) 
 
 | Famille | Jetons | Source |
 |---|---|---|
-| Couleurs | `--blanc`, `--noir`, `--gris` ; l'aplat de chaque projet, son texte et son opacité viennent de `aplat()` (seule source de l'opacité 0,85 et du gris par défaut) | DA §3, UX §7 |
+| Couleurs | `--blanc`, `--noir`, `--gris`, `--gris-sur-noir` ; l'aplat de chaque projet et son texte viennent de `aplat()` (seule source du gris par défaut) | DA §3, UX §7 |
 | Police et graisses | `--police` (Chivo Variable), `--graisse-texte` 400, `--graisse-intertitre` 700, `--graisse-titre` 800 | DA §4 |
-| Tailles | `--taille-legende`, `--taille-texte`, `--taille-intertitre`, `--taille-titre-calque`, `--taille-menu`, `--taille-titre-projet` | DA §4 |
+| Tailles | `--taille-legende`, `--taille-texte`, `--taille-intertitre`, `--taille-lien-menu`, `--taille-titre-projet` (pages de texte), `--taille-titre-colonne` et `--taille-accroche` (page projet) | DA §4 |
 | Interlignes | `--interligne-serre`, `--interligne-titre`, `--interligne-legende`, `--interligne-texte` | DA §4 |
 | Texte | `--mesure` (65ch), `--soulignement` (2 px), `--soulignement-decalage` (0,2em) | DA §4 |
-| Espacements | `--espace-1` à `--espace-6` (4 → 96 px), `--marge`, `--marge-calque` | DA §5 |
-| Mise en page | `--hauteur-header`, `--hauteur-logo`, `--largeur-centrale`, `--largeur-voisine`, `--contour-focus` | DA §5 |
-| Mouvement | `--duree-rapide` / `-standard` / `-lente`, `--decalage-cascade`, `--deplacement-texte`, `--ease-signature`, `--ease-sortie` | DA §7 |
-
-Les largeurs du carrousel et la hauteur du header changent sous 700 px (mobile).
+| Espacements | `--espace-1` à `--espace-6` (4 → 96 px), `--marge`, `--gouttiere` (header) | DA §5 |
+| Header | `--entete-hauteur` (60 px), `--entete-largeur` (1240 px), `--entete-rayon` (28 px), `--entete-logo`, `--degagement` (header + 24 px, pour le contenu qui commence en haut) | DA §5 |
+| Mise en page | `--hauteur-logo`, `--largeur-colonne` (36 %) et `--largeur-colonne-min` (340 px) pour la colonne de la page projet, `--contour-focus` | DA §5 |
+| Mouvement | `--duree-rapide` / `-standard` / `-lente`, `--ease-signature`, `--ease-sortie`, `--ease-trace` | DA §7 |
 
 **Police** : Chivo variable (version 2022, licence OFL) par `@fontsource-variable/chivo`, importée dans `base.css` ; le navigateur ne télécharge que les sous-ensembles utiles (latin, latin étendu). Pas d'appel à Google Fonts.
 
@@ -45,14 +44,12 @@ Remise à zéro, police et couleurs du `body`, liens soulignés au trait des tok
 | Composant | Famille | Pages | État |
 |---|---|---|---|
 | `SiteLogo` | site | toutes (header) | fait |
-| `AppHeader` (avec le menu) | site | toutes | fait |
-| `BaseIcon` | ui | header, page projet | fait |
-| `ProjectCard` | projets | accueil | fait |
-| `ProjectImage` | projets | accueil (dans la carte), projet | fait |
+| `AppHeader` (avec le menu plein écran) | site | toutes | fait |
+| `BaseIcon` | ui | page projet | fait |
+| `ProjectIndex` | projets | accueil | fait |
+| `ProjectImage` | projets | accueil (dans l'index), projet | fait |
 | `ProjectPager` | projets | projet | fait |
-| `ProjectCarousel` | projets | accueil | fait |
-| `aplat()` | utils | carte, image | fait, testé |
-| `decalage()`, `faitLeTour()`, `modulo()` | utils | carrousel | fait, testé |
+| `aplat()` | utils | index, colonne de la page projet | fait, testé |
 
 Pas de composant pour le texte riche ni pour les titres de page : une classe ou les tokens suffisent.
 
@@ -64,7 +61,7 @@ Pas de composant pour le texte riche ni pour les titres de page : une classe ou 
 
 Règle de la DA §3, testée sur les 17 couleurs de la cliente (`tests/unit/aplat.test.ts`).
 - Entrée : la valeur saisie dans Dashility. Une valeur qui n'est pas `RRGGBB` (avec ou sans `#`) donne `#727272`.
-- Sortie : `couleur`, `texte` (noir ou blanc, le plus contrasté), `opacite` (0,85, ou 1 si le pire cas — image toute noire ou toute blanche sous le calque — passe sous 4,5:1).
+- Sortie : `couleur`, `texte` (noir ou blanc, le plus contrasté), `opacite` (0,85, ou 1 si le pire cas passe sous 4,5:1). L'opacité servait au calque du carrousel ; l'index et la colonne de la page projet posent l'aplat opaque et ne l'utilisent plus.
 
 ### `SiteLogo`
 
@@ -74,30 +71,31 @@ Règle de la DA §3, testée sur les 17 couleurs de la cliente (`tests/unit/apla
 
 ### `AppHeader`
 
-- Rôle : l'île de navigation (DA §5) : logotype vers l'accueil, bouton « ••• », liens et langues dans l'île agrandie.
-- Props : `accueilHref`, `logoLabel`, `liens` (`{ href, label }[]`), `langues` (`{ href, label, code, courante }[]`), `ouvrirLabel`, `fermerLabel`, `menuLabel`, `languesLabel`. `v-model:ouvert`.
+- Rôle : le header repris de costamask.dev (DA §5) : barre noire suspendue, logotype vers l'accueil, liens et langues ; sur mobile, bouton « Menu » et menu plein écran. Contient aussi le lien d'évitement « Aller au contenu » (vers `main#contenu`).
+- Props : `accueilHref`, `logoLabel`, `liens` (`{ href, label, courant? }[]`), `langues` (`{ href, label, code, courante }[]`), `ouvrirLabel` (« Menu »), `fermerLabel` (« Fermer »), `menuLabel`, `languesLabel`, `evitementLabel`. `v-model:ouvert` (menu mobile).
 - États :
 
 | État | Rendu |
 |---|---|
-| Fermée | Pastille noire : logotype blanc et « ••• » ; `aria-expanded="false"` |
-| Ouverte | L'île s'agrandit ; liens en blanc, langues en dessous ; « × » à la place de « ••• » |
-| Survol d'un lien | Souligné |
-| Focus | Contour blanc dans l'île |
-| Langue courante | Blanche et soulignée, `aria-current="page"` ; l'autre en `--gris-sur-noir` |
+| Ordinateur | Logotype à gauche ; Projets, À propos, Mentions légales, FR / EN à droite |
+| Page en cours | Trait blanc sous le lien, `aria-current="page"` |
+| Survol d'un lien | Le trait se déroule de gauche à droite |
+| Mobile (≤ 767 px) | Logotype et bouton « Menu » en pilule |
+| Menu ouvert | `<dialog>` modal plein écran noir : logotype, « Fermer », liens en 3,25rem, langues en bas (la courante blanche et soulignée, l'autre en `--gris-sur-noir`) |
+| Focus | Contour blanc sur le noir |
 
-- Clavier : à l'ouverture, le focus va au premier lien ; `Échap` ferme et rend le focus au bouton. Menu déroulant non modal : clic hors de l'île ou focus qui la quitte la referment ; la mise en page la referme à chaque changement de page.
-- Motion : largeur, hauteur et arrondi de l'île en 500 ms (`--ease-signature`), contenu en fondu ; fermeture en 250 ms (`--ease-sortie`). Mouvement réduit : pas de changement de forme progressif.
-- Dégagement : `--degagement-ile` (≈ 72 px) pour le contenu qui commence en haut de page. Épaules concaves : `--ile-epaule` (20 px).
+- Clavier : le `<dialog>` modal piège le focus, qui va sur « Fermer » à l'ouverture ; `Échap`, « Fermer » ou un lien du menu le referment, et le focus revient au bouton « Menu ». La mise en page le referme aussi à chaque changement de page.
+- Motion : trait des liens en 250 ms (`--ease-trace`) ; menu qui se déroule depuis le haut en 500 ms (`--ease-signature`). Mouvement réduit : le menu apparaît d'un coup.
+- Le lien d'évitement reste un lien natif : le routeur laisse au navigateur les liens vers une ancre de la page en cours (`main.ts`).
 
 ### `BaseIcon`
 
-- Props : `nom` (`menu`, `fermer`, `precedent`, `suivant`).
-- Taille : `1em`, réglée par la `font-size` du parent ; couleur héritée. Toujours `aria-hidden` : le libellé est sur le bouton ou le lien.
+- Props : `nom` (`precedent`, `suivant`).
+- Taille : `1em`, réglée par la `font-size` du parent ; couleur héritée. Toujours `aria-hidden` : le libellé est sur le lien.
 
 ### `ProjectImage`
 
-- Props : `src`, `alt`, `couleur` (aplat), `largeur`, `hauteur`, `remplir` (recadrée dans son parent, pour la carte), `chargement` (`lazy` par défaut).
+- Props : `src`, `alt`, `couleur` (aplat), `largeur`, `hauteur`, `remplir` (remplit son parent : l'index la passe en `object-fit: contain` et en couleur transparente), `srcset`, `sizes`, `chargement` (`lazy` par défaut).
 - États :
 
 | État | Rendu |
@@ -107,22 +105,24 @@ Règle de la DA §3, testée sur les 17 couleurs de la cliente (`tests/unit/apla
 | Entière (page projet) | Pleine largeur, mais jamais plus haute que l'écran sous le header : centrée si elle est plus haute que large |
 | Introuvable | L'image est retirée ; l'aplat reste, avec `role="img"` et le texte alternatif |
 
-### `ProjectCard`
+### `ProjectIndex`
 
-- Props : `href`, `image` (`{ src, alt, largeur?, hauteur? }`), `discipline`, `client`, `couleur`, `voirLabel`, `centrale`, `chargement`.
-- Nom accessible : le texte du calque, complété par « — {voirLabel} » masqué (ex. « Identité visuelle Lutèce Destroyeuses — voir le projet ») : il contient ce qui est affiché (WCAG 2.5.3). L'image de la carte est décorative (`alt` vide), la discipline et le client la décrivent.
+- Rôle : l'accueil « Index et image » (UX §5) : la liste des projets à gauche, la couverture du projet actif à droite. Remplit son parent : la page lui donne la hauteur de l'écran.
+- Props : `projets` (`{ href, nom, discipline, couleur, image }[]`, déjà triés par « Ordre »), `label` (« Projets »). `v-model:actif` (index du projet montré) : la page s'en sert pour revenir sur le dernier projet vu.
+- Structure : une liste `ul` de liens (nom en 700, discipline en petit) et, à côté, toutes les couvertures empilées, `aria-hidden` (la liste décrit déjà chaque projet). La colonne des noms fait 18rem : les disciplines commencent toujours au même endroit.
 - États :
 
 | État | Rendu |
 |---|---|
-| Voisine | Image seule, pas de calque |
-| Centrale, au repos | Image seule |
-| Centrale, survol ou focus | Calque à la couleur du projet (opacité de `aplat()`), discipline soulignée en 800, client en 400 |
-| Centrale, écran tactile | Calque visible en permanence |
-| Focus | Cadre noir de 3 px à l'intérieur de la carte, dessiné au-dessus du calque |
+| Au repos | Nom en noir, discipline à 70 % d'opacité |
+| Actif (survol, focus, ou dernier projet vu) | Aplat du projet sur toute la ligne, texte noir ou blanc selon `aplat()` ; sa couverture est affichée, entière |
+| Mobile | Couverture au-dessus, liste en dessous, sans les disciplines |
 
-- Motion : calque en 250 ms (`--ease-signature`), texte qui monte de 8 px, client décalé de 40 ms ; disparition en 150 ms (`--ease-sortie`). Mouvement réduit : fondu de 150 ms, sans déplacement.
-- La carte remplit son parent : c'est le carrousel qui fixe sa largeur et décide du clic (recentrer ou ouvrir).
+- Gestes : survol ou focus d'un lien = projet actif ; `↑` `↓` déplacent le focus dans la liste (sans boucler), en partant du lien focalisé ; au doigt (`hover: none`), le projet actif est celui qui passe en haut de la liste au défilement.
+- Au chargement : la liste défile (elle seule, jamais la page) jusqu'au projet actif.
+- Motion : l'aplat balaie la ligne en 250 ms (`--ease-signature`) et la quitte en 150 ms (`--ease-sortie`) ; couverture en fondu de 250 ms. Mouvement réduit : l'aplat apparaît sans balayage.
+- Chargement : couverture du projet actif immédiate, les autres différées.
+- Sans JavaScript : une liste de liens ; la couverture du projet actif reste affichée.
 
 ### `ProjectPager`
 
@@ -130,31 +130,8 @@ Règle de la DA §3, testée sur les 17 couleurs de la cliente (`tests/unit/apla
 - Rendu : flèche + « Projet précédent » en gris et le nom en gras ; idem à droite pour le suivant. `rel="prev"` / `rel="next"`.
 - Survol : le nom se souligne. Sans cible (un seul projet), le composant ne rend rien.
 
-### `ProjectCarousel`
-
-- Rôle : carrousel de l'accueil, en boucle (UX §5). Remplit son parent : la page lui donne la hauteur de l'écran moins le header.
-- Props : `projets` (`{ href, image, discipline, client, couleur }[]`, déjà triés par « Ordre »), `label` (« Projets »), `voirLabel`, `annonce(position, total)` (« Projet 3 sur 17 »). `v-model:actif` (index de la carte centrale) : la page s'en sert pour revenir sur le dernier projet vu.
-- Structure : une `section` (`aria-roledescription="carrousel"`) contenant une liste `ul` de **toutes** les cartes, dans l'ordre ; chacune est placée par `transform` selon son écart à la carte active (`decalage()`, de -8 à 8 pour 17 projets). Une région `aria-live` annonce la position.
-- Gestes :
-
-| Geste | Effet |
-|---|---|
-| Clic sur une voisine | Elle vient au centre, le lien ne s'ouvre pas |
-| Clic sur la carte centrale | Le lien s'ouvre |
-| `Tab` / `Maj+Tab` | Carte suivante / précédente dans l'ordre de la liste ; celle qui reçoit le focus vient au centre. Après la dernière, le focus sort du carrousel (pas de piège) |
-| `←` `→` | Projet précédent / suivant, en boucle ; le focus suit la carte centrale |
-| Molette, pavé tactile | Un projet par geste : l'inertie est ignorée jusqu'à 200 ms sans événement |
-| Glisser au doigt (≥ 40 px) | Un projet ; le défilement vertical de la page reste libre (`touch-action: pan-y`) |
-
-- Motion : les cartes glissent et changent de largeur en 500 ms (`--ease-signature`). La carte qui passe d'un bord à l'autre en faisant le tour (`faitLeTour()`) change de place sans transition, pour ne pas traverser l'écran.
-- Mouvement réduit : aucun glissement (mouvement de grande ampleur) ; la liste fait un fondu de 150 ms à chaque changement.
-- Chargement : images immédiates pour la carte centrale et ses voisines, différées pour les autres.
-- Sans JavaScript : la liste s'affiche centrée sur la carte active et tous les liens fonctionnent.
-- Petites listes : 1 projet, pas de voisine ni de geste ; 2 projets, l'autre carte à droite.
-- Vérifié dans la vitrine (Playwright) : clic voisine / centrale, flèches, Tab, molette (10 événements = 1 projet), boucle, glisser au doigt, mouvement réduit.
-
 ---
 
 ## 6. Vitrine
 
-`design-system.html` (racine) + `src/pages/design-system/` : header et menu réels, trois cartes (voisine, centrale, voisine), les 17 aplats calculés par `aplat()`, neutres, typographie, image chargée et introuvable, navigation entre projets, icônes, durées. Données réelles de la fiche de la cliente ; image de démonstration à rayures pour voir la transparence du calque. Non incluse dans le build : seul `index.html` l'est.
+`design-system.html` (racine) + `src/pages/design-system/` : header et menu réels, l'index des 17 projets, les 17 aplats calculés par `aplat()`, neutres, typographie, image chargée et introuvable, navigation entre projets, icônes, durées. Données réelles de la fiche de la cliente ; image de démonstration à rayures. Non incluse dans le build : seul `index.html` l'est.
