@@ -19,7 +19,8 @@
   --taille-intertitre: 1.5rem;
   --taille-lien-menu: 3.25rem; /* liens du menu plein écran (mobile) */
   --taille-titre-projet: clamp(2.5rem, 6vw, 4.5rem);
-  --taille-titre-bandeau: clamp(1.5rem, 2.6vw, 2.25rem);
+  --taille-titre-colonne: clamp(2rem, 3.4vw, 3rem); /* titre de la page projet */
+  --taille-accroche: 1.25rem;
 
   --interligne-serre: 1.05;
   --interligne-titre: 1.15;
@@ -49,8 +50,8 @@
   --gouttiere: clamp(1rem, 4vw, 3rem);
   /* Le contenu qui commence en haut de page laisse passer le header */
   --degagement: calc(var(--entete-hauteur) + var(--espace-4));
-  --largeur-contenu: 1100px; /* texte et galerie de la page projet */
-  --teinte-fond: 6%; /* part de la couleur du projet dans le fond de sa page */
+  --largeur-colonne: 36%; /* colonne de texte de la page projet */
+  --largeur-colonne-min: 340px;
   --contour-focus: 3px;
 
   /* Mouvement (DA §7) */

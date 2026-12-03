@@ -16,6 +16,10 @@ const fr = {
   descriptionAccueil:
     'Identité visuelle, packaging, édition : une sélection de projets de Mandolina, graphiste.',
   autresProjets: 'Autres projets',
+  client: 'Client',
+  discipline: 'Discipline',
+  annee: 'Année',
+  livrables: 'Livrables',
   precedent: 'Projet précédent',
   suivant: 'Projet suivant',
   contact: 'Pour un projet, écrivez-moi :',
@@ -42,6 +46,10 @@ const en: Textes = {
   descriptionAccueil:
     'Visual identity, packaging, publishing: a selection of projects by Mandolina, graphic designer.',
   autresProjets: 'Other projects',
+  client: 'Client',
+  discipline: 'Discipline',
+  annee: 'Year',
+  livrables: 'Deliverables',
   precedent: 'Previous project',
   suivant: 'Next project',
   contact: 'For a project, write to me:',

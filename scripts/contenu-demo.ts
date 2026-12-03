@@ -49,8 +49,6 @@ const presentation = (client: string, l: Langue) => ({
 })
 
 const publishedAt = '2026-11-17T00:00:00.000Z'
-// Une liste de choix de Dashility renvoie { key, label }
-const choix = (key: string) => ({ key, label: key })
 
 const contenu = (l: Langue) => ({
   projets: fiche.map((p, i) => ({
@@ -61,25 +59,25 @@ const contenu = (l: Langue) => ({
       discipline: l === 'fr' ? p.discipline : disciplinesEn[p.discipline],
       client: p.client,
       presentation: presentation(p.client, l),
+      // PSWC sans accroche, année ni livrables : la page doit s'en passer (champs facultatifs)
+      ...(i === 1
+        ? {}
+        : {
+            accroche:
+              l === 'fr'
+                ? `Accroche provisoire : ce que ${p.client} retient du projet.`
+                : `Placeholder tagline: what ${p.client} takes from the project.`,
+            annee: 2021 + (i % 5),
+            livrables:
+              l === 'fr' ? 'Logo, Affiches, Réseaux sociaux' : 'Logo, Posters, Social media',
+          }),
       couverture: image(p.nom, 1200, 1500, l),
-      galerie:
-        i === 1
-          ? // PSWC : rangées incomplètes (une moitié seule, deux tiers), pour les tests de la mosaïque
-            [
-              { image: image(p.nom, 2400, 1200, l), largeur: choix('pleine') },
-              { image: image(p.nom, 1200, 1200, l), largeur: choix('moitie') },
-              { image: image(p.nom, 1200, 800, l), largeur: choix('tiers') },
-              { image: image(p.nom, 1200, 800, l), largeur: choix('tiers') },
-            ]
-          : [
-              { image: image(p.nom, 2400, 1200, l), largeur: choix('pleine') },
-              { image: image(p.nom, 2400, 1600, l), largeur: choix('pleine') },
-              { image: image(p.nom, 1200, 1200, l), largeur: choix('moitie') },
-              { image: image(p.nom, 1200, 1200, l), largeur: choix('moitie') },
-              { image: image(p.nom, 1200, 800, l), largeur: choix('tiers') },
-              { image: image(p.nom, 1200, 800, l), largeur: choix('tiers') },
-              { image: image(p.nom, 1200, 800, l), largeur: choix('tiers') },
-            ],
+      // Formats variés : paysage, portrait, carré (une image par ligne sur la page projet)
+      galerie: [
+        { image: image(p.nom, 2400, 1600, l) },
+        { image: image(p.nom, 1200, 1500, l) },
+        { image: image(p.nom, 1600, 1600, l) },
+      ],
       couleur: p.couleur,
       ordre: i + 1,
     },

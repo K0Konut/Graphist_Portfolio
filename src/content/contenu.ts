@@ -2,7 +2,6 @@
    au format de l'API publique. Écrit par `npm run contenu` (réel) ou `npm run contenu:demo`. */
 import type { Projet } from '../pages/ProjectPage.vue'
 import type { ContenuPublie, Langue } from '../router/pages'
-import { largeur } from '../utils/mosaique'
 
 interface ImageDashility {
   alt: string
@@ -27,9 +26,12 @@ interface ChampsProjet {
   nom: string
   discipline: string
   client: string
+  accroche?: string | null
   presentation?: TexteRiche
+  annee?: number | null
+  livrables?: string | null // séparés par des virgules ou des retours à la ligne
   couverture: ImageDashility
-  galerie?: { image: ImageDashility; largeur?: { key: string } | null }[] | null
+  galerie?: { image: ImageDashility }[] | null
   couleur: string
   ordre: number
 }
@@ -60,12 +62,15 @@ export function projets(langue: Langue): ProjetPublie[] {
       discipline: f.discipline,
       client: f.client,
       couleur: f.couleur,
+      accroche: f.accroche || undefined,
       presentation: f.presentation?.html,
+      annee: f.annee ?? undefined,
+      livrables: (f.livrables ?? '')
+        .split(/[,\n]/)
+        .map((l) => l.trim())
+        .filter(Boolean),
       couverture: image(f.couverture),
-      galerie: (f.galerie ?? []).map((g) => ({
-        image: image(g.image),
-        largeur: largeur(g.largeur?.key),
-      })),
+      galerie: (f.galerie ?? []).map((g) => image(g.image)),
     }))
 }
 
