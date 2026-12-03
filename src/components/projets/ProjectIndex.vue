@@ -109,7 +109,8 @@ function defiler() {
 
 .projet {
   display: grid;
-  grid-template-columns: 1fr auto;
+  /* Colonne des noms de largeur fixe : les disciplines ne bougent pas quand la fenêtre s'élargit (retour de la cliente) */
+  grid-template-columns: minmax(0, 18rem) minmax(7rem, 1fr);
   align-items: baseline;
   gap: var(--espace-3);
   padding: var(--espace-2) var(--espace-3);
@@ -131,7 +132,7 @@ function defiler() {
 }
 
 .projet b {
-  font-size: clamp(1.125rem, 1.7vw, 1.625rem);
+  font-size: clamp(1.125rem, 1.7vw, 1.375rem);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.01em;
@@ -140,7 +141,6 @@ function defiler() {
 .projet small {
   font-size: var(--taille-legende);
   opacity: 0.7;
-  text-align: right;
 }
 
 .cadre {
