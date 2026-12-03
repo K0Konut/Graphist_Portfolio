@@ -34,6 +34,7 @@ const durees = [
     accueil-href="#"
     logo-label="Mandolina, retour à l'accueil"
     :liens="[
+      { href: '#', label: 'Projets', courant: true },
       { href: '#', label: 'À propos' },
       { href: '#', label: 'Mentions légales' },
     ]"
@@ -41,8 +42,9 @@ const durees = [
       { href: '#', label: 'FR', code: 'fr', courante: true },
       { href: '#', label: 'EN', code: 'en', courante: false },
     ]"
-    ouvrir-label="Ouvrir le menu"
-    fermer-label="Fermer le menu"
+    ouvrir-label="Menu"
+    fermer-label="Fermer"
+    evitement-label="Aller au contenu"
     menu-label="Menu principal"
     langues-label="Langue"
   />
@@ -168,7 +170,7 @@ const durees = [
 
 <style scoped>
 .vitrine {
-  padding: var(--degagement-ile) var(--marge) var(--espace-6);
+  padding: var(--degagement) var(--marge) var(--espace-6);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--espace-6);
@@ -277,7 +279,7 @@ section > .note {
   line-height: var(--interligne-serre);
 }
 .t-menu {
-  font-size: var(--taille-lien-ile);
+  font-size: var(--taille-lien-menu);
   font-weight: var(--graisse-intertitre);
   line-height: var(--interligne-titre);
 }

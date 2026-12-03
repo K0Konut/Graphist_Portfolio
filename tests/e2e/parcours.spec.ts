@@ -48,21 +48,61 @@ test.describe('ordinateur', () => {
   })
 })
 
-test('le menu s’ouvre, garde le focus, se ferme avec Échap et change de langue', async ({
+test('sur ordinateur, le header montre les liens, la page en cours et les langues', async ({
   page,
+  isMobile,
 }) => {
+  test.skip(isMobile, 'menu plein écran sur mobile')
   await page.goto('/fr/projets/jenlain')
-  const bouton = page.getByRole('button', { name: 'Ouvrir le menu' })
-  await bouton.click()
-  await expect(page.getByRole('link', { name: 'À propos' })).toBeFocused()
-  await page.keyboard.press('Escape')
-  await expect(page.getByRole('button', { name: 'Ouvrir le menu' })).toBeFocused()
+  await expect(page.getByRole('button', { name: 'Menu' })).toBeHidden()
+  await expect(page.getByRole('link', { name: 'Projets' })).toHaveAttribute('aria-current', 'page')
+  await page.getByRole('link', { name: 'À propos' }).click()
+  await expect(page).toHaveURL('/fr/a-propos')
+  await expect(page.getByRole('link', { name: 'À propos' })).toHaveAttribute('aria-current', 'page')
 
+  await page.goto('/fr/projets/jenlain')
+  await page.getByRole('link', { name: 'EN', exact: true }).click()
+  await expect(page).toHaveURL('/en/projects/jenlain')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+})
+
+test('sur mobile, le menu plein écran garde le focus, se ferme avec Échap et change de langue', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'liens visibles sur ordinateur')
+  await page.goto('/fr/projets/jenlain')
+  const bouton = page.getByRole('button', { name: 'Menu' })
+  await bouton.click()
+  await expect(page.getByRole('button', { name: 'Fermer' })).toBeFocused()
+  await expect(bouton).toHaveAttribute('aria-expanded', 'true')
+  await page.keyboard.press('Escape')
+  await expect(bouton).toBeFocused()
+  await expect(bouton).toHaveAttribute('aria-expanded', 'false')
+
+  // Le lien de la page en cours referme aussi le menu
+  await page.goto('/fr')
+  await bouton.click()
+  await page.getByRole('dialog').getByRole('link', { name: 'Projets' }).click()
+  await expect(page.getByRole('dialog')).toBeHidden()
+
+  await page.goto('/fr/projets/jenlain')
   await bouton.click()
   await page.getByRole('link', { name: 'EN', exact: true }).click()
   await expect(page).toHaveURL('/en/projects/jenlain')
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
-  await expect(page.getByRole('button', { name: 'Open menu' })).toBeVisible()
+  await expect(page.getByRole('dialog')).toBeHidden()
+})
+
+test('le lien d’évitement mène au contenu', async ({ page }) => {
+  await page.goto('/fr/a-propos')
+  await page.keyboard.press('Tab')
+  const evitement = page.getByRole('link', { name: 'Aller au contenu' })
+  await expect(evitement).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL('/fr/a-propos#contenu')
+  await page.keyboard.press('Tab')
+  await expect(page.locator('#contenu :focus')).toHaveCount(1)
 })
 
 test('une adresse inconnue affiche la page introuvable de sa langue', async ({ page }) => {
@@ -98,24 +138,6 @@ test('la mosaïque aligne les images de chaque rangée sur une même hauteur', a
   // Contenu de démonstration : 1, 1, 2 et 3 images
   expect(hauteurs.map((r) => r.length)).toEqual([1, 1, 2, 3])
   for (const rangee of hauteurs) expect(new Set(rangee).size).toBe(1)
-})
-
-test('l’île se referme sur un clic ailleurs, et la page reste utilisable pendant qu’elle est ouverte', async ({
-  page,
-}) => {
-  await page.goto('/fr/projets/jenlain')
-  await page.getByRole('button', { name: 'Ouvrir le menu' }).click()
-  await expect(page.getByRole('button', { name: 'Fermer le menu' })).toHaveAttribute(
-    'aria-expanded',
-    'true',
-  )
-  await page.locator('.presentation').click()
-  await expect(page.getByRole('button', { name: 'Ouvrir le menu' })).toHaveAttribute(
-    'aria-expanded',
-    'false',
-  )
-  // Fermée, l'île garde ses liens hors d'atteinte du clavier
-  await expect(page.locator('.tiroir')).toHaveAttribute('inert', '')
 })
 
 test('une rangée incomplète garde la largeur choisie : une moitié seule, deux tiers', async ({

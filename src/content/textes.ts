@@ -3,8 +3,9 @@
 
 const fr = {
   logo: "Mandolina, retour à l'accueil",
-  ouvrirMenu: 'Ouvrir le menu',
-  fermerMenu: 'Fermer le menu',
+  ouvrirMenu: 'Menu',
+  fermerMenu: 'Fermer',
+  evitement: 'Aller au contenu',
   menu: 'Menu principal',
   langue: 'Langue',
   aPropos: 'À propos',
@@ -30,8 +31,9 @@ export type Textes = typeof fr
 
 const en: Textes = {
   logo: 'Mandolina, back to home',
-  ouvrirMenu: 'Open menu',
-  fermerMenu: 'Close menu',
+  ouvrirMenu: 'Menu',
+  fermerMenu: 'Close',
+  evitement: 'Skip to content',
   menu: 'Main menu',
   langue: 'Language',
   aPropos: 'About',
