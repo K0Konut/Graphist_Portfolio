@@ -61,7 +61,8 @@ const images = props.projet.galerie.length ? props.projet.galerie : [props.proje
         </div>
         <div v-if="projet.livrables.length">
           <dt>{{ t.livrables }}</dt>
-          <dd v-for="livrable in projet.livrables" :key="livrable">{{ livrable }}</dd>
+          <!-- clé par position : le même livrable ou la même image peut revenir deux fois, la liste ne change pas -->
+          <dd v-for="(livrable, i) in projet.livrables" :key="i">{{ livrable }}</dd>
         </div>
       </dl>
     </div>
@@ -70,7 +71,7 @@ const images = props.projet.galerie.length ? props.projet.galerie : [props.proje
       <div class="galerie">
         <ProjectImage
           v-for="(image, i) in images"
-          :key="image.src"
+          :key="i"
           v-bind="image"
           :couleur="a.couleur"
           sizes="(width <= 700px) 100vw, 64vw"
