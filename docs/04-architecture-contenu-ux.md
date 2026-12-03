@@ -1,6 +1,6 @@
 # Architecture de contenu & UX — Mandolina, graphiste
 
-Version 0.4 — 03/12/2026 — **statut : à valider** (v0.4 : accueil « Index et image » et header de costamask.dev, choisis par la cliente ; v0.3 : île de navigation ; v0.2 : page projet d'après la maquette de la cliente : bandeau, présentation sur deux colonnes, galerie en mosaïque)
+Version 0.5 — 03/12/2026 — **statut : à valider** (v0.5 : page projet « Colonne fixe » et champs accroche, année, livrables ; v0.4 : accueil « Index et image » et header de costamask.dev, choisis par la cliente ; v0.3 : île de navigation ; v0.2 : page projet d'après la maquette de la cliente : bandeau, présentation sur deux colonnes, galerie en mosaïque)
 
 S'appuie sur le PRD v0.4 (pages, index des projets, bilingue, Dashility), le territoire de marque v0.1 (ton : « je » + vouvoiement) et la DA v0.4 (« Aplats » : aplat coloré par projet, header noir, motion posée). Aucune décision visuelle ici : les wireframes ne montrent que la structure.
 
@@ -47,7 +47,7 @@ flowchart LR
     C --> D[Aplat du projet + sa couverture]
     D --> C
     D --> F[Clique : page projet]
-    F --> G[Texte puis galerie]
+    F --> G[Colonne de texte fixe, images qui défilent]
     G --> H[Projet suivant]
     H --> G
     G --> I[Logotype ou « Projets » : retour à l'accueil, dernier projet vu actif]
@@ -56,7 +56,7 @@ flowchart LR
 1. Arrive sur `/fr` (ou directement sur un projet partagé).
 2. L'accueil montre la liste des projets et la couverture du premier.
 3. Survole les noms (ou les parcourt au clavier, ou fait défiler la liste au doigt) : chaque projet prend son aplat et montre sa couverture.
-4. Clique : page projet. Lit le texte, parcourt la galerie.
+4. Clique : page projet. Lit le texte et la fiche dans la colonne, fait défiler les images à côté.
 5. Continue avec « Projet suivant », ou revient à l'accueil par le logotype ou « Projets » : le dernier projet vu est actif.
 
 ### P2 — Client freelance : juger, puis contacter
@@ -67,7 +67,7 @@ flowchart LR
 
 ### P3 — Mandolina : publier un projet
 
-1. Dans Dashility, crée une entrée « Projet » : nom, discipline, client, texte, couverture, galerie, couleur, ordre ; en français puis en anglais.
+1. Dans Dashility, crée une entrée « Projet » : nom, discipline, client, accroche, présentation, année, livrables, couverture, galerie, couleur, ordre ; en français puis en anglais.
 2. Clique sur « Publier ».
 3. Le site se reconstruit et se met en ligne en quelques minutes ; le projet apparaît dans l'index à sa place.
 
@@ -102,10 +102,11 @@ Titre de page `h1` présent mais masqué visuellement : « Mandolina, graphiste 
 
 | Ordre | Section | Contenu |
 |---|---|---|
-| 1 | Bandeau | Pleine largeur, à la couleur du projet : « Client — Discipline » (`h1`, ex. « Lutèce Destroyeuses — Identité visuelle ») |
-| 2 | Présentation | Texte de présentation (texte riche) sur deux colonnes sur ordinateur, une sur mobile |
-| 3 | Galerie | Les images de la galerie en mosaïque : chacune en pleine largeur, en moitié ou en tiers de la largeur de contenu, selon son champ « Largeur » ; chaque image a son texte alternatif. Galerie vide : la couverture seule |
-| 4 | Navigation | « Projet précédent » et « Projet suivant », avec le nom du projet visé ; en boucle |
+| 1 | Colonne fixe | À l'aplat du projet, reste en place pendant le défilement : « Client — Discipline » (`h1`, ex. « Lutèce Destroyeuses — Identité visuelle »), accroche, présentation (texte riche), fiche (client, discipline, année, livrables) |
+| 2 | Images | À côté de la colonne : les images de la galerie une par une, entières ; chacune a son texte alternatif. Galerie vide : la couverture seule |
+| 3 | Navigation | Sous les images : « Projet précédent » et « Projet suivant », avec le nom du projet visé ; en boucle |
+
+Sur mobile, la colonne passe au-dessus des images. Si son texte dépasse la hauteur de l'écran, elle défile seule (région focalisable au clavier).
 
 La couverture sert à l'accueil et à l'aperçu de partage ; la page projet montre la galerie. Le nom du projet (ex. « Lutèce — Logo ») reste le titre de l'onglet et le libellé de la navigation précédent / suivant.
 
@@ -137,12 +138,15 @@ Types créés par le développeur dans l'espace de Mandolina. « Trad. » : sais
 | Champ | Type Dashility | Trad. | Obligatoire | Usage |
 |---|---|---|---|---|
 | Nom | Texte court | oui | oui | Index de l'accueil, navigation précédent / suivant, titre de l'onglet (ex. « Lutèce — Logo ») |
-| Discipline | Texte court | oui | oui | Index de l'accueil, bandeau de la page projet (ex. « Identité visuelle ») |
-| Client | Texte court | non | oui | Bandeau de la page projet (ex. « Lutèce Destroyeuses ») |
-| Présentation | Texte riche | oui | non | Texte de la page projet |
+| Discipline | Texte court | oui | oui | Index de l'accueil, titre et fiche de la page projet (ex. « Identité visuelle ») |
+| Client | Texte court | non | oui | Titre et fiche de la page projet (ex. « Lutèce Destroyeuses ») |
+| Accroche | Texte court | oui | non | Phrase en gras sous le titre de la page projet |
+| Présentation | Texte riche | oui | non | Texte de la page projet ; intertitres libres (ex. « Le contexte », « La demande ») |
+| Année | Nombre | non | non | Fiche de la page projet |
+| Livrables | Texte court, séparés par des virgules | oui | non | Fiche de la page projet, un livrable par ligne |
 | Couverture | Image (texte alternatif obligatoire) | alt : oui | oui | Image de l'accueil, page projet sans galerie, aperçu de partage |
-| Galerie | Groupe répétable : Image + Largeur (liste de choix : `pleine`, `moitie`, `tiers` ; `pleine` si vide) | alt : oui | non | Mosaïque de la page projet |
-| Couleur | Texte court (`RRGGBB`, avec ou sans `#`) | non | oui | Aplat de l'index et du bandeau, fond teinté de la page projet ; vérifiée au build |
+| Galerie | Groupe répétable : Image (le sous-champ Largeur n'est plus lu) | alt : oui | non | Images de la page projet, une par ligne |
+| Couleur | Texte court (`RRGGBB`, avec ou sans `#`) | non | oui | Aplat de l'index et de la colonne de la page projet ; vérifiée au build |
 | Ordre | Nombre | non | oui | Position dans l'index (croissant) ; à égalité, le plus récent d'abord |
 
 **À propos** (page unique) : accroche (texte court, trad.), présentation (texte riche, trad.), adresse mail (texte court), book (fichier PDF par langue, fonction CV de Dashility).
@@ -181,30 +185,30 @@ ACCUEIL — ordinateur (header par-dessus)          ACCUEIL — mobile
                                                   └──────────────────────┘
 
 MENU OUVERT (mobile)                              PROJET (ordinateur)
-┌────────────────────────────────────────────┐    ┌──────────────────────┐
-│ [LOGOTYPE]                       [Fermer]  │    │ [LOGOTYPE] Projets … │
-│                                            │    ├──────────────────────┤
-│  Projets                                   │    │ Client — Discipline  │  bandeau couleur
-│  À propos                                  │    ├──────────────────────┤
-│  Mentions légales                          │    │  Présen-   │ tation…  │  2 colonnes
-│                                            │    │ ┌──────────────────┐ │
-│  FR / EN                                   │    │ │  image pleine    │ │
-│                                            │    │ ├────────┬─────────┤ │
-└────────────────────────────────────────────┘    │ │ moitié │ moitié  │ │
-                                                  │ ├─────┬──┴──┬──────┤ │
-À PROPOS                                          │ │tiers│tiers│tiers │ │
-┌────────────────────────────────────────────┐    │ └─────┴─────┴──────┘ │
-│ [LOGOTYPE]  Projets  À propos  …  FR / EN  │    │ ‹ Projet précédent   │
-│                                            │    │     Projet suivant › │
-│ À propos (h1)                              │    └──────────────────────┘
-│ Je suis Mandolina, graphiste.              │
-│ Présentation…                              │    INTROUVABLE
-│                                            │    ┌──────────────────────┐
-│ Pour un projet, écrivez-moi :              │    │ [LOGOTYPE]  [≡ Menu] │
-│ adresse@mail                               │    │ Cette page n'existe  │
-│                                            │    │ pas.                 │
-│ Télécharger mon book (PDF, 4 Mo)           │    │ Retour aux projets   │
-└────────────────────────────────────────────┘    └──────────────────────┘
+┌────────────────────────────────────────────┐    ┌────────┬─────────────┐
+│ [LOGOTYPE]                       [Fermer]  │    │▓Client▓│ ┌─────────┐ │  colonne à l'aplat,
+│                                            │    │▓— Dis-▓│ │ image 1 │ │  fixe ; les images
+│  Projets                                   │    │▓cipline│ │         │ │  défilent à droite
+│  À propos                                  │    │▓Accro-▓│ └─────────┘ │
+│  Mentions légales                          │    │▓che   ▓│ ┌─────────┐ │
+│                                            │    │▓Texte…▓│ │ image 2 │ │
+│  FR / EN                                   │    │▓      ▓│ └─────────┘ │
+│                                            │    │▓Client▓│ ‹ Précédent │
+└────────────────────────────────────────────┘    │▓Année ▓│  Suivant ›  │
+                                                  └────────┴─────────────┘
+À PROPOS
+┌────────────────────────────────────────────┐
+│ [LOGOTYPE]  Projets  À propos  …  FR / EN  │
+│                                            │
+│ À propos (h1)                              │    INTROUVABLE
+│ Je suis Mandolina, graphiste.              │    ┌──────────────────────┐
+│ Présentation…                              │    │ [LOGOTYPE]  [≡ Menu] │
+│                                            │    │ Cette page n'existe  │
+│ Pour un projet, écrivez-moi :              │    │ pas.                 │
+│ adresse@mail                               │    │ Retour aux projets   │
+│                                            │    └──────────────────────┘
+│ Télécharger mon book (PDF, 4 Mo)           │
+└────────────────────────────────────────────┘
 ```
 
 ---
@@ -216,7 +220,7 @@ MENU OUVERT (mobile)                              PROJET (ordinateur)
 | Image en cours de chargement | L'emplacement est rempli de l'aplat du projet, à la taille finale de l'image (pas de saut de mise en page) |
 | Image introuvable | L'aplat reste ; le texte alternatif est disponible pour les lecteurs d'écran |
 | Projet sans galerie | La page montre la couverture seule |
-| Projet sans présentation | La page passe de l'en-tête à la galerie |
+| Projet sans accroche, présentation, année ou livrables | L'élément vide n'apparaît pas ; la fiche garde le client et la discipline |
 | Projet incomplet en anglais | Absent du site anglais (index et précédent / suivant) |
 | Couleur invalide dans Dashility | Aplat gris par défaut (`#727272`, texte blanc) ; le build le signale |
 | Book absent | Le lien de téléchargement n'est pas affiché |
