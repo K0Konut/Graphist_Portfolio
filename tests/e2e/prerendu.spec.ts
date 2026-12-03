@@ -48,9 +48,11 @@ test('les mentions légales et la page introuvable sont en noindex', async ({ re
     expect(await (await request.get(chemin)).text()).toContain('name="robots" content="noindex"')
 })
 
-test('sans JavaScript, le carrousel est une liste des 17 liens de projets', async ({ request }) => {
+test('sans JavaScript, l’accueil est une liste des 17 liens de projets', async ({ request }) => {
   const html = await (await request.get('/fr/')).text()
-  expect(html.match(/<a[^>]*class="carte[^"]*"[^>]*href="\/fr\/projets\//g) ?? []).toHaveLength(17)
+  expect(
+    html.match(/<a[^>]*class="[^"]*projet[^"]*"[^>]*href="\/fr\/projets\//g) ?? [],
+  ).toHaveLength(17)
 })
 
 test('le sitemap liste les projets dans les deux langues', async ({ request }) => {

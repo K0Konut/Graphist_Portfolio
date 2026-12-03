@@ -36,14 +36,19 @@ test("le menu ouvert n'a aucune violation WCAG AA détectée", async ({ page }) 
   expect((await analyser(page)).violations).toEqual([])
 })
 
-test('la carte centrale survolée garde un texte lisible (contraste AA)', async ({
+test('le projet survolé garde un texte lisible sur son aplat (contraste AA)', async ({
   page,
   isMobile,
 }) => {
   test.skip(isMobile, 'pas de survol au toucher')
   await page.goto('/fr')
-  await page.locator('.carte.centrale').hover()
-  await expect(page.locator('.carte.centrale .calque')).toHaveCSS('opacity', '0.85')
-  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'))
-  expect((await analyser(page)).violations).toEqual([])
+  // Chaque aplat de la démonstration, l'un après l'autre
+  for (const lien of await page.locator('.projet').all()) {
+    await lien.hover()
+    await expect(lien).toHaveClass(/actif/)
+    await page.waitForFunction(() =>
+      document.getAnimations().every((a) => a.playState !== 'running'),
+    )
+    expect((await analyser(page)).violations).toEqual([])
+  }
 })
