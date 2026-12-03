@@ -31,6 +31,9 @@ defineProps<{
 const ouvert = defineModel<boolean>('ouvert', { default: false })
 const menu = ref<HTMLDialogElement>()
 watch(ouvert, (o) => (o ? menu.value?.showModal() : menu.value?.close()))
+
+// Un lien du menu le referme, même celui de la page en cours (l'adresse ne change pas)
+const clicMenu = (e: MouseEvent) => (e.target as Element).closest('a') && (ouvert.value = false)
 </script>
 
 <template>
@@ -79,6 +82,7 @@ watch(ouvert, (o) => (o ? menu.value?.showModal() : menu.value?.close()))
       class="menu"
       :aria-label="menuLabel"
       @close="ouvert = false"
+      @click="clicMenu"
     >
       <div class="haut">
         <a class="nom" :href="accueilHref"><SiteLogo :label="logoLabel" /></a>

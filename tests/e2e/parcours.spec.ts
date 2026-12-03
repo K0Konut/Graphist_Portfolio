@@ -80,6 +80,13 @@ test('sur mobile, le menu plein écran garde le focus, se ferme avec Échap et c
   await expect(bouton).toBeFocused()
   await expect(bouton).toHaveAttribute('aria-expanded', 'false')
 
+  // Le lien de la page en cours referme aussi le menu
+  await page.goto('/fr')
+  await bouton.click()
+  await page.getByRole('dialog').getByRole('link', { name: 'Projets' }).click()
+  await expect(page.getByRole('dialog')).toBeHidden()
+
+  await page.goto('/fr/projets/jenlain')
   await bouton.click()
   await page.getByRole('link', { name: 'EN', exact: true }).click()
   await expect(page).toHaveURL('/en/projects/jenlain')
