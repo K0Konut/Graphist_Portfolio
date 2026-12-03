@@ -1,8 +1,8 @@
 # Architecture de contenu & UX — Mandolina, graphiste
 
-Version 0.3 — 18/11/2026 — **statut : à valider** (v0.3 : île de navigation ; v0.2 : page projet d'après la maquette de la cliente : bandeau, présentation sur deux colonnes, galerie en mosaïque)
+Version 0.4 — 03/12/2026 — **statut : à valider** (v0.4 : accueil « Index et image » et header de costamask.dev, choisis par la cliente ; v0.3 : île de navigation ; v0.2 : page projet d'après la maquette de la cliente : bandeau, présentation sur deux colonnes, galerie en mosaïque)
 
-S'appuie sur le PRD v0.3 (pages, carrousel, bilingue, Dashility), le territoire de marque v0.1 (ton : « je » + vouvoiement) et la DA v0.1 (« Aplats » : calque coloré, menu plein écran, motion posée). Aucune décision visuelle ici : les wireframes ne montrent que la structure.
+S'appuie sur le PRD v0.4 (pages, index des projets, bilingue, Dashility), le territoire de marque v0.1 (ton : « je » + vouvoiement) et la DA v0.4 (« Aplats » : aplat coloré par projet, header noir, motion posée). Aucune décision visuelle ici : les wireframes ne montrent que la structure.
 
 ---
 
@@ -10,7 +10,7 @@ S'appuie sur le PRD v0.3 (pages, carrousel, bilingue, Dashility), le territoire 
 
 ```mermaid
 flowchart TD
-    R["/"] -->|langue du navigateur| FR["/fr — Accueil (carrousel)"]
+    R["/"] -->|langue du navigateur| FR["/fr — Accueil (index des projets)"]
     R -->|langue du navigateur| EN["/en — Home"]
     FR --> P["/fr/projets/:slug — Projet"]
     FR --> A["/fr/a-propos — À propos"]
@@ -42,66 +42,59 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    A[Arrive par un lien partagé] --> B[Accueil : carrousel]
-    B --> C{Survole la carte centrale}
-    C --> D[Calque : discipline + client]
-    B --> E[Clique une voisine : elle vient au centre]
-    E --> C
+    A[Arrive par un lien partagé] --> B[Accueil : index des projets]
+    B --> C{Survole un nom}
+    C --> D[Aplat du projet + sa couverture]
+    D --> C
     D --> F[Clique : page projet]
     F --> G[Texte puis galerie]
     G --> H[Projet suivant]
     H --> G
-    G --> I[Logotype : retour à l'accueil, carrousel recentré sur ce projet]
+    G --> I[Logotype ou « Projets » : retour à l'accueil, dernier projet vu actif]
 ```
 
 1. Arrive sur `/fr` (ou directement sur un projet partagé).
-2. Le carrousel montre trois projets ; la carte centrale est la plus grande.
-3. Fait défiler (clic sur une voisine, molette, flèches du clavier, doigt).
-4. Survole la carte centrale : l'aplat montre la discipline et le client.
-5. Clique : page projet. Lit le texte, parcourt la galerie.
-6. Continue avec « Projet suivant », ou revient à l'accueil par le logotype : le carrousel est recentré sur le dernier projet vu.
+2. L'accueil montre la liste des projets et la couverture du premier.
+3. Survole les noms (ou les parcourt au clavier, ou fait défiler la liste au doigt) : chaque projet prend son aplat et montre sa couverture.
+4. Clique : page projet. Lit le texte, parcourt la galerie.
+5. Continue avec « Projet suivant », ou revient à l'accueil par le logotype ou « Projets » : le dernier projet vu est actif.
 
 ### P2 — Client freelance : juger, puis contacter
 
 1. Parcourt deux ou trois projets comme P1.
-2. Ouvre le menu, puis **À propos**.
+2. Clique **À propos** dans le header (sur mobile, après avoir ouvert le menu).
 3. Lit la présentation, puis clique sur l'adresse mail (ouvre sa messagerie) ou télécharge le book PDF dans sa langue.
 
 ### P3 — Mandolina : publier un projet
 
 1. Dans Dashility, crée une entrée « Projet » : nom, discipline, client, texte, couverture, galerie, couleur, ordre ; en français puis en anglais.
 2. Clique sur « Publier ».
-3. Le site se reconstruit et se met en ligne en quelques minutes ; le projet apparaît dans le carrousel à sa place.
+3. Le site se reconstruit et se met en ligne en quelques minutes ; le projet apparaît dans l'index à sa place.
 
 ---
 
 ## 3. Contenu par page
 
-### Île de navigation (toutes les pages)
+### Header (toutes les pages)
 
-Rattachée au bord haut de l'écran, au centre, par-dessus le contenu (DA §5).
-
-| Élément | Rôle |
-|---|---|
-| Logotype « MANDOLINA » | Lien vers l'accueil de la langue courante ; texte alternatif « Mandolina, retour à l'accueil » |
-| Bouton « ••• » | Ouvre l'île ; nom accessible « Ouvrir le menu » / « Fermer le menu », `aria-expanded` |
-
-Une fois ouverte, l'île montre :
+Barre noire suspendue au bord haut de l'écran, par-dessus le contenu (DA §5). Un lien d'évitement « Aller au contenu » le précède (visible au focus).
 
 | Ordre | Élément | Rôle |
 |---|---|---|
-| 1 | À propos | Page À propos |
-| 2 | Mentions légales | Page Mentions légales |
-| 3 | FR / EN | Même page dans l'autre langue ; la langue courante est indiquée (`aria-current`) |
+| 1 | Logotype « MANDOLINA » | Lien vers l'accueil de la langue courante ; texte alternatif « Mandolina, retour à l'accueil » |
+| 2 | Projets | Accueil ; marqué comme page en cours (`aria-current`) sur l'accueil et les pages projet |
+| 3 | À propos | Page À propos |
+| 4 | Mentions légales | Page Mentions légales |
+| 5 | FR / EN | Même page dans l'autre langue ; la langue courante est indiquée (`aria-current`) |
 
-C'est un menu déroulant, pas une fenêtre : la page reste utilisable. À l'ouverture, le focus va au premier lien ; l'île se referme avec « × », `Échap` (le focus revient au bouton), un clic hors de l'île, quand le focus la quitte, et à chaque changement de page.
+Sur mobile (767 px et moins), les éléments 2 à 5 passent dans un **menu plein écran** ouvert par le bouton « Menu » (`aria-expanded`). C'est une fenêtre modale : le focus y reste, va sur « Fermer » à l'ouverture, et revient au bouton à la fermeture (« Fermer », `Échap`, un lien du menu, ou un changement de page).
 
 ### Accueil
 
 | Section | Contenu | Message clé |
 |---|---|---|
-| Carrousel | Les projets publiés, triés par le champ « Ordre » ; une carte = l'image de couverture | Le travail, tout de suite |
-| Calque de la carte centrale | Discipline (titre souligné) et client | Ce qu'est ce projet, pour qui |
+| Index | Les projets publiés, triés par le champ « Ordre » : nom et discipline de chacun | Tout le travail, d'un coup d'œil |
+| Couverture | La couverture du projet survolé ou focalisé, entière | Le travail, tout de suite |
 
 Titre de page `h1` présent mais masqué visuellement : « Mandolina, graphiste — projets ».
 
@@ -114,7 +107,7 @@ Titre de page `h1` présent mais masqué visuellement : « Mandolina, graphiste 
 | 3 | Galerie | Les images de la galerie en mosaïque : chacune en pleine largeur, en moitié ou en tiers de la largeur de contenu, selon son champ « Largeur » ; chaque image a son texte alternatif. Galerie vide : la couverture seule |
 | 4 | Navigation | « Projet précédent » et « Projet suivant », avec le nom du projet visé ; en boucle |
 
-La couverture sert au carrousel et à l'aperçu de partage ; la page projet montre la galerie. Le nom du projet (ex. « Lutèce — Logo ») reste le titre de l'onglet et le libellé de la navigation précédent / suivant.
+La couverture sert à l'accueil et à l'aperçu de partage ; la page projet montre la galerie. Le nom du projet (ex. « Lutèce — Logo ») reste le titre de l'onglet et le libellé de la navigation précédent / suivant.
 
 ### À propos
 
@@ -143,14 +136,14 @@ Types créés par le développeur dans l'espace de Mandolina. « Trad. » : sais
 
 | Champ | Type Dashility | Trad. | Obligatoire | Usage |
 |---|---|---|---|---|
-| Nom | Texte court | oui | oui | `h1` de la page projet, navigation précédent / suivant, titre de l'onglet (ex. « Lutèce — Logo ») |
-| Discipline | Texte court | oui | oui | Titre du calque (ex. « Identité visuelle ») |
-| Client | Texte court | non | oui | Sous-titre du calque (ex. « Lutèce Destroyeuses ») |
+| Nom | Texte court | oui | oui | Index de l'accueil, navigation précédent / suivant, titre de l'onglet (ex. « Lutèce — Logo ») |
+| Discipline | Texte court | oui | oui | Index de l'accueil, bandeau de la page projet (ex. « Identité visuelle ») |
+| Client | Texte court | non | oui | Bandeau de la page projet (ex. « Lutèce Destroyeuses ») |
 | Présentation | Texte riche | oui | non | Texte de la page projet |
-| Couverture | Image (texte alternatif obligatoire) | alt : oui | oui | Carte du carrousel, première image de la page, aperçu de partage |
+| Couverture | Image (texte alternatif obligatoire) | alt : oui | oui | Image de l'accueil, page projet sans galerie, aperçu de partage |
 | Galerie | Groupe répétable : Image + Largeur (liste de choix : `pleine`, `moitie`, `tiers` ; `pleine` si vide) | alt : oui | non | Mosaïque de la page projet |
-| Couleur | Texte court (`RRGGBB`, avec ou sans `#`) | non | oui | Aplat du calque ; vérifiée au build |
-| Ordre | Nombre | non | oui | Position dans le carrousel (croissant) ; à égalité, le plus récent d'abord |
+| Couleur | Texte court (`RRGGBB`, avec ou sans `#`) | non | oui | Aplat de l'index et du bandeau, fond teinté de la page projet ; vérifiée au build |
+| Ordre | Nombre | non | oui | Position dans l'index (croissant) ; à égalité, le plus récent d'abord |
 
 **À propos** (page unique) : accroche (texte court, trad.), présentation (texte riche, trad.), adresse mail (texte court), book (fichier PDF par langue, fonction CV de Dashility).
 
@@ -158,47 +151,42 @@ Types créés par le développeur dans l'espace de Mandolina. « Trad. » : sais
 
 ---
 
-## 5. Comportement du carrousel
+## 5. Comportement de l'index
 
 | Geste | Ordinateur | Mobile |
 |---|---|---|
-| Survol de la carte centrale | Le calque apparaît | — (pas de survol) |
-| Survol d'une voisine | Curseur de clic, pas de calque | — |
-| Clic / toucher sur une voisine | Elle vient au centre | Elle vient au centre |
-| Clic / toucher sur la carte centrale | Ouvre le projet | Ouvre le projet |
-| Calque de la carte centrale | Au survol et au focus | Visible en permanence |
-| Molette, pavé tactile | Un projet par geste | — |
-| Glisser | — | Un projet par geste |
-| Clavier | `Tab` : passe d'une carte à l'autre, la carte qui reçoit le focus vient au centre et montre son calque ; `←` `→` : projet précédent / suivant ; `Entrée` : ouvre | Idem avec clavier externe |
-| Bout de la liste | Boucle : le premier projet suit le dernier | Idem |
+| Survol d'un nom | Le projet prend son aplat, sa couverture s'affiche | — (pas de survol) |
+| Défilement de la liste | — | Le projet qui passe en haut de la liste devient actif |
+| Clic / toucher sur un nom | Ouvre le projet | Ouvre le projet |
+| Clavier | `Tab` : d'un projet à l'autre, celui qui reçoit le focus devient actif ; `↑` `↓` : projet précédent / suivant, sans boucler ; `Entrée` : ouvre | Idem avec clavier externe |
 | Défilement automatique | Jamais | Jamais |
 
-**Accessibilité** : le carrousel est une liste de liens (« Projets, 17 éléments »). Chaque carte est un lien vers son projet, au nom accessible tiré du texte du calque, complété par « voir le projet » masqué (« Identité visuelle Lutèce Destroyeuses — voir le projet ») ; l'image de la carte est décorative. Sans JavaScript, la liste reste une suite de liens qui fonctionnent. Le recentrage est annoncé (« Projet 3 sur 17 »).
+**Accessibilité** : l'index est une liste de liens (« Projets, 17 éléments »), chacun nommé par son texte (« Lutèce — Logo Identité visuelle »). Les couvertures sont décoratives : la liste décrit déjà chaque projet. Sans JavaScript, la liste reste une suite de liens qui fonctionnent.
 
-**Retour à l'accueil** : depuis une page projet, le carrousel revient centré sur le dernier projet vu.
+**Retour à l'accueil** : depuis une page projet, le dernier projet vu est actif, et la liste défile jusqu'à lui.
 
 ---
 
 ## 6. Wireframes
 
 ```
-ACCUEIL — ordinateur (île par-dessus)             ACCUEIL — mobile
-┌────────────────────────────────────────────┐    ┌──────────────────────┐
-├────────┬──╭─[LOGOTYPE]  •••─╮─────┬────────┤    ├─┬─╭[LOGO] •••╮─────┬─┤
-│        │ Discipline (survol)      │        │    │ │ Discipline       │ │
-│ voisine│ Client                   │ voisine│    │v│ Client           │v│
-│        │                          │        │    │ │  (calque         │ │
-│        │      carte centrale      │        │    │ │   permanent)     │ │
-│        │                          │        │    │ │                  │ │
-└────────┴──────────────────────────┴────────┘    └─┴──────────────────┴─┘
+ACCUEIL — ordinateur (header par-dessus)          ACCUEIL — mobile
+  ╭[LOGOTYPE]  Projets  À propos  …  FR/EN╮        ╭[LOGO]   [≡ Menu]╮
+┌──────────────────────┬─────────────────────┐    ├──────────────────────┤
+│▓Nom 1     Discipline▓│                     │    │  couverture du       │
+│ Nom 2     Discipline │  couverture du      │    │  projet actif        │
+│ Nom 3     Discipline │  projet actif       │    ├──────────────────────┤
+│ …                    │                     │    │▓Nom 1▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓│
+└──────────────────────┴─────────────────────┘    │ Nom 2                │
+                                                  └──────────────────────┘
 
-MENU OUVERT                                       PROJET (ordinateur)
+MENU OUVERT (mobile)                              PROJET (ordinateur)
 ┌────────────────────────────────────────────┐    ┌──────────────────────┐
-│ [LOGOTYPE]                            [×]  │    │ [LOGOTYPE]       [≡] │
+│ [LOGOTYPE]                       [Fermer]  │    │ [LOGOTYPE] Projets … │
 │                                            │    ├──────────────────────┤
-│  À propos                                  │    │ Client — Discipline  │  bandeau couleur
-│  Mentions légales                          │    ├──────────────────────┤
-│                                            │    │  Présen-   │ tation…  │  2 colonnes
+│  Projets                                   │    │ Client — Discipline  │  bandeau couleur
+│  À propos                                  │    ├──────────────────────┤
+│  Mentions légales                          │    │  Présen-   │ tation…  │  2 colonnes
 │                                            │    │ ┌──────────────────┐ │
 │  FR / EN                                   │    │ │  image pleine    │ │
 │                                            │    │ ├────────┬─────────┤ │
@@ -206,13 +194,13 @@ MENU OUVERT                                       PROJET (ordinateur)
                                                   │ ├─────┬──┴──┬──────┤ │
 À PROPOS                                          │ │tiers│tiers│tiers │ │
 ┌────────────────────────────────────────────┐    │ └─────┴─────┴──────┘ │
-│ [LOGOTYPE]                            [≡]  │    │ ‹ Projet précédent   │
+│ [LOGOTYPE]  Projets  À propos  …  FR / EN  │    │ ‹ Projet précédent   │
 │                                            │    │     Projet suivant › │
 │ À propos (h1)                              │    └──────────────────────┘
 │ Je suis Mandolina, graphiste.              │
 │ Présentation…                              │    INTROUVABLE
 │                                            │    ┌──────────────────────┐
-│ Pour un projet, écrivez-moi :              │    │ [LOGOTYPE]       [≡] │
+│ Pour un projet, écrivez-moi :              │    │ [LOGOTYPE]  [≡ Menu] │
 │ adresse@mail                               │    │ Cette page n'existe  │
 │                                            │    │ pas.                 │
 │ Télécharger mon book (PDF, 4 Mo)           │    │ Retour aux projets   │
@@ -225,16 +213,16 @@ MENU OUVERT                                       PROJET (ordinateur)
 
 | Situation | Comportement |
 |---|---|
-| Image en cours de chargement | La carte ou l'emplacement est rempli de l'aplat du projet, à la taille finale de l'image (pas de saut de mise en page) |
+| Image en cours de chargement | L'emplacement est rempli de l'aplat du projet, à la taille finale de l'image (pas de saut de mise en page) |
 | Image introuvable | L'aplat reste ; le texte alternatif est disponible pour les lecteurs d'écran |
 | Projet sans galerie | La page montre la couverture seule |
 | Projet sans présentation | La page passe de l'en-tête à la galerie |
-| Projet incomplet en anglais | Absent du site anglais (carrousel et précédent / suivant) |
-| Couleur invalide dans Dashility | Aplat gris par défaut (`#727272`, texte blanc, calque opaque) ; le build le signale |
+| Projet incomplet en anglais | Absent du site anglais (index et précédent / suivant) |
+| Couleur invalide dans Dashility | Aplat gris par défaut (`#727272`, texte blanc) ; le build le signale |
 | Book absent | Le lien de téléchargement n'est pas affiché |
-| Un seul projet publié | Pas de voisines ni de précédent / suivant |
+| Un seul projet publié | Un index d'une ligne, pas de précédent / suivant |
 | Aucun projet publié | Accueil : « Les projets arrivent bientôt. » et lien vers À propos |
-| JavaScript désactivé | Pages pré-rendues : tout le contenu et les liens fonctionnent ; le carrousel devient une liste défilante |
+| JavaScript désactivé | Pages pré-rendues : tout le contenu et les liens fonctionnent ; l'index reste une liste de liens, avec la couverture du premier projet |
 
 ---
 
