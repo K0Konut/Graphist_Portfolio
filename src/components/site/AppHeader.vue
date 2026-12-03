@@ -1,14 +1,15 @@
 <script setup lang="ts">
-// Île de navigation (DA §5, UX §3) : encoche noire rattachée au bord haut de l'écran, logotype et « ••• ».
-// Ouverte, elle s'agrandit et montre les liens et les langues. Menu déroulant non modal : la page reste utilisable,
-// l'île se referme avec « × », Échap, un clic ou le focus hors d'elle (et à chaque page, par la mise en page).
-import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import BaseIcon from '../ui/BaseIcon.vue'
+// Header repris de costamask.dev, choisi par la cliente sur les maquettes (docs/06-maquettes/carrousels/commun.css) :
+// barre noire suspendue au bord haut, coins du bas arrondis. Sur ordinateur, liens et langues sont visibles ;
+// sur mobile, « Menu » ouvre un menu plein écran. <dialog> modal : le navigateur piège le focus, ferme avec Échap
+// et rend le focus au bouton.
+import { ref, watch } from 'vue'
 import SiteLogo from './SiteLogo.vue'
 
 export interface LienMenu {
   href: string
   label: string
+  courant?: boolean
 }
 export interface Langue extends LienMenu {
   code: string
@@ -24,231 +25,340 @@ defineProps<{
   fermerLabel: string
   menuLabel: string
   languesLabel: string
+  evitementLabel: string
 }>()
 
 const ouvert = defineModel<boolean>('ouvert', { default: false })
-const ile = ref<HTMLElement>()
-const bouton = ref<HTMLButtonElement>()
-const premierLien = ref<HTMLAnchorElement[]>([])
-
-watch(ouvert, async (estOuvert) => {
-  await nextTick()
-  if (estOuvert) premierLien.value[0]?.focus()
-})
-
-function fermer(rendreLeFocus = false) {
-  ouvert.value = false
-  if (rendreLeFocus) bouton.value?.focus()
-}
-
-// Le focus ou un clic qui quitte l'île la referme
-const dehors = (cible: EventTarget | null) => !ile.value?.contains(cible as Node | null)
-const perteDeFocus = (e: FocusEvent) => {
-  if (ouvert.value && e.relatedTarget && dehors(e.relatedTarget)) fermer()
-}
-const clic = (e: PointerEvent) => {
-  if (ouvert.value && dehors(e.target)) fermer()
-}
-onMounted(() => document.addEventListener('pointerdown', clic))
-onBeforeUnmount(() => document.removeEventListener('pointerdown', clic))
+const menu = ref<HTMLDialogElement>()
+watch(ouvert, (o) => (o ? menu.value?.showModal() : menu.value?.close()))
 </script>
 
 <template>
-  <header
-    ref="ile"
-    class="ile"
-    :class="{ ouverte: ouvert }"
-    @keydown.esc="ouvert && fermer(true)"
-    @focusout="perteDeFocus"
-  >
+  <a class="evitement" href="#contenu">{{ evitementLabel }}</a>
+  <header class="entete">
     <div class="barre">
-      <a class="logo" :href="accueilHref"><SiteLogo :label="logoLabel" /></a>
+      <a class="nom" :href="accueilHref"><SiteLogo :label="logoLabel" /></a>
+      <nav class="nav" :aria-label="menuLabel">
+        <a
+          v-for="lien in liens"
+          :key="lien.href"
+          :href="lien.href"
+          :aria-current="lien.courant ? 'page' : undefined"
+        >
+          <span class="trace">{{ lien.label }}</span>
+        </a>
+      </nav>
+      <ul class="langues" :aria-label="languesLabel">
+        <li v-for="langue in langues" :key="langue.code">
+          <a
+            :href="langue.href"
+            :hreflang="langue.code"
+            :lang="langue.code"
+            :aria-current="langue.courante ? 'page' : undefined"
+          >
+            <span class="trace">{{ langue.label }}</span>
+          </a>
+        </li>
+      </ul>
       <button
-        ref="bouton"
-        class="bouton"
+        class="bouton-menu"
+        type="button"
+        aria-haspopup="dialog"
         :aria-expanded="ouvert"
         aria-controls="menu-principal"
-        :aria-label="ouvert ? fermerLabel : ouvrirLabel"
-        @click="ouvert = !ouvert"
+        @click="ouvert = true"
       >
-        <BaseIcon :nom="ouvert ? 'fermer' : 'plus'" />
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+        {{ ouvrirLabel }}
       </button>
     </div>
 
-    <!-- Fermé, le tiroir reste dans la page pour s'animer, mais inerte : ses liens ne sont pas atteignables -->
-    <div class="tiroir" :inert="!ouvert">
-      <nav id="menu-principal" class="menu" :aria-label="menuLabel">
-        <ul class="liens">
-          <li v-for="lien in liens" :key="lien.href">
-            <a ref="premierLien" :href="lien.href">{{ lien.label }}</a>
-          </li>
-        </ul>
-        <ul class="langues" :aria-label="languesLabel">
-          <li v-for="langue in langues" :key="langue.code">
-            <a
-              :href="langue.href"
-              :hreflang="langue.code"
-              :lang="langue.code"
-              :aria-current="langue.courante ? 'page' : undefined"
-            >
-              {{ langue.label }}
-            </a>
-          </li>
-        </ul>
-      </nav>
-    </div>
+    <dialog
+      id="menu-principal"
+      ref="menu"
+      class="menu"
+      :aria-label="menuLabel"
+      @close="ouvert = false"
+    >
+      <div class="haut">
+        <a class="nom" :href="accueilHref"><SiteLogo :label="logoLabel" /></a>
+        <button class="bouton-menu" type="button" autofocus @click="ouvert = false">
+          {{ fermerLabel }}
+        </button>
+      </div>
+      <ul class="liens">
+        <li v-for="lien in liens" :key="lien.href">
+          <a :href="lien.href" :aria-current="lien.courant ? 'page' : undefined">{{
+            lien.label
+          }}</a>
+        </li>
+      </ul>
+      <ul class="langues" :aria-label="languesLabel">
+        <li v-for="langue in langues" :key="langue.code">
+          <a
+            :href="langue.href"
+            :hreflang="langue.code"
+            :lang="langue.code"
+            :aria-current="langue.courante ? 'page' : undefined"
+          >
+            {{ langue.label }}
+          </a>
+        </li>
+      </ul>
+    </dialog>
   </header>
 </template>
 
 <style scoped>
-.ile {
+.evitement {
+  position: fixed;
+  z-index: 30;
+  top: var(--espace-2);
+  left: var(--espace-3);
+  padding: var(--espace-2) var(--espace-3);
+  background: var(--noir);
+  color: var(--blanc);
+  transform: translateY(-200%);
+}
+
+.evitement:focus {
+  transform: none;
+}
+
+.entete {
   position: fixed;
   z-index: 20;
   top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: var(--ile-largeur);
-  max-width: calc(100vw - 4 * var(--ile-epaule));
-  display: grid;
-  grid-template-rows: auto 0fr;
-  /* Rattachée au bord haut : seuls les coins du bas sont arrondis */
-  border-radius: 0 0 calc(var(--ile-hauteur) / 2) calc(var(--ile-hauteur) / 2);
-  background: var(--noir);
-  color: var(--blanc);
-  transition:
-    width var(--duree-standard) var(--ease-sortie),
-    grid-template-rows var(--duree-standard) var(--ease-sortie);
-}
-
-/* Épaules : de part et d'autre, un arrondi concave raccorde l'île au bord haut de l'écran */
-.ile::before,
-.ile::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  width: var(--ile-epaule);
-  height: var(--ile-epaule);
-  pointer-events: none;
-}
-
-.ile::before {
-  right: 100%;
-  background: radial-gradient(
-    circle at 0 100%,
-    transparent calc(var(--ile-epaule) - 0.5px),
-    var(--noir) var(--ile-epaule)
-  );
-}
-
-.ile::after {
-  left: 100%;
-  background: radial-gradient(
-    circle at 100% 100%,
-    transparent calc(var(--ile-epaule) - 0.5px),
-    var(--noir) var(--ile-epaule)
-  );
-}
-
-.ouverte {
-  width: var(--ile-largeur-ouverte);
-  grid-template-rows: auto 1fr;
-  transition-duration: var(--duree-lente);
-  transition-timing-function: var(--ease-signature);
+  left: 0;
+  right: 0;
+  padding-inline: var(--gouttiere);
+  pointer-events: none; /* seule la barre capte les clics : les bords de la page restent utilisables */
 }
 
 .barre {
-  height: var(--ile-hauteur);
+  pointer-events: auto;
+  max-width: var(--entete-largeur);
+  min-height: var(--entete-hauteur);
+  margin: 0 auto;
+  padding: var(--espace-2) var(--gouttiere);
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: var(--espace-3);
-  padding: 0 var(--espace-2) 0 var(--espace-4);
-}
-
-.logo {
-  --hauteur-logo: var(--ile-logo);
+  border-radius: 0 0 var(--entete-rayon) var(--entete-rayon);
+  background: var(--noir);
   color: var(--blanc);
 }
 
-.bouton {
-  display: grid;
-  place-items: center;
-  width: var(--ile-bouton);
-  height: var(--ile-bouton);
-  border-radius: 50%;
-  font-size: var(--espace-3);
-}
-
-.bouton:hover {
-  background: var(--gris-sur-noir-fond);
-}
-
-/* Contour de focus en blanc sur l'île noire */
-.ile :focus-visible {
+/* Contour de focus en blanc sur le noir */
+.entete :focus-visible {
   outline-color: var(--blanc);
 }
 
-.tiroir {
-  overflow: hidden;
-  min-height: 0;
+.nom {
+  --hauteur-logo: var(--entete-logo);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
 }
 
-.menu {
-  display: grid;
+.nav {
+  display: flex;
+  align-items: center;
   gap: var(--espace-4);
-  padding: var(--espace-3) var(--espace-4) var(--espace-4);
-  opacity: 0;
-  transition: opacity var(--duree-rapide) var(--ease-sortie);
+  margin-left: auto;
 }
 
-.ouverte .menu {
-  opacity: 1;
-  transition: opacity var(--duree-standard) var(--ease-signature) var(--decalage-ile);
+.nav a,
+.barre .langues a {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  font-weight: 500;
+  text-decoration: none;
 }
 
-.liens,
+/* Trait sous le lien survolé ou de la page en cours */
+.trace {
+  position: relative;
+}
+
+.trace::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(-1 * var(--espace-1));
+  height: var(--soulignement);
+  background: var(--blanc);
+  transform: scaleX(0);
+  transform-origin: 0;
+  transition: transform var(--duree-standard) var(--ease-trace);
+}
+
+:hover > .trace::after,
+[aria-current] > .trace::after {
+  transform: scaleX(1);
+}
+
 .langues {
+  display: flex;
+  align-items: center;
   list-style: none;
   padding: 0;
 }
 
-.liens {
-  display: grid;
+/* « / » entre les langues */
+.barre .langues li + li::before {
+  content: '/';
+  color: var(--gris-sur-noir);
+}
+
+.barre .langues li {
+  display: flex;
+  align-items: center;
+}
+
+.bouton-menu {
+  display: none;
+  margin-left: auto;
+  align-items: center;
   gap: var(--espace-2);
+  min-height: 44px;
+  padding: 0 var(--espace-3);
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  font-size: var(--taille-legende);
+  font-weight: var(--graisse-intertitre);
+  line-height: 1;
+  transition:
+    background-color var(--duree-standard) var(--ease-signature),
+    color var(--duree-standard) var(--ease-signature);
+}
+
+.bouton-menu:hover {
+  background: var(--blanc);
+  color: var(--noir);
+}
+
+.bouton-menu svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+@media (width <= 767px) {
+  .nav,
+  .barre .langues {
+    display: none;
+  }
+
+  .barre .bouton-menu {
+    display: inline-flex;
+  }
+}
+
+/* ---------- Menu plein écran (mobile) ---------- */
+
+.menu {
+  pointer-events: auto; /* le header laisse passer les clics, pas le menu */
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  border: 0;
+  padding: var(--espace-2) var(--gouttiere) var(--espace-5);
+  background: var(--noir);
+  color: var(--blanc);
+}
+
+.menu[open] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-5);
+}
+
+.menu::backdrop {
+  background: transparent;
+}
+
+.menu :focus-visible {
+  outline-color: var(--blanc);
+}
+
+.haut {
+  min-height: var(--entete-hauteur);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--gouttiere);
+}
+
+.haut .bouton-menu {
+  display: inline-flex;
+}
+
+.liens {
+  list-style: none;
+  padding: 0 var(--gouttiere);
+  display: grid;
+  gap: var(--espace-1);
 }
 
 .liens a {
-  font-size: var(--taille-lien-ile);
-  font-weight: var(--graisse-intertitre);
-  line-height: var(--interligne-titre);
+  display: inline-flex;
+  min-height: 44px;
+  font-size: var(--taille-lien-menu);
+  font-weight: var(--graisse-titre);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: inherit;
   text-decoration: none;
 }
 
-.liens a:hover {
+.liens a[aria-current] {
   text-decoration: underline;
+  text-decoration-thickness: 4px;
+  text-underline-offset: 0.12em;
 }
 
-.langues {
-  display: flex;
+.menu .langues {
+  margin-top: auto;
+  padding-inline: var(--gouttiere);
   gap: var(--espace-4);
   font-weight: var(--graisse-intertitre);
 }
 
-.langues a {
-  text-decoration: none;
+.menu .langues a {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
   color: var(--gris-sur-noir);
+  text-decoration: none;
 }
 
-.langues a[aria-current='page'] {
+.menu .langues a[aria-current] {
   color: var(--blanc);
   text-decoration: underline;
 }
 
-/* Mouvement réduit : pas de changement de forme progressif, seulement le fondu du contenu */
-@media (prefers-reduced-motion: reduce) {
-  .ile,
-  .ouverte {
-    transition: none;
+/* Le menu se déroule depuis le header ; en mouvement réduit, il apparaît d'un coup */
+@media (prefers-reduced-motion: no-preference) {
+  .menu[open] {
+    animation: menu-entre var(--duree-lente) var(--ease-signature);
+  }
+}
+
+@keyframes menu-entre {
+  from {
+    clip-path: inset(0 0 100% 0 round 0 0 var(--entete-rayon) var(--entete-rayon));
   }
 }
 </style>

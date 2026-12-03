@@ -106,7 +106,7 @@ const format = (i: ImageProjet) => (i.largeur && i.hauteur ? i.largeur / i.haute
 }
 
 .bandeau {
-  padding: var(--degagement-ile) var(--marge) var(--espace-5);
+  padding: var(--degagement) var(--marge) var(--espace-5);
   background: var(--aplat);
   color: var(--aplat-texte);
   text-align: center;

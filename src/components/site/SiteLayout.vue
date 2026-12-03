@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Mise en page de toutes les pages : l'île de navigation + le contenu. L'île se referme quand la page change.
+// Mise en page de toutes les pages : le header + le contenu. Le menu mobile se referme quand la page change.
 import { ref, watch } from 'vue'
 import type { Textes } from '../../content/textes'
 import AppHeader, { type Langue, type LienMenu } from './AppHeader.vue'
@@ -30,8 +30,9 @@ watch(
     :fermer-label="t.fermerMenu"
     :menu-label="t.menu"
     :langues-label="t.langue"
+    :evitement-label="t.evitement"
   />
-  <main>
+  <main id="contenu">
     <slot />
   </main>
 </template>

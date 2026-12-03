@@ -19,8 +19,21 @@ const { dans } = useSeo()
     :page="route.path"
     :accueil-href="chemin('accueil', langue)"
     :liens="[
-      { href: chemin('aPropos', langue), label: t.aPropos },
-      { href: chemin('mentions', langue), label: t.mentions },
+      {
+        href: chemin('accueil', langue),
+        label: t.projets,
+        courant: route.meta.page === 'accueil' || route.meta.page === 'projet',
+      },
+      {
+        href: chemin('aPropos', langue),
+        label: t.aPropos,
+        courant: route.meta.page === 'aPropos',
+      },
+      {
+        href: chemin('mentions', langue),
+        label: t.mentions,
+        courant: route.meta.page === 'mentions',
+      },
     ]"
     :langues="
       LANGUES.map((l) => ({

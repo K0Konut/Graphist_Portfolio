@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Accueil (UX §3) : l'index des projets et leur couverture, en plein écran sous l'île, rien d'autre.
+// Accueil (UX §3) : l'index des projets et leur couverture, en plein écran sous le header, rien d'autre.
 import ProjectIndex, { type ProjetIndex } from '../components/projets/ProjectIndex.vue'
 import { dernierProjet as actif } from '../composables/useDernierProjet'
 import type { Textes } from '../content/textes'

@@ -24,15 +24,16 @@ for (const chemin of pages) {
   })
 }
 
-test("le menu ouvert n'a aucune violation WCAG AA détectée", async ({ page }) => {
+test("le menu plein écran ouvert n'a aucune violation WCAG AA détectée", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'le menu plein écran est celui du mobile')
   await page.goto('/fr')
-  await page.getByRole('button', { name: 'Ouvrir le menu' }).click()
+  await page.getByRole('button', { name: 'Menu' }).click()
   await expect(page.getByRole('link', { name: 'À propos' })).toBeVisible()
-  // Après l'entrée en cascade des liens : pendant l'animation, leur opacité partielle fausse le contraste.
-  // Attendre l'état final, pas la fin des animations (elles peuvent ne pas avoir encore démarré)
-  await page.waitForFunction(
-    () => getComputedStyle(document.querySelector('#menu-principal')!).opacity === '1',
-  )
+  // Après le déroulé du menu : pendant l'animation, le texte coupé fausse l'analyse
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'))
   expect((await analyser(page)).violations).toEqual([])
 })
 
