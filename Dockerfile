@@ -11,6 +11,5 @@ RUN npm run check-content && npx vite-ssg build
 FROM nginx:1.29-alpine
 # Relie l'image au dépôt sur GHCR (visibilité et page du paquet)
 LABEL org.opencontainers.image.source=https://github.com/K0Konut/Graphist_Portfolio
-# Maquettes des carrousels à la place du site ; revenir au site : nginx.conf et dist (voir l'historique de ce fichier)
-COPY docker/maquettes.conf /etc/nginx/conf.d/default.conf
-COPY docs/06-maquettes/carrousels /usr/share/nginx/html/
+COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/dist /usr/share/nginx/html
