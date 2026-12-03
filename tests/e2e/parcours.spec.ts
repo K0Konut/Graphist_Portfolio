@@ -95,12 +95,14 @@ test('sur mobile, le menu plein écran garde le focus, se ferme avec Échap et c
 })
 
 test('le lien d’évitement mène au contenu', async ({ page }) => {
-  await page.goto('/fr/a-propos')
+  // Barre oblique finale : la page pré-rendue, comme en production (sans elle, vite preview sert la coquille vide).
+  // Tab tombe sur le lien pré-rendu ; l'hydratation doit le garder, sinon le focus est perdu
+  await page.goto('/fr/a-propos/')
   await page.keyboard.press('Tab')
   const evitement = page.getByRole('link', { name: 'Aller au contenu' })
   await expect(evitement).toBeFocused()
   await page.keyboard.press('Enter')
-  await expect(page).toHaveURL('/fr/a-propos#contenu')
+  await expect(page).toHaveURL('/fr/a-propos/#contenu')
   await page.keyboard.press('Tab')
   await expect(page.locator('#contenu :focus')).toHaveCount(1)
 })

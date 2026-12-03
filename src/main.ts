@@ -37,4 +37,7 @@ export const createApp = ViteSSG(
       router.push(lien.pathname + lien.search + lien.hash)
     })
   },
+  // Le navigateur reprend les pages pré-rendues au lieu de les redessiner : pas de saut au démarrage,
+  // et le focus n'est plus perdu si l'on tabule avant la fin du chargement
+  { hydration: true },
 )
