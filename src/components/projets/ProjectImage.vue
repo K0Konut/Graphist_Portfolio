@@ -18,7 +18,7 @@ withDefaults(
     couleur: string
     largeur?: number
     hauteur?: number
-    remplir?: boolean // true : recadrée pour remplir son parent (carte) ; false : entière, pleine largeur (page projet)
+    remplir?: boolean // true : recadrée pour remplir son parent (couverture de l'accueil) ; false : entière, pleine largeur (page projet)
     chargement?: 'lazy' | 'eager'
     srcset?: { avif?: string; webp?: string }
     sizes?: string // largeur affichée, pour choisir la variante

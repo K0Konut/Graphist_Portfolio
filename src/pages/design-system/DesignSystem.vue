@@ -2,8 +2,8 @@
 // Vitrine du design system (docs/05-design-system.md) : chaque composant et ses états, avec les vraies données de la cliente.
 import { ref } from 'vue'
 import AppHeader from '../../components/site/AppHeader.vue'
-import ProjectCarousel from '../../components/projets/ProjectCarousel.vue'
 import ProjectImage from '../../components/projets/ProjectImage.vue'
+import ProjectIndex from '../../components/projets/ProjectIndex.vue'
 import ProjectPager from '../../components/projets/ProjectPager.vue'
 import BaseIcon from '../../components/ui/BaseIcon.vue'
 import { aplat } from '../../utils/aplat'
@@ -11,7 +11,7 @@ import imageDemo from './image-demo.svg'
 import { projets } from './projets'
 
 const menuOuvert = ref(false)
-const actif = ref(1)
+const actif = ref(0)
 const aplats = projets.map((p) => ({ ...p, ...aplat(p.couleur) }))
 const image = {
   src: imageDemo,
@@ -19,8 +19,8 @@ const image = {
   largeur: 1200,
   hauteur: 1500,
 }
-const cartes = projets.map((p, i) => ({ ...p, href: `#projet-${i + 1}`, image }))
-const icones = ['plus', 'fermer', 'precedent', 'suivant'] as const
+const index = projets.map((p, i) => ({ ...p, href: `#projet-${i + 1}`, image }))
+const icones = ['precedent', 'suivant'] as const
 const durees = [
   ['Rapide', '--duree-rapide', '150 ms'],
   ['Standard', '--duree-standard', '250 ms'],
@@ -53,26 +53,20 @@ const durees = [
     <div>
       <h1 class="titre-vitrine">Design system</h1>
       <p class="note">
-        Header ci-dessus : logotype et menu (ouvrez-le). Survolez la carte centrale, ou atteignez-la
-        avec Tab.
+        Header ci-dessus : logotype, liens et langues ; en fenêtre étroite, « Menu » ouvre le menu
+        plein écran.
       </p>
     </div>
 
     <section>
-      <h2>Carrousel</h2>
+      <h2>Index des projets</h2>
       <p class="note">
-        Les 17 projets en boucle. Clic sur une voisine : elle vient au centre ; survol de la carte
-        centrale : calque. Molette, flèches du clavier, Tab, glisser au doigt. Projet
+        L'accueil : survol, Tab ou flèches haut/bas ; le projet prend son aplat et sa couverture
+        s'affiche. Au doigt, le projet montré est celui qui passe en haut de la liste. Projet
         {{ actif + 1 }} sur {{ projets.length }}.
       </p>
-      <div class="cartes">
-        <ProjectCarousel
-          v-model:actif="actif"
-          :projets="cartes"
-          label="Projets"
-          voir-label="voir le projet"
-          :annonce="(position, total) => `Projet ${position} sur ${total}`"
-        />
+      <div class="accueil-demo">
+        <ProjectIndex v-model:actif="actif" :projets="index" label="Projets" />
       </div>
     </section>
 
@@ -205,8 +199,7 @@ section > .note {
   margin-bottom: var(--espace-4);
 }
 
-.cartes {
-  display: grid;
+.accueil-demo {
   height: 70vh;
   margin: 0 calc(var(--marge) * -1);
 }
@@ -343,7 +336,7 @@ section:hover .rail i {
   .images {
     grid-template-columns: 1fr;
   }
-  .cartes {
+  .accueil-demo {
     height: 60vh;
   }
 }

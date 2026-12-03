@@ -121,7 +121,7 @@ test('sur mobile, le projet montré est celui qui passe en haut de la liste', as
   await expect(actif(page)).toHaveAttribute('href', '/fr/projets/lutece-logo')
   await page.locator('.liste').evaluate((el) => {
     const pswc = el.querySelector<HTMLElement>('a[href="/fr/projets/pswc"]')!
-    el.scrollTop = pswc.offsetTop - el.offsetTop
+    el.scrollTop = pswc.offsetTop // la liste est le repère des offsetTop de ses liens
   })
   await expect(actif(page)).toHaveAttribute('href', '/fr/projets/pswc')
 })
