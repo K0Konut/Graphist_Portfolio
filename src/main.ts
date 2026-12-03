@@ -16,7 +16,7 @@ export const createApp = ViteSSG(
     const cle = import.meta.env.VITE_DASHILITY_ANALYTICS_KEY
     if (cle) initAnalytics({ key: cle, endpoint: 'https://dashility.costamask.dev/api/e' })
 
-    // Le carrousel retrouve le dernier projet vu au retour à l'accueil (UX §5)
+    // L'accueil garde le dernier projet vu actif au retour (UX §5)
     router.afterEach((to) => {
       if (to.meta.page !== 'projet') return
       const i = projets(to.meta.langue).findIndex((p) => p.slug === to.params.slug)
@@ -24,7 +24,7 @@ export const createApp = ViteSSG(
     })
 
     // Les composants rendent des liens natifs (design system §1) : le routeur prend les liens internes du site,
-    // sauf ceux qu'un composant a déjà traités (voisine du carrousel) et ceux que le navigateur doit ouvrir lui-même
+    // sauf ceux qu'un composant a déjà traités (clic déjà annulé) et ceux que le navigateur doit ouvrir lui-même
     document.addEventListener('click', (e) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
         return

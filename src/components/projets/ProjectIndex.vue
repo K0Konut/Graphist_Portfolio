@@ -41,8 +41,10 @@ function clavier(e: KeyboardEvent) {
 let tactile = false
 onMounted(() => {
   tactile = matchMedia('(hover: none)').matches
-  // Retour à l'accueil : le dernier projet vu reste visible (en haut de la liste au doigt)
-  liens()[actif.value]?.scrollIntoView({ block: tactile ? 'start' : 'nearest' })
+  // Retour à l'accueil : le dernier projet vu en haut de la liste (seule la liste défile, jamais la page)
+  const lien = liens()[actif.value]
+  if (lien && liste.value)
+    liste.value.scrollTop = lien.offsetTop - parseFloat(getComputedStyle(liste.value).paddingTop)
 })
 
 function defiler() {
@@ -100,6 +102,7 @@ function defiler() {
 }
 
 .liste {
+  position: relative; /* repère des offsetTop des liens */
   list-style: none;
   margin: 0;
   overflow-y: auto;

@@ -15,8 +15,6 @@ const fr = {
   site: 'Mandolina, graphiste',
   descriptionAccueil:
     'Identité visuelle, packaging, édition : une sélection de projets de Mandolina, graphiste.',
-  voir: 'voir le projet',
-  annonce: (position: number, total: number) => `Projet ${position} sur ${total}`,
   autresProjets: 'Autres projets',
   precedent: 'Projet précédent',
   suivant: 'Projet suivant',
@@ -43,8 +41,6 @@ const en: Textes = {
   site: 'Mandolina, graphic designer',
   descriptionAccueil:
     'Visual identity, packaging, publishing: a selection of projects by Mandolina, graphic designer.',
-  voir: 'view project',
-  annonce: (position, total) => `Project ${position} of ${total}`,
   autresProjets: 'Other projects',
   precedent: 'Previous project',
   suivant: 'Next project',

@@ -3,7 +3,6 @@
 import type { RouteRecordRaw } from 'vue-router'
 import { aPropos, book, mentions, projets } from '../content/contenu'
 import { textes } from '../content/textes'
-import { modulo } from '../utils/carrousel'
 import { chemin, LANGUES, PAGES, type Langue } from './pages'
 
 declare module 'vue-router' {
@@ -17,6 +16,9 @@ const AboutPage = () => import('../pages/AboutPage.vue')
 const HomePage = () => import('../pages/HomePage.vue')
 const ProjectPage = () => import('../pages/ProjectPage.vue')
 const TextPage = () => import('../pages/TextPage.vue')
+
+// Reste positif : le précédent du premier projet est le dernier
+const modulo = (i: number, n: number) => ((i % n) + n) % n
 
 const indexProjet = (langue: Langue, slug: unknown) =>
   projets(langue).findIndex((p) => p.slug === slug)

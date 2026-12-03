@@ -19,7 +19,7 @@ export interface Projet {
   client: string
   couleur: string
   presentation?: string // HTML du texte riche de Dashility
-  couverture: ImageProjet // carrousel et partage
+  couverture: ImageProjet // accueil et partage
   galerie: ImageGalerie[]
 }
 
