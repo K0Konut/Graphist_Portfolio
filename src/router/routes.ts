@@ -37,12 +37,12 @@ function routesDe(l: Langue): RouteRecordRaw[] {
       props: () => ({
         t,
         aProposHref: chemin('aPropos', l),
-        // Seulement les champs de la carte : le reste finirait en attributs dans le HTML
-        projets: projets(l).map(({ slug, discipline, client, couleur, couverture }) => ({
+        // Seulement les champs de l'index : le reste finirait en attributs dans le HTML
+        projets: projets(l).map(({ slug, nom, discipline, couleur, couverture }) => ({
           href: chemin('projet', l, slug),
+          nom,
           image: couverture,
           discipline,
-          client,
           couleur,
         })),
       }),

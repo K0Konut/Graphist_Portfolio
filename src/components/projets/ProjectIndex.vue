@@ -1,0 +1,196 @@
+<script setup lang="ts">
+// Accueil « Index et image » (maquette docs/06-maquettes/carrousels/index-image.html, choisie par la cliente) :
+// la liste des projets à gauche, la couverture du projet survolé ou focalisé à droite.
+// Sans JavaScript, c'est une simple liste de liens ; la couverture du projet actif reste affichée.
+import { onMounted, ref } from 'vue'
+import { aplat } from '../../utils/aplat'
+import ProjectImage, { type ImageProjet } from './ProjectImage.vue'
+
+export interface ProjetIndex {
+  href: string
+  nom: string
+  discipline: string
+  couleur: string
+  image: ImageProjet
+}
+
+defineProps<{ projets: ProjetIndex[]; label: string }>()
+
+const actif = defineModel<number>('actif', { default: 0 })
+const liste = ref<HTMLUListElement>()
+
+const style = (couleur: string) => {
+  const a = aplat(couleur)
+  return { '--aplat': a.couleur, '--aplat-texte': a.texte }
+}
+
+const liens = () => [...(liste.value?.querySelectorAll('a') ?? [])]
+
+function clavier(e: KeyboardEvent) {
+  const pas = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0
+  if (!pas) return
+  e.preventDefault()
+  const l = liens()
+  l[Math.min(Math.max(actif.value + pas, 0), l.length - 1)]?.focus()
+}
+
+// Au doigt, pas de survol : le projet montré est celui qui passe en haut de la liste.
+// Calculé au défilement seulement : au chargement, le dernier projet vu reste actif.
+let tactile = false
+onMounted(() => {
+  tactile = matchMedia('(hover: none)').matches
+  // Retour à l'accueil : le dernier projet vu reste visible (en haut de la liste au doigt)
+  liens()[actif.value]?.scrollIntoView({ block: tactile ? 'start' : 'nearest' })
+})
+
+function defiler() {
+  if (!tactile || !liste.value) return
+  const ligne =
+    liste.value.getBoundingClientRect().top + parseFloat(getComputedStyle(liste.value).paddingTop)
+  const i = liens().findIndex((a) => a.getBoundingClientRect().bottom > ligne)
+  if (i >= 0) actif.value = i
+}
+</script>
+
+<template>
+  <div class="index">
+    <ul ref="liste" class="liste" :aria-label="label" @keydown="clavier" @scroll.passive="defiler">
+      <li v-for="(projet, i) in projets" :key="projet.href">
+        <a
+          class="projet"
+          :class="{ actif: i === actif }"
+          :href="projet.href"
+          :style="style(projet.couleur)"
+          @pointerenter="actif = i"
+          @focus="actif = i"
+        >
+          <b>{{ projet.nom }}</b>
+          <small>{{ projet.discipline }}</small>
+        </a>
+      </li>
+    </ul>
+    <div class="cadre" aria-hidden="true">
+      <div
+        v-for="(projet, i) in projets"
+        :key="projet.href"
+        class="couverture"
+        :class="{ actif: i === actif }"
+      >
+        <!-- Couleur transparente : l'image est entière (contain), l'aplat ferait des bandes autour -->
+        <ProjectImage
+          v-bind="projet.image"
+          alt=""
+          couleur="transparent"
+          remplir
+          :chargement="i === actif ? 'eager' : 'lazy'"
+          sizes="(width <= 800px) 100vw, 60vw"
+        />
+      </div>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.index {
+  display: grid;
+  grid-template-columns: minmax(320px, 2fr) 3fr;
+  height: 100%;
+}
+
+.liste {
+  list-style: none;
+  margin: 0;
+  overflow-y: auto;
+  padding: var(--degagement-ile) var(--marge) var(--espace-5);
+  scrollbar-width: thin;
+}
+
+.projet {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: var(--espace-3);
+  padding: var(--espace-2) var(--espace-3);
+  margin-inline: calc(-1 * var(--espace-3));
+  color: var(--noir);
+  text-decoration: none;
+  background: linear-gradient(var(--aplat), var(--aplat)) no-repeat left / 0% 100%;
+  transition:
+    background-size var(--duree-rapide) var(--ease-sortie),
+    color var(--duree-rapide) var(--ease-sortie);
+}
+
+.projet.actif {
+  background-size: 100% 100%;
+  color: var(--aplat-texte);
+  transition:
+    background-size var(--duree-standard) var(--ease-signature),
+    color var(--duree-standard) var(--ease-signature);
+}
+
+.projet b {
+  font-size: clamp(1.125rem, 1.7vw, 1.625rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.projet small {
+  font-size: var(--taille-legende);
+  opacity: 0.7;
+  text-align: right;
+}
+
+.cadre {
+  position: relative;
+  overflow: hidden;
+}
+
+/* La couverture entière, sans recadrage, dans l'espace laissé par l'île */
+.couverture {
+  position: absolute;
+  inset: var(--degagement-ile) var(--marge) var(--marge);
+  opacity: 0;
+  transition: opacity var(--duree-standard) var(--ease-signature);
+}
+
+.couverture.actif {
+  opacity: 1;
+}
+
+.couverture :deep(img) {
+  object-fit: contain;
+}
+
+/* Mouvement réduit : l'aplat apparaît d'un coup au lieu de balayer la ligne (DA §7) */
+@media (prefers-reduced-motion: reduce) {
+  .projet,
+  .projet.actif {
+    transition-property: color;
+  }
+}
+
+@media (width <= 800px) {
+  .index {
+    grid-template-columns: 1fr;
+    grid-template-rows: 46svh 1fr;
+  }
+
+  .cadre {
+    order: -1;
+  }
+
+  .couverture {
+    inset: var(--degagement-ile) var(--marge) 0;
+  }
+
+  .liste {
+    padding-top: var(--espace-3);
+    padding-bottom: 40svh;
+  }
+
+  .projet small {
+    display: none;
+  }
+}
+</style>
