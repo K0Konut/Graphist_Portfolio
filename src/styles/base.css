@@ -18,7 +18,7 @@ body {
   font-weight: var(--graisse-texte);
   line-height: var(--interligne-texte);
   color: var(--noir);
-  background: var(--blanc);
+  background: var(--fond);
   -webkit-font-smoothing: antialiased;
 }
 

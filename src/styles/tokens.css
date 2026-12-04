@@ -4,6 +4,7 @@
 :root {
   /* Couleurs : le site est noir et blanc, la couleur vient des projets (DA §3) */
   --blanc: #ffffff;
+  --fond: #f8f2e6; /* fond du site : gris chaud tiré vers l'orange (choix de la cliente) */
   --noir: #000000;
   --gris: #595959; /* texte secondaire, 7:1 sur blanc */
   --gris-sur-noir: #8c8c8c; /* langue non sélectionnée dans le header, 6:1 sur noir */
