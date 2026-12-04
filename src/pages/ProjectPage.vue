@@ -155,7 +155,7 @@ const images = props.projet.galerie.length ? props.projet.galerie : [props.proje
 
 .galerie {
   display: grid;
-  gap: var(--espace-2);
+  gap: var(--espace-4);
 }
 
 .images :deep(.pager) {
