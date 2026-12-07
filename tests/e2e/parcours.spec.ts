@@ -147,6 +147,16 @@ test('page projet : la colonne de texte reste en place pendant que les images d�
   expect(Math.max(...hauteurs) - Math.min(...hauteurs)).toBeLessThan(1)
 })
 
+test('page projet : précédent / suivant restent visibles pendant le défilement', async ({
+  page,
+}) => {
+  await page.goto('/fr/projets/jenlain')
+  await page.evaluate(() => scrollTo(0, document.body.scrollHeight / 2))
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(500)
+  await expect(page.getByRole('link', { name: /Projet précédent/ })).toBeInViewport({ ratio: 1 })
+  await expect(page.getByRole('link', { name: /Projet suivant/ })).toBeInViewport({ ratio: 1 })
+})
+
 test('page projet : la fiche montre l’année et les livrables, et s’en passe s’ils sont vides', async ({
   page,
 }) => {

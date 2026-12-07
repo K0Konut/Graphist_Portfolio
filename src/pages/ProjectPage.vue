@@ -1,7 +1,8 @@
 <script setup lang="ts">
 // Page projet « Colonne fixe » (maquette docs/06-maquettes/carrousels/projet-colonne-fixe.html, choisie par la cliente) :
 // à gauche, une colonne à l'aplat du projet qui reste en place (titre, accroche, présentation, fiche) ; à droite,
-// les images entières, en lignes de 1 à 3 composées dans Dashility, puis précédent / suivant. Sur mobile, la colonne passe au-dessus.
+// les images entières, en lignes de 1 à 3 composées dans Dashility. Précédent / suivant restent à portée en bas de la colonne.
+// Sur mobile, la colonne passe au-dessus et précédent / suivant forment une barre en bas de l'écran.
 import ProjectImage, { type ImageProjet } from '../components/projets/ProjectImage.vue'
 import ProjectPager from '../components/projets/ProjectPager.vue'
 import type { Textes } from '../content/textes'
@@ -65,6 +66,14 @@ const galerie = props.projet.galerie.length ? props.projet.galerie : [[props.pro
           <dd v-for="(livrable, i) in projet.livrables" :key="i">{{ livrable }}</dd>
         </div>
       </dl>
+      <!-- Toujours à portée (retour de la cliente du 07/12) : en bas de la colonne fixe, en barre en bas de l'écran sur mobile -->
+      <ProjectPager
+        :precedent="precedent"
+        :suivant="suivant"
+        :label="t.autresProjets"
+        :precedent-label="t.precedent"
+        :suivant-label="t.suivant"
+      />
     </div>
 
     <div class="images">
@@ -80,13 +89,6 @@ const galerie = props.projet.galerie.length ? props.projet.galerie : [[props.pro
           />
         </div>
       </div>
-      <ProjectPager
-        :precedent="precedent"
-        :suivant="suivant"
-        :label="t.autresProjets"
-        :precedent-label="t.precedent"
-        :suivant-label="t.suivant"
-      />
     </div>
   </article>
 </template>
@@ -106,7 +108,7 @@ const galerie = props.projet.galerie.length ? props.projet.galerie : [[props.pro
   display: flex;
   flex-direction: column;
   gap: var(--espace-4);
-  padding: calc(var(--degagement) + var(--espace-4)) var(--marge) var(--espace-5);
+  padding: calc(var(--degagement) + var(--espace-4)) var(--marge) var(--espace-3);
   background: var(--aplat);
   color: var(--aplat-texte);
 }
@@ -152,7 +154,7 @@ const galerie = props.projet.galerie.length ? props.projet.galerie : [[props.pro
 
 .images {
   min-width: 0;
-  padding: var(--degagement) var(--marge) 0;
+  padding: var(--degagement) var(--marge) var(--espace-5);
 }
 
 .galerie {
@@ -171,8 +173,20 @@ const galerie = props.projet.galerie.length ? props.projet.galerie : [[props.pro
   min-width: 0;
 }
 
-.images :deep(.pager) {
-  padding-inline: 0;
+/* Collé en bas de la colonne même quand son texte est assez long pour la faire défiler */
+.colonne :deep(.pager) {
+  position: sticky;
+  bottom: 0;
+  padding: var(--espace-3) 0;
+  background: var(--aplat);
+}
+
+.colonne :deep(.lien) {
+  font-size: var(--taille-texte);
+}
+
+.colonne :deep(.sens) {
+  color: inherit;
 }
 
 @media (width <= 700px) {
@@ -185,8 +199,38 @@ const galerie = props.projet.galerie.length ? props.projet.galerie : [[props.pro
     height: auto;
   }
 
+  /* La barre de navigation fixe ne cache pas la dernière image */
   .images {
-    padding: var(--espace-2) 0 0;
+    padding: var(--espace-2) 0 calc(44px + 2 * var(--espace-3) + var(--espace-4));
+  }
+
+  .colonne :deep(.pager) {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 10;
+    padding: var(--espace-3) var(--marge);
+    background: var(--aplat);
+  }
+
+  /* Une ligne par nom : la barre garde sa hauteur, un nom trop long est coupé à l'écran mais lu en entier */
+  .colonne :deep(.lien) {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 44px;
+  }
+
+  .colonne :deep(.lien > span) {
+    min-width: 0;
+  }
+
+  .colonne :deep(.nom) {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .colonne :deep(.suivant) {
+    justify-content: flex-end;
   }
 
   /* Écran étroit : les images d'une ligne s'empilent, sinon elles seraient trop petites */
@@ -194,10 +238,6 @@ const galerie = props.projet.galerie.length ? props.projet.galerie : [[props.pro
   .ligne {
     display: grid;
     gap: var(--espace-4);
-  }
-
-  .images :deep(.pager) {
-    padding-inline: var(--marge);
   }
 }
 </style>
