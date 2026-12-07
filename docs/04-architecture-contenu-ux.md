@@ -1,6 +1,6 @@
 # Architecture de contenu & UX — Mandolina, graphiste
 
-Version 0.7 — 07/12/2026 — **statut : à valider** (v0.7 : surlignage de l'index à la couleur du bandeau ; v0.6 : retours de la cliente du 07/12 : galerie en lignes de 1 à 3 images (case « Même ligne »), précédent / suivant toujours à portée, visionneuse ; v0.5 : page projet « Colonne fixe » et champs accroche, année, livrables ; v0.4 : accueil « Index et image » et header de costamask.dev, choisis par la cliente ; v0.3 : île de navigation ; v0.2 : page projet d'après la maquette de la cliente : bandeau, présentation sur deux colonnes, galerie en mosaïque)
+Version 0.8 — 07/12/2026 — **statut : à valider** (v0.8 : visionneuse, pastille « agrandir » et fermeture au clic à côté ; v0.7 : surlignage de l'index à la couleur du bandeau ; v0.6 : retours de la cliente du 07/12 : galerie en lignes de 1 à 3 images (case « Même ligne »), précédent / suivant toujours à portée, visionneuse ; v0.5 : page projet « Colonne fixe » et champs accroche, année, livrables ; v0.4 : accueil « Index et image » et header de costamask.dev, choisis par la cliente ; v0.3 : île de navigation ; v0.2 : page projet d'après la maquette de la cliente : bandeau, présentation sur deux colonnes, galerie en mosaïque)
 
 S'appuie sur le PRD v0.4 (pages, index des projets, bilingue, Dashility), le territoire de marque v0.1 (ton : « je » + vouvoiement) et la DA v0.7 (« Aplats » : aplat coloré par projet dans sa page, bandeau et surlignage vert sapin, motion posée). Aucune décision visuelle ici : les wireframes ne montrent que la structure.
 
@@ -108,7 +108,7 @@ Titre de page `h1` présent mais masqué visuellement : « Mandolina, graphiste 
 
 Sur mobile, la colonne passe au-dessus des images, qui s'empilent une par ligne. Si son texte dépasse la hauteur de l'écran, elle défile seule (région focalisable au clavier) ; précédent / suivant restent collés en bas.
 
-**Visionneuse** (`<dialog>` modal, nommée « Images du projet ») : l'image en grand, entière ; « Fermer » ou `Échap` la referment, et le focus revient sur l'image cliquée ; boutons « Image précédente » / « Image suivante » et touches `←` `→`, en boucle sur toutes les images du projet ; compteur « 2 / 6 » annoncé aux lecteurs d'écran. Chaque image de la galerie est un lien vers l'image seule (« voir en grand »).
+**Visionneuse** (`<dialog>` modal, nommée « Images du projet ») : l'image en grand, entière, avec de l'air autour ; « Fermer », `Échap` ou un clic à côté de l'image la referment, et le focus revient sur l'image cliquée ; boutons « Image précédente » / « Image suivante » et touches `←` `→`, en boucle sur toutes les images du projet ; compteur « 2 / 6 » annoncé aux lecteurs d'écran. Chaque image de la galerie est un lien vers l'image seule (« voir en grand »), signalé par une pastille « agrandir » toujours visible dans son coin.
 
 La couverture sert à l'accueil et à l'aperçu de partage ; la page projet montre la galerie. Le nom du projet (ex. « Lutèce — Logo ») reste le titre de l'onglet et le libellé de la navigation précédent / suivant.
 
@@ -220,7 +220,7 @@ MENU OUVERT (mobile)                              PROJET (ordinateur)
 | Situation | Comportement |
 |---|---|
 | Image en cours de chargement | L'emplacement est rempli de l'aplat du projet, à la taille finale de l'image (pas de saut de mise en page) |
-| Image introuvable | L'aplat reste ; le texte alternatif est disponible pour les lecteurs d'écran |
+| Image introuvable | L'aplat reste, dans la page comme dans la visionneuse ; le texte alternatif est disponible pour les lecteurs d'écran |
 | Projet sans galerie | La page montre la couverture seule |
 | Galerie d'une seule image | La visionneuse s'ouvre sans flèches ni compteur |
 | Projet sans accroche, présentation, année ou livrables | L'élément vide n'apparaît pas ; la fiche garde le client et la discipline |
