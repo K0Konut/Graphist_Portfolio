@@ -157,6 +157,25 @@ test('page projet : précédent / suivant restent visibles pendant le défilemen
   await expect(page.getByRole('link', { name: /Projet suivant/ })).toBeInViewport({ ratio: 1 })
 })
 
+test('page projet : une image s’ouvre en grand, on passe à la suivante, Échap referme', async ({
+  page,
+}) => {
+  await page.goto('/fr/projets/jenlain')
+  const premiere = page.locator('.agrandir').first()
+  await premiere.click()
+  const visionneuse = page.getByRole('dialog', { name: 'Images du projet' })
+  await expect(visionneuse).toBeVisible()
+  await expect(visionneuse.locator('.compteur')).toHaveText('1 / 6')
+  await page.keyboard.press('ArrowRight')
+  await expect(visionneuse.locator('.compteur')).toHaveText('2 / 6')
+  await visionneuse.getByRole('button', { name: 'Image précédente' }).click()
+  await page.keyboard.press('ArrowLeft') // en boucle : de la première à la dernière
+  await expect(visionneuse.locator('.compteur')).toHaveText('6 / 6')
+  await page.keyboard.press('Escape')
+  await expect(visionneuse).toBeHidden()
+  await expect(premiere).toBeFocused()
+})
+
 test('page projet : la fiche montre l’année et les livrables, et s’en passe s’ils sont vides', async ({
   page,
 }) => {

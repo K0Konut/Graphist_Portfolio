@@ -3,8 +3,10 @@
 // à gauche, une colonne à l'aplat du projet qui reste en place (titre, accroche, présentation, fiche) ; à droite,
 // les images entières, en lignes de 1 à 3 composées dans Dashility. Précédent / suivant restent à portée en bas de la colonne.
 // Sur mobile, la colonne passe au-dessus et précédent / suivant forment une barre en bas de l'écran.
+import { ref } from 'vue'
 import ProjectImage, { type ImageProjet } from '../components/projets/ProjectImage.vue'
 import ProjectPager from '../components/projets/ProjectPager.vue'
+import ProjectViewer from '../components/projets/ProjectViewer.vue'
 import type { Textes } from '../content/textes'
 import { aplat } from '../utils/aplat'
 
@@ -31,6 +33,10 @@ const props = defineProps<{ t: Textes; projet: Projet; precedent?: Cible; suivan
 // La page est recréée d'un projet à l'autre (App.vue) : pas besoin de réactivité ici
 const a = aplat(props.projet.couleur)
 const galerie = props.projet.galerie.length ? props.projet.galerie : [[props.projet.couverture]]
+const images = galerie.flat()
+const enGrand = ref<number | null>(null) // image ouverte dans la visionneuse
+// Une image grandit selon son format : celles d'une même ligne ont la même hauteur
+const flex = (i: ImageProjet) => `${i.largeur && i.hauteur ? i.largeur / i.hauteur : 1} 1 0`
 </script>
 
 <template>
@@ -79,17 +85,35 @@ const galerie = props.projet.galerie.length ? props.projet.galerie : [[props.pro
     <div class="images">
       <div class="galerie">
         <div v-for="(ligne, i) in galerie" :key="i" class="ligne">
-          <ProjectImage
+          <!-- Sans JavaScript, le lien ouvre l'image seule -->
+          <a
             v-for="(image, j) in ligne"
             :key="j"
-            v-bind="image"
-            :couleur="a.couleur"
-            :sizes="`(width <= 700px) 100vw, ${Math.ceil(64 / ligne.length)}vw`"
-            :chargement="i === 0 ? 'eager' : 'lazy'"
-          />
+            class="agrandir"
+            :href="image.src"
+            :style="{ flex: flex(image) }"
+            @click.prevent="enGrand = images.indexOf(image)"
+          >
+            <ProjectImage
+              v-bind="image"
+              :couleur="a.couleur"
+              :sizes="`(width <= 700px) 100vw, ${Math.ceil(64 / ligne.length)}vw`"
+              :chargement="i === 0 ? 'eager' : 'lazy'"
+            />
+            <span class="visuellement-masque">{{ t.agrandir }}</span>
+          </a>
         </div>
       </div>
     </div>
+
+    <ProjectViewer
+      v-model:index="enGrand"
+      :images="images"
+      :label="t.visionneuse"
+      :fermer-label="t.fermerMenu"
+      :precedente-label="t.imagePrecedente"
+      :suivante-label="t.imageSuivante"
+    />
   </article>
 </template>
 
@@ -162,15 +186,16 @@ const galerie = props.projet.galerie.length ? props.projet.galerie : [[props.pro
   gap: var(--espace-5);
 }
 
-/* Les images d'une ligne ont la même hauteur et remplissent la largeur : chacune grandit selon son format */
+/* Les images d'une ligne ont la même hauteur et remplissent la largeur (flex selon le format, dans le gabarit) */
 .ligne {
   display: flex;
   gap: var(--espace-5);
 }
 
-.ligne > :deep(.image) {
-  flex: var(--ratio, 1) 1 0;
+.agrandir {
+  display: block;
   min-width: 0;
+  cursor: zoom-in;
 }
 
 /* Collé en bas de la colonne même quand son texte est assez long pour la faire défiler */
