@@ -1,6 +1,6 @@
 # Direction artistique — Mandolina, graphiste
 
-Version 0.7 — 07/12/2026 — **statut : à valider** (v0.7 : bandeau et surlignage de l'accueil en vert sapin, provisoire ; v0.6 : retours de la cliente du 07/12 : galerie en lignes de 1 à 3 images, précédent / suivant toujours à portée, visionneuse, surlignage d'une seule couleur, fond crème ; v0.5 : page projet « Colonne fixe », choisie par la cliente ; v0.4 : accueil « Index et image » et header de costamask.dev, choisis par la cliente sur les maquettes ; v0.3 : île de navigation ; v0.2 : page projet d'après la maquette de la cliente)
+Version 0.8 — 07/12/2026 — **statut : à valider** (v0.8 : visionneuse moins zoomée, pastille « agrandir », fermeture au clic à côté ; v0.7 : bandeau et surlignage de l'accueil en vert sapin, provisoire ; v0.6 : retours de la cliente du 07/12 : galerie en lignes de 1 à 3 images, précédent / suivant toujours à portée, visionneuse, surlignage d'une seule couleur, fond crème ; v0.5 : page projet « Colonne fixe », choisie par la cliente ; v0.4 : accueil « Index et image » et header de costamask.dev, choisis par la cliente sur les maquettes ; v0.3 : île de navigation ; v0.2 : page projet d'après la maquette de la cliente)
 
 S'appuie sur le PRD v0.4 (index des projets, aplat coloré par projet au survol, WCAG 2.2 AA) et le territoire de marque v0.1 (retenue, clarté, soin du détail ; « le site s'efface derrière les images »). Planche de tendance : `docs/06-maquettes/moodboard.html`.
 
@@ -141,7 +141,8 @@ Mobile — accueil
   - si le texte dépasse la hauteur de l'écran, la colonne défile seule ;
   - en bas de la colonne, **projet précédent / suivant**, toujours à portée : ils restent collés en bas même quand le texte fait défiler la colonne (retour du 07/12) ;
   - à droite, les **images en lignes de 1 à 3**, composées par la cliente (case « Même ligne » dans Dashility) : sur une ligne, les images ont la même hauteur et remplissent la largeur, chacune selon son format ; une image seule prend toute la largeur, même en portrait (elle peut dépasser la hauteur de l'écran) ; 48 px entre les images (retour du 07/12) ;
-  - un clic sur une image l'ouvre dans la **visionneuse** : l'image entière sur le fond du site, « Fermer » en haut à droite, flèches de part et d'autre, compteur « 2 / 6 » en dessous ;
+  - une **pastille « agrandir »** dans le coin bas droit de chaque image (icône sur fond crème, arrondie comme le bouton « Menu ») montre qu'elle s'ouvre en grand ; au survol ou au focus, elle s'ouvre sur « voir en grand » ;
+  - un clic sur une image l'ouvre dans la **visionneuse** : l'image entière sur le fond du site, à 85 % de la place au plus pour garder de l'air autour (toute la largeur sur mobile), « Fermer » en haut à droite, flèches de part et d'autre, compteur « 2 / 6 » en dessous ; un clic à côté de l'image la referme ;
   - pas de fond teinté : la couleur du projet vit dans la colonne ;
   - sur mobile (700 px et moins), la colonne passe au-dessus, en pleine largeur, et les images suivent en dessous, une par ligne ; précédent / suivant forment une **barre fixe en bas de l'écran**, à l'aplat du projet (un nom trop long est coupé par « … ») ; dans la visionneuse, les flèches passent en bas, autour du compteur.
 - **Accueil « Index et image »** (choix de la cliente, 03/12/2026) :
@@ -158,8 +159,8 @@ Mobile — accueil
 
 ## 6. Imagerie et icônes
 
-- **Images** : celles des projets, telles que fournies, entières sur l'accueil comme sur la page projet et dans la visionneuse. Aucun filtre, aucun effet (pas de zoom au survol, pas de noir et blanc). Le curseur loupe signale qu'une image de la page projet s'ouvre en grand.
-- **Icônes** : flèches précédent / suivant, dessinées en SVG au trait épais (page projet), et les trois traits du bouton « Menu ». Couleur héritée.
+- **Images** : celles des projets, telles que fournies, entières sur l'accueil comme sur la page projet et dans la visionneuse. Aucun filtre, aucun effet (pas de zoom au survol, pas de noir et blanc). La pastille « agrandir » et le curseur loupe signalent qu'une image de la page projet s'ouvre en grand.
+- **Icônes** : flèches précédent / suivant et « agrandir » (deux flèches vers les coins), dessinées en SVG au trait épais (page projet), et les trois traits du bouton « Menu ». Couleur héritée.
 
 ---
 
@@ -180,6 +181,7 @@ Mobile — accueil
 - **Surlignage de l'index** (le moment mémorable) : la couleur du bandeau balaie la ligne du projet survolé de gauche à droite (250 ms, `--ease-signature`) et le texte passe en blanc ; il quitte le projet plus vite qu'il n'arrive (150 ms, `--ease-sortie`). La couverture change en fondu (250 ms).
 - **Header** : le trait sous un lien se déroule de gauche à droite au survol (250 ms, `--ease-trace`). Le menu plein écran se déroule depuis le haut (500 ms, `--ease-signature`).
 - **Visionneuse** : elle apparaît en fondu (250 ms, `--ease-signature`) pendant que l'image grandit à peine, de 97 à 100 % ; elle disparaît en fondu plus court (150 ms, `--ease-sortie`). Le passage d'une image à l'autre est immédiat.
+- **Pastille « agrandir »** : au survol ou au focus, le texte « voir en grand » se déroule à côté de l'icône (250 ms, `--ease-signature`) et se replie plus vite (150 ms, `--ease-sortie`).
 
 **Ce qui ne s'anime jamais** : un défilement automatique, les images dans la page (ni zoom, ni parallaxe ; seule exception, l'ouverture de la visionneuse, en réponse à un clic), les apparitions au défilement de la page, le texte courant, les chargements (pas d'écran de chargement).
 
@@ -189,6 +191,7 @@ Mobile — accueil
 - Le surlignage de l'index apparaît d'un coup, sans balayage ; la couverture change en fondu court (150 ms).
 - Le menu plein écran apparaît d'un coup, sans se dérouler.
 - La visionneuse apparaît en fondu court (150 ms), l'image ne grandit pas.
+- La pastille se déroule en 150 ms.
 
 ---
 
