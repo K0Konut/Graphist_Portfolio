@@ -1,6 +1,6 @@
 # Direction artistique — Mandolina, graphiste
 
-Version 0.5 — 03/12/2026 — **statut : à valider** (v0.5 : page projet « Colonne fixe », choisie par la cliente ; v0.4 : accueil « Index et image » et header de costamask.dev, choisis par la cliente sur les maquettes ; v0.3 : île de navigation ; v0.2 : page projet d'après la maquette de la cliente)
+Version 0.6 — 07/12/2026 — **statut : à valider** (v0.6 : retours de la cliente du 07/12 : galerie en lignes de 1 à 3 images, précédent / suivant toujours à portée, visionneuse, surlignage d'une seule couleur, fond crème ; v0.5 : page projet « Colonne fixe », choisie par la cliente ; v0.4 : accueil « Index et image » et header de costamask.dev, choisis par la cliente sur les maquettes ; v0.3 : île de navigation ; v0.2 : page projet d'après la maquette de la cliente)
 
 S'appuie sur le PRD v0.4 (index des projets, aplat coloré par projet au survol, WCAG 2.2 AA) et le territoire de marque v0.1 (retenue, clarté, soin du détail ; « le site s'efface derrière les images »). Planche de tendance : `docs/06-maquettes/moodboard.html`.
 
@@ -37,7 +37,8 @@ Une seule, fournie par la cliente : sa maquette de l'accueil (header blanc, logo
 
 | Jeton | Valeur | Rôle | Contraste |
 |---|---|---|---|
-| `--blanc` | `#FFFFFF` | Fond de toutes les pages ; logotype et liens dans le header | 21:1 sur noir |
+| `--fond` | `#F8F2E6` | Fond de toutes les pages et de la visionneuse : gris chaud tiré vers l'orange (choix de la cliente) | noir 18,8:1, gris 6,3:1 |
+| `--blanc` | `#FFFFFF` | Logotype et liens dans le header | 21:1 sur noir |
 | `--noir` | `#000000` | Texte, fond du header et du menu, focus | 21:1 sur blanc |
 | `--gris-sur-noir` | `#8C8C8C` | Langue non sélectionnée dans le menu, « / » entre les langues | 6:1 sur noir |
 | `--gris` | `#595959` | Texte secondaire (légendes, mentions) | 7:1 sur blanc |
@@ -70,7 +71,9 @@ Saisis dans Dashility (champ texte `RRGGBB`, avec ou sans `#`, PRD §7). Couleur
 | Scénographie de diplôme | `#B9EFED` | noir | 16,6:1 |
 | Jenlain | `#FFC885` | noir | 13,9:1 |
 
-**Aplats opaques** : dans l'index de l'accueil comme dans la colonne de la page projet, l'aplat est posé sur du blanc, jamais sur une image ; c'est la colonne « aplat plein » qui compte, au-dessus de 4,5:1 pour les 17 projets (vérifié par les tests d'accessibilité). Le calque à 85 % de la maquette, posé sur l'image, a disparu avec le carrousel.
+**Surlignage de l'accueil d'une seule couleur** (retour de la cliente du 07/12) : le projet survolé ou focalisé prendra la couleur du header, la même pour tous ; la colonne de la page projet garde l'aplat du projet. Teinte à choisir sur la planche `docs/06-maquettes/surlignage/` (noir, outremer, bordeaux, vert sapin, violet ; texte blanc, 8,7:1 au moins). En attendant, l'index garde l'aplat de chaque projet.
+
+**Aplats opaques** : dans l'index de l'accueil comme dans la colonne de la page projet, l'aplat est posé sur le fond du site, jamais sur une image ; c'est la colonne « aplat plein » qui compte, au-dessus de 4,5:1 pour les 17 projets (vérifié par les tests d'accessibilité). Le calque à 85 % de la maquette, posé sur l'image, a disparu avec le carrousel.
 
 ---
 
@@ -135,9 +138,11 @@ Mobile — accueil
   - à gauche, une **colonne à l'aplat du projet** (36 % de la largeur, 340 px au moins), qui **reste en place** pendant que la page défile ; texte noir ou blanc selon `aplat()` ;
   - dans la colonne, de haut en bas : titre « Client — Discipline » en 800, accroche en 700, présentation (intertitres à la taille du texte), et en bas la **fiche** sur deux colonnes : client, discipline, année, livrables (libellés en 400, valeurs en 700, en petit) ;
   - si le texte dépasse la hauteur de l'écran, la colonne défile seule ;
-  - à droite, les **images une par une**, entières, jamais plus hautes que l'écran sous le header, 8 px entre elles ; puis projet précédent / suivant ;
+  - en bas de la colonne, **projet précédent / suivant**, toujours à portée : ils restent collés en bas même quand le texte fait défiler la colonne (retour du 07/12) ;
+  - à droite, les **images en lignes de 1 à 3**, composées par la cliente (case « Même ligne » dans Dashility) : sur une ligne, les images ont la même hauteur et remplissent la largeur, chacune selon son format ; une image seule prend toute la largeur, même en portrait (elle peut dépasser la hauteur de l'écran) ; 48 px entre les images (retour du 07/12) ;
+  - un clic sur une image l'ouvre dans la **visionneuse** : l'image entière sur le fond du site, « Fermer » en haut à droite, flèches de part et d'autre, compteur « 2 / 6 » en dessous ;
   - pas de fond teinté : la couleur du projet vit dans la colonne ;
-  - sur mobile (700 px et moins), la colonne passe au-dessus, en pleine largeur, et les images suivent en dessous.
+  - sur mobile (700 px et moins), la colonne passe au-dessus, en pleine largeur, et les images suivent en dessous, une par ligne ; précédent / suivant forment une **barre fixe en bas de l'écran**, à l'aplat du projet (un nom trop long est coupé par « … ») ; dans la visionneuse, les flèches passent en bas, autour du compteur.
 - **Accueil « Index et image »** (choix de la cliente, 03/12/2026) :
   - à gauche, la **liste des projets** : nom en 700, discipline en petit dans une colonne qui commence toujours au même endroit (la colonne des noms fait 18rem) ; le projet survolé ou focalisé est posé sur son **aplat**, texte noir ou blanc selon `aplat()` ;
   - à droite, la **couverture** du projet actif, entière (`object-fit: contain`), dans l'espace laissé par le header ; elle change en fondu ;
@@ -152,7 +157,7 @@ Mobile — accueil
 
 ## 6. Imagerie et icônes
 
-- **Images** : celles des projets, telles que fournies, entières sur l'accueil comme sur la page projet. Aucun filtre, aucun effet (pas de zoom au survol, pas de noir et blanc).
+- **Images** : celles des projets, telles que fournies, entières sur l'accueil comme sur la page projet et dans la visionneuse. Aucun filtre, aucun effet (pas de zoom au survol, pas de noir et blanc). Le curseur loupe signale qu'une image de la page projet s'ouvre en grand.
 - **Icônes** : flèches précédent / suivant, dessinées en SVG au trait épais (page projet), et les trois traits du bouton « Menu ». Couleur héritée.
 
 ---
@@ -163,8 +168,8 @@ Mobile — accueil
 
 | Jeton | Valeur | Usage |
 |---|---|---|
-| `--duree-rapide` | 150 ms | Aplat qui quitte un projet, changement de focus |
-| `--duree-standard` | 250 ms | Aplat qui arrive sur un projet, fondu de la couverture, trait sous les liens du header |
+| `--duree-rapide` | 150 ms | Aplat qui quitte un projet, changement de focus, fermeture de la visionneuse |
+| `--duree-standard` | 250 ms | Aplat qui arrive sur un projet, fondu de la couverture, trait sous les liens du header, ouverture de la visionneuse |
 | `--duree-lente` | 500 ms | Ouverture du menu plein écran |
 | `--ease-signature` | `cubic-bezier(0.2, 0, 0, 1)` | 80 % des mouvements : départ net, arrivée douce |
 | `--ease-sortie` | `cubic-bezier(0.3, 0, 1, 1)` | Disparitions (aplat qui quitte un projet) |
@@ -173,14 +178,16 @@ Mobile — accueil
 **Ce qui s'anime**
 - **Aplat de l'index** (le moment mémorable) : l'aplat du projet survolé balaie sa ligne de gauche à droite (250 ms, `--ease-signature`) et le texte prend la couleur lisible ; il quitte le projet plus vite qu'il n'arrive (150 ms, `--ease-sortie`). La couverture change en fondu (250 ms).
 - **Header** : le trait sous un lien se déroule de gauche à droite au survol (250 ms, `--ease-trace`). Le menu plein écran se déroule depuis le haut (500 ms, `--ease-signature`).
+- **Visionneuse** : elle apparaît en fondu (250 ms, `--ease-signature`) pendant que l'image grandit à peine, de 97 à 100 % ; elle disparaît en fondu plus court (150 ms, `--ease-sortie`). Le passage d'une image à l'autre est immédiat.
 
-**Ce qui ne s'anime jamais** : un défilement automatique, les images (ni zoom, ni parallaxe), les apparitions au défilement de la page, le texte courant, les chargements (pas d'écran de chargement).
+**Ce qui ne s'anime jamais** : un défilement automatique, les images dans la page (ni zoom, ni parallaxe ; seule exception, l'ouverture de la visionneuse, en réponse à un clic), les apparitions au défilement de la page, le texte courant, les chargements (pas d'écran de chargement).
 
 Écart volontaire avec la règle des trois couches de mouvement : pas de couche d'ambiance. La retenue du territoire l'emporte.
 
 **`prefers-reduced-motion: reduce`**
 - L'aplat de l'index apparaît d'un coup, sans balayage ; la couverture change en fondu court (150 ms).
 - Le menu plein écran apparaît d'un coup, sans se dérouler.
+- La visionneuse apparaît en fondu court (150 ms), l'image ne grandit pas.
 
 ---
 

@@ -1,6 +1,6 @@
 # Architecture de contenu & UX — Mandolina, graphiste
 
-Version 0.5 — 03/12/2026 — **statut : à valider** (v0.5 : page projet « Colonne fixe » et champs accroche, année, livrables ; v0.4 : accueil « Index et image » et header de costamask.dev, choisis par la cliente ; v0.3 : île de navigation ; v0.2 : page projet d'après la maquette de la cliente : bandeau, présentation sur deux colonnes, galerie en mosaïque)
+Version 0.6 — 07/12/2026 — **statut : à valider** (v0.6 : retours de la cliente du 07/12 : galerie en lignes de 1 à 3 images (case « Même ligne »), précédent / suivant toujours à portée, visionneuse ; v0.5 : page projet « Colonne fixe » et champs accroche, année, livrables ; v0.4 : accueil « Index et image » et header de costamask.dev, choisis par la cliente ; v0.3 : île de navigation ; v0.2 : page projet d'après la maquette de la cliente : bandeau, présentation sur deux colonnes, galerie en mosaïque)
 
 S'appuie sur le PRD v0.4 (pages, index des projets, bilingue, Dashility), le territoire de marque v0.1 (ton : « je » + vouvoiement) et la DA v0.4 (« Aplats » : aplat coloré par projet, header noir, motion posée). Aucune décision visuelle ici : les wireframes ne montrent que la structure.
 
@@ -67,7 +67,7 @@ flowchart LR
 
 ### P3 — Mandolina : publier un projet
 
-1. Dans Dashility, crée une entrée « Projet » : nom, discipline, client, accroche, présentation, année, livrables, couverture, galerie, couleur, ordre ; en français puis en anglais.
+1. Dans Dashility, crée une entrée « Projet » : nom, discipline, client, accroche, présentation, année, livrables, couverture, galerie (cocher « Même ligne » pour mettre une image à côté de la précédente), couleur, ordre ; en français puis en anglais.
 2. Clique sur « Publier ».
 3. Le site se reconstruit et se met en ligne en quelques minutes ; le projet apparaît dans l'index à sa place.
 
@@ -103,10 +103,12 @@ Titre de page `h1` présent mais masqué visuellement : « Mandolina, graphiste 
 | Ordre | Section | Contenu |
 |---|---|---|
 | 1 | Colonne fixe | À l'aplat du projet, reste en place pendant le défilement : « Client — Discipline » (`h1`, ex. « Lutèce Destroyeuses — Identité visuelle »), accroche, présentation (texte riche), fiche (client, discipline, année, livrables) |
-| 2 | Images | À côté de la colonne : les images de la galerie une par une, entières ; chacune a son texte alternatif. Galerie vide : la couverture seule |
-| 3 | Navigation | Sous les images : « Projet précédent » et « Projet suivant », avec le nom du projet visé ; en boucle |
+| 2 | Navigation | En bas de la colonne, toujours visible : « Projet précédent » et « Projet suivant », avec le nom du projet visé ; en boucle. Sur mobile, barre fixe en bas de l'écran |
+| 3 | Images | À côté de la colonne : les images de la galerie, entières, en lignes de 1 à 3 composées dans Dashility ; chacune a son texte alternatif. Galerie vide : la couverture seule. Un clic ouvre l'image dans la visionneuse |
 
-Sur mobile, la colonne passe au-dessus des images. Si son texte dépasse la hauteur de l'écran, elle défile seule (région focalisable au clavier).
+Sur mobile, la colonne passe au-dessus des images, qui s'empilent une par ligne. Si son texte dépasse la hauteur de l'écran, elle défile seule (région focalisable au clavier) ; précédent / suivant restent collés en bas.
+
+**Visionneuse** (`<dialog>` modal, nommée « Images du projet ») : l'image en grand, entière ; « Fermer » ou `Échap` la referment, et le focus revient sur l'image cliquée ; boutons « Image précédente » / « Image suivante » et touches `←` `→`, en boucle sur toutes les images du projet ; compteur « 2 / 6 » annoncé aux lecteurs d'écran. Chaque image de la galerie est un lien vers l'image seule (« voir en grand »).
 
 La couverture sert à l'accueil et à l'aperçu de partage ; la page projet montre la galerie. Le nom du projet (ex. « Lutèce — Logo ») reste le titre de l'onglet et le libellé de la navigation précédent / suivant.
 
@@ -145,7 +147,7 @@ Types créés par le développeur dans l'espace de Mandolina. « Trad. » : sais
 | Année | Nombre | non | non | Fiche de la page projet |
 | Livrables | Texte court, séparés par des virgules | oui | non | Fiche de la page projet, un livrable par ligne |
 | Couverture | Image (texte alternatif obligatoire) | alt : oui | oui | Image de l'accueil, page projet sans galerie, aperçu de partage |
-| Galerie | Groupe répétable : Image (le sous-champ Largeur n'est plus lu) | alt : oui | non | Images de la page projet, une par ligne |
+| Galerie | Groupe répétable : Image, Même ligne (case à cocher, clé `memeligne`) ; le sous-champ Largeur n'est plus lu | alt : oui | non | Images de la page projet. « Même ligne » cochée : l'image rejoint la ligne de la précédente, 3 images au plus par ligne (au-delà, nouvelle ligne) ; sans effet sur la première image |
 | Couleur | Texte court (`RRGGBB`, avec ou sans `#`) | non | oui | Aplat de l'index et de la colonne de la page projet ; vérifiée au build |
 | Ordre | Nombre | non | oui | Position dans l'index (croissant) ; à égalité, le plus récent d'abord |
 
@@ -188,13 +190,13 @@ MENU OUVERT (mobile)                              PROJET (ordinateur)
 ┌────────────────────────────────────────────┐    ┌────────┬─────────────┐
 │ [LOGOTYPE]                       [Fermer]  │    │▓Client▓│ ┌─────────┐ │  colonne à l'aplat,
 │                                            │    │▓— Dis-▓│ │ image 1 │ │  fixe ; les images
-│  Projets                                   │    │▓cipline│ │         │ │  défilent à droite
-│  À propos                                  │    │▓Accro-▓│ └─────────┘ │
-│  Mentions légales                          │    │▓che   ▓│ ┌─────────┐ │
-│                                            │    │▓Texte…▓│ │ image 2 │ │
-│  FR / EN                                   │    │▓      ▓│ └─────────┘ │
-│                                            │    │▓Client▓│ ‹ Précédent │
-└────────────────────────────────────────────┘    │▓Année ▓│  Suivant ›  │
+│  Projets                                   │    │▓cipline│ └─────────┘ │  défilent à droite,
+│  À propos                                  │    │▓Accro-▓│ ┌───┐ ┌───┐ │  en lignes de 1 à 3
+│  Mentions légales                          │    │▓che   ▓│ │ 2 │ │ 3 │ │  (« Même ligne »)
+│                                            │    │▓Texte…▓│ └───┘ └───┘ │
+│  FR / EN                                   │    │▓Client▓│ ┌─┐ ┌─┐ ┌─┐ │  précédent / suivant
+│                                            │    │▓‹ Préc▓│ │4│ │5│ │6│ │  restent en bas de
+└────────────────────────────────────────────┘    │▓Suiv ›▓│ └─┘ └─┘ └─┘ │  la colonne
                                                   └────────┴─────────────┘
 À PROPOS
 ┌────────────────────────────────────────────┐
@@ -220,13 +222,14 @@ MENU OUVERT (mobile)                              PROJET (ordinateur)
 | Image en cours de chargement | L'emplacement est rempli de l'aplat du projet, à la taille finale de l'image (pas de saut de mise en page) |
 | Image introuvable | L'aplat reste ; le texte alternatif est disponible pour les lecteurs d'écran |
 | Projet sans galerie | La page montre la couverture seule |
+| Galerie d'une seule image | La visionneuse s'ouvre sans flèches ni compteur |
 | Projet sans accroche, présentation, année ou livrables | L'élément vide n'apparaît pas ; la fiche garde le client et la discipline |
 | Projet incomplet en anglais | Absent du site anglais (index et précédent / suivant) |
 | Couleur invalide dans Dashility | Aplat gris par défaut (`#727272`, texte blanc) ; le build le signale |
 | Book absent | Le lien de téléchargement n'est pas affiché |
 | Un seul projet publié | Un index d'une ligne, pas de précédent / suivant |
 | Aucun projet publié | Accueil : « Les projets arrivent bientôt. » et lien vers À propos |
-| JavaScript désactivé | Pages pré-rendues : tout le contenu et les liens fonctionnent ; l'index reste une liste de liens, avec la couverture du premier projet |
+| JavaScript désactivé | Pages pré-rendues : tout le contenu et les liens fonctionnent ; l'index reste une liste de liens, avec la couverture du premier projet ; un clic sur une image de la galerie ouvre l'image seule |
 
 ---
 
