@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Page projet « Colonne fixe » (maquette docs/06-maquettes/carrousels/projet-colonne-fixe.html, choisie par la cliente) :
 // à gauche, une colonne à l'aplat du projet qui reste en place (titre, accroche, présentation, fiche) ; à droite,
-// les images une par une, entières, puis précédent / suivant. Sur mobile, la colonne passe au-dessus.
+// les images entières, en lignes de 1 à 3 composées dans Dashility, puis précédent / suivant. Sur mobile, la colonne passe au-dessus.
 import ProjectImage, { type ImageProjet } from '../components/projets/ProjectImage.vue'
 import ProjectPager from '../components/projets/ProjectPager.vue'
 import type { Textes } from '../content/textes'
@@ -17,7 +17,7 @@ export interface Projet {
   annee?: number
   livrables: string[]
   couverture: ImageProjet // accueil et partage
-  galerie: ImageProjet[]
+  galerie: ImageProjet[][] // lignes de 1 à 3 images
 }
 
 interface Cible {
@@ -29,7 +29,7 @@ const props = defineProps<{ t: Textes; projet: Projet; precedent?: Cible; suivan
 
 // La page est recréée d'un projet à l'autre (App.vue) : pas besoin de réactivité ici
 const a = aplat(props.projet.couleur)
-const images = props.projet.galerie.length ? props.projet.galerie : [props.projet.couverture]
+const galerie = props.projet.galerie.length ? props.projet.galerie : [[props.projet.couverture]]
 </script>
 
 <template>
@@ -69,14 +69,16 @@ const images = props.projet.galerie.length ? props.projet.galerie : [props.proje
 
     <div class="images">
       <div class="galerie">
-        <ProjectImage
-          v-for="(image, i) in images"
-          :key="i"
-          v-bind="image"
-          :couleur="a.couleur"
-          sizes="(width <= 700px) 100vw, 64vw"
-          :chargement="i === 0 ? 'eager' : 'lazy'"
-        />
+        <div v-for="(ligne, i) in galerie" :key="i" class="ligne">
+          <ProjectImage
+            v-for="(image, j) in ligne"
+            :key="j"
+            v-bind="image"
+            :couleur="a.couleur"
+            :sizes="`(width <= 700px) 100vw, ${Math.ceil(64 / ligne.length)}vw`"
+            :chargement="i === 0 ? 'eager' : 'lazy'"
+          />
+        </div>
       </div>
       <ProjectPager
         :precedent="precedent"
@@ -155,7 +157,18 @@ const images = props.projet.galerie.length ? props.projet.galerie : [props.proje
 
 .galerie {
   display: grid;
-  gap: var(--espace-4);
+  gap: var(--espace-5);
+}
+
+/* Les images d'une ligne ont la même hauteur et remplissent la largeur : chacune grandit selon son format */
+.ligne {
+  display: flex;
+  gap: var(--espace-5);
+}
+
+.ligne > :deep(.image) {
+  flex: var(--ratio, 1) 1 0;
+  min-width: 0;
 }
 
 .images :deep(.pager) {
@@ -174,6 +187,13 @@ const images = props.projet.galerie.length ? props.projet.galerie : [props.proje
 
   .images {
     padding: var(--espace-2) 0 0;
+  }
+
+  /* Écran étroit : les images d'une ligne s'empilent, sinon elles seraient trop petites */
+  .galerie,
+  .ligne {
+    display: grid;
+    gap: var(--espace-4);
   }
 
   .images :deep(.pager) {

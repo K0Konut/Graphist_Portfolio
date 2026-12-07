@@ -138,7 +138,13 @@ test('page projet : la colonne de texte reste en place pendant que les images d�
   await page.evaluate(() => scrollTo(0, 1500))
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(500)
   expect((await colonne.boundingBox())!.y).toBe(0)
-  await expect(page.locator('.galerie .image')).toHaveCount(3)
+  // Lignes de 1, 2 et 3 images ; sur une ligne, les images ont la même hauteur
+  await expect(page.locator('.galerie .ligne')).toHaveCount(3)
+  await expect(page.locator('.galerie .image')).toHaveCount(6)
+  const hauteurs = await page
+    .locator('.ligne:nth-child(3) .image')
+    .evaluateAll((images) => images.map((i) => i.getBoundingClientRect().height))
+  expect(Math.max(...hauteurs) - Math.min(...hauteurs)).toBeLessThan(1)
 })
 
 test('page projet : la fiche montre l’année et les livrables, et s’en passe s’ils sont vides', async ({
