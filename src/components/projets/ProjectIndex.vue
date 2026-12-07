@@ -3,14 +3,12 @@
 // la liste des projets à gauche, la couverture du projet survolé ou focalisé à droite.
 // Sans JavaScript, c'est une simple liste de liens ; la couverture du projet actif reste affichée.
 import { onMounted, ref } from 'vue'
-import { aplat } from '../../utils/aplat'
 import ProjectImage, { type ImageProjet } from './ProjectImage.vue'
 
 export interface ProjetIndex {
   href: string
   nom: string
   discipline: string
-  couleur: string
   image: ImageProjet
 }
 
@@ -18,11 +16,6 @@ defineProps<{ projets: ProjetIndex[]; label: string }>()
 
 const actif = defineModel<number>('actif', { default: 0 })
 const liste = ref<HTMLUListElement>()
-
-const style = (couleur: string) => {
-  const a = aplat(couleur)
-  return { '--aplat': a.couleur, '--aplat-texte': a.texte }
-}
 
 const liens = () => [...(liste.value?.querySelectorAll('a') ?? [])]
 
@@ -64,7 +57,6 @@ function defiler() {
           class="projet"
           :class="{ actif: i === actif }"
           :href="projet.href"
-          :style="style(projet.couleur)"
           @pointerenter="actif = i"
           @focus="actif = i"
         >
@@ -120,7 +112,8 @@ function defiler() {
   margin-inline: calc(-1 * var(--espace-3));
   color: var(--noir);
   text-decoration: none;
-  background: linear-gradient(var(--aplat), var(--aplat)) no-repeat left / 0% 100%;
+  /* Une seule couleur pour tous les projets, celle du bandeau (retour de la cliente du 07/12) */
+  background: linear-gradient(var(--bandeau), var(--bandeau)) no-repeat left / 0% 100%;
   transition:
     background-size var(--duree-rapide) var(--ease-sortie),
     color var(--duree-rapide) var(--ease-sortie);
@@ -128,7 +121,7 @@ function defiler() {
 
 .projet.actif {
   background-size: 100% 100%;
-  color: var(--aplat-texte);
+  color: var(--blanc);
   transition:
     background-size var(--duree-standard) var(--ease-signature),
     color var(--duree-standard) var(--ease-signature);
@@ -167,7 +160,7 @@ function defiler() {
   object-fit: contain;
 }
 
-/* Mouvement réduit : l'aplat apparaît d'un coup au lieu de balayer la ligne (DA §7) */
+/* Mouvement réduit : le surlignage apparaît d'un coup au lieu de balayer la ligne (DA §7) */
 @media (prefers-reduced-motion: reduce) {
   .projet,
   .projet.actif {
