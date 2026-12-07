@@ -31,7 +31,7 @@ interface ChampsProjet {
   annee?: number | null
   livrables?: string | null // séparés par des virgules ou des retours à la ligne
   couverture: ImageDashility
-  galerie?: { image: ImageDashility; memeLigne?: boolean | null }[] | null
+  galerie?: { image: ImageDashility; memeligne?: boolean | null }[] | null
   couleur: string
   ordre: number
 }
@@ -49,11 +49,11 @@ const image = (i: ImageDashility) => ({
 })
 
 /** Lignes de la galerie : une image cochée « Même ligne » rejoint la précédente, 3 images au plus par ligne */
-export function lignes<T>(galerie: { image: T; memeLigne?: boolean | null }[]): T[][] {
+export function lignes<T>(galerie: { image: T; memeligne?: boolean | null }[]): T[][] {
   const resultat: T[][] = []
-  for (const { image, memeLigne } of galerie) {
+  for (const { image, memeligne } of galerie) {
     const derniere = resultat.at(-1)
-    if (memeLigne && derniere && derniere.length < 3) derniere.push(image)
+    if (memeligne && derniere && derniere.length < 3) derniere.push(image)
     else resultat.push([image])
   }
   return resultat

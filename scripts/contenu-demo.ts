@@ -76,10 +76,10 @@ const contenu = (l: Langue) => ({
       galerie: [
         { image: image(p.nom, 2400, 1600, l) },
         { image: image(p.nom, 1200, 1500, l) },
-        { image: image(p.nom, 1200, 1500, l), memeLigne: true },
+        { image: image(p.nom, 1200, 1500, l), memeligne: true },
         { image: image(p.nom, 1600, 1600, l) },
-        { image: image(p.nom, 2400, 1600, l), memeLigne: true },
-        { image: image(p.nom, 1200, 1500, l), memeLigne: true },
+        { image: image(p.nom, 2400, 1600, l), memeligne: true },
+        { image: image(p.nom, 1200, 1500, l), memeligne: true },
       ],
       couleur: p.couleur,
       ordre: i + 1,
