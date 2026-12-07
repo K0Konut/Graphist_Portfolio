@@ -4,6 +4,7 @@
 // les images entières, en lignes de 1 à 3 composées dans Dashility. Précédent / suivant restent à portée en bas de la colonne.
 // Sur mobile, la colonne passe au-dessus et précédent / suivant forment une barre en bas de l'écran.
 import { ref } from 'vue'
+import BaseIcon from '../components/ui/BaseIcon.vue'
 import ProjectImage, { type ImageProjet } from '../components/projets/ProjectImage.vue'
 import ProjectPager from '../components/projets/ProjectPager.vue'
 import ProjectViewer from '../components/projets/ProjectViewer.vue'
@@ -101,6 +102,13 @@ const flex = (i: ImageProjet) => `${i.largeur && i.hauteur ? i.largeur / i.haute
               :chargement="i === 0 ? 'eager' : 'lazy'"
             />
             <span class="visuellement-masque">{{ t.agrandir }}</span>
+            <!-- Indice visible que l'image s'ouvre en grand (issue #63) ; le libellé ci-dessus nomme le lien -->
+            <span class="indice" aria-hidden="true">
+              <BaseIcon nom="agrandir" />
+              <span class="indice-texte"
+                ><span>{{ t.agrandir }}</span></span
+              >
+            </span>
           </a>
         </div>
       </div>
@@ -113,6 +121,7 @@ const flex = (i: ImageProjet) => `${i.largeur && i.hauteur ? i.largeur / i.haute
       :fermer-label="t.fermerMenu"
       :precedente-label="t.imagePrecedente"
       :suivante-label="t.imageSuivante"
+      :couleur="a.couleur"
     />
   </article>
 </template>
@@ -193,9 +202,52 @@ const flex = (i: ImageProjet) => `${i.largeur && i.hauteur ? i.largeur / i.haute
 }
 
 .agrandir {
+  position: relative;
   display: block;
   min-width: 0;
   cursor: zoom-in;
+}
+
+/* Pastille « agrandir » dans le coin de chaque image ; au survol ou au focus, elle s'ouvre sur « voir en grand » */
+.indice {
+  position: absolute;
+  right: var(--espace-3);
+  bottom: var(--espace-3);
+  display: flex;
+  align-items: center;
+  padding: var(--espace-2);
+  border-radius: 999px;
+  background: var(--fond);
+  color: var(--noir);
+  font-size: var(--taille-legende);
+  font-weight: var(--graisse-intertitre);
+  line-height: 1;
+  column-gap: 0;
+  transition: column-gap var(--duree-rapide) var(--ease-sortie);
+}
+
+/* Le texte se déroule en animant la piste de grille (0fr → 1fr) : pas de largeur à deviner */
+.indice-texte {
+  display: grid;
+  grid-template-columns: 0fr;
+  transition: grid-template-columns var(--duree-rapide) var(--ease-sortie);
+}
+
+.indice-texte > span {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.agrandir:is(:hover, :focus-visible) .indice {
+  column-gap: var(--espace-2);
+  transition-duration: var(--duree-standard);
+  transition-timing-function: var(--ease-signature);
+}
+
+.agrandir:is(:hover, :focus-visible) .indice-texte {
+  grid-template-columns: 1fr;
+  transition-duration: var(--duree-standard);
+  transition-timing-function: var(--ease-signature);
 }
 
 /* Collé en bas de la colonne même quand son texte est assez long pour la faire défiler */
