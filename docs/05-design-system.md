@@ -1,6 +1,6 @@
 # Design system — Mandolina, graphiste
 
-Version 0.6 — 07/12/2026 — **statut : à valider** (v0.6 : jetons `--bandeau` et `--gris-sur-bandeau`, surlignage de l'index ; v0.5 : `ProjectViewer`, galerie en lignes, `ProjectPager` dans la colonne, `--fond` ; v0.4 : tokens de la page projet « Colonne fixe » ; v0.3 : `ProjectIndex` remplace le carrousel et la carte, header de costamask.dev à la place de l'île ; v0.2 : carrousel)
+Version 0.7 — 07/12/2026 — **statut : à valider** (v0.7 : `ProjectViewer` moins zoomée et fermée au clic à côté, prop `couleur`, icône `agrandir`, pastille de la galerie ; v0.6 : jetons `--bandeau` et `--gris-sur-bandeau`, surlignage de l'index ; v0.5 : `ProjectViewer`, galerie en lignes, `ProjectPager` dans la colonne, `--fond` ; v0.4 : tokens de la page projet « Colonne fixe » ; v0.3 : `ProjectIndex` remplace le carrousel et la carte, header de costamask.dev à la place de l'île ; v0.2 : carrousel)
 
 S'appuie sur la DA v0.4 (« Aplats » : tokens de couleur, typographie, motion, index et header) et l'architecture UX v0.4 (pages, index, états). Vitrine : `npm run dev`, puis `/design-system.html` (développement seulement, absente du build).
 
@@ -91,7 +91,7 @@ Règle de la DA §3, testée sur les 17 couleurs de la cliente (`tests/unit/apla
 
 ### `BaseIcon`
 
-- Props : `nom` (`precedent`, `suivant`).
+- Props : `nom` (`precedent`, `suivant`, `agrandir`).
 - Taille : `1em`, réglée par la `font-size` du parent ; couleur héritée. Toujours `aria-hidden` : le libellé est sur le lien.
 
 ### `ProjectImage`
@@ -135,12 +135,12 @@ Règle de la DA §3, testée sur les 17 couleurs de la cliente (`tests/unit/apla
 ### `ProjectViewer`
 
 - Rôle : la visionneuse de la page projet (UX §3) : une image de la galerie en grand, entière.
-- Props : `images` (`ImageProjet[]`, toutes les images de la galerie à plat), `label` (« Images du projet »), `fermerLabel`, `precedenteLabel`, `suivanteLabel`. `v-model:index` : l'image ouverte, `null` quand la visionneuse est fermée.
-- Structure : `<dialog>` modal (le navigateur piège le focus, ferme avec `Échap` et rend le focus au lien cliqué), « Fermer » en haut à droite (focus à l'ouverture), `ProjectImage` en mode remplir avec `object-fit: contain`, flèches `BaseIcon` (libellés masqués visuellement), compteur `aria-live="polite"`. Fond `--fond`.
-- Gestes : boutons et touches `←` `→`, en boucle. Une seule image : ni flèches ni compteur.
-- Mobile (700 px et moins) : l'image prend toute la largeur, flèches en bas autour du compteur.
+- Props : `images` (`ImageProjet[]`, toutes les images de la galerie à plat), `couleur` (aplat du projet, à la place d'une image en chargement ou introuvable), `label` (« Images du projet »), `fermerLabel`, `precedenteLabel`, `suivanteLabel`. `v-model:index` : l'image ouverte, `null` quand la visionneuse est fermée.
+- Structure : `<dialog>` modal (le navigateur piège le focus, ferme avec `Échap` et rend le focus au lien cliqué), « Fermer » en haut à droite (focus à l'ouverture), `ProjectImage` à la taille exacte de son format, centrée, 85 % de la place au plus (`container-type: size`, largeur `min(85cqw, 85cqh × ratio)`), flèches `BaseIcon` (libellés masqués visuellement), compteur `aria-live="polite"`. Fond `--fond`.
+- Gestes : boutons et touches `←` `→`, en boucle. Une seule image : ni flèches ni compteur. Un clic hors de l'image et des boutons (fond, marges, compteur) referme la visionneuse ; l'image a exactement la taille visible, donc un clic à côté ne tombe jamais sur elle.
+- Mobile (700 px et moins) : l'image prend toute la place (100 %), flèches en bas autour du compteur.
 - Motion : fondu d'opacité 250 ms (`--ease-signature`) et image de 97 à 100 % à l'ouverture (`@starting-style`), fondu 150 ms (`--ease-sortie`) à la fermeture (`transition-behavior: allow-discrete`). Mouvement réduit : fondu court seul. Un navigateur sans `@starting-style` ouvre et ferme sans transition.
-- Sur la page : chaque image de la galerie est un lien vers l'image seule (curseur loupe, texte masqué « voir en grand ») ; le clic l'ouvre dans la visionneuse. Sans JavaScript, le lien ouvre l'image.
+- Sur la page : chaque image de la galerie est un lien vers l'image seule (curseur loupe, texte masqué « voir en grand ») ; le clic l'ouvre dans la visionneuse. Une pastille `aria-hidden` (icône `agrandir`, fond `--fond`, arrondie) est posée en bas à droite de l'image ; au survol ou au focus, « voir en grand » s'y déroule (piste de grille `0fr` → `1fr`, 250 ms). Au toucher, elle reste une icône. Sans JavaScript, le lien ouvre l'image.
 
 ---
 

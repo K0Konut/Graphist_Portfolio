@@ -5,6 +5,7 @@ import AppHeader from '../../components/site/AppHeader.vue'
 import ProjectImage from '../../components/projets/ProjectImage.vue'
 import ProjectIndex from '../../components/projets/ProjectIndex.vue'
 import ProjectPager from '../../components/projets/ProjectPager.vue'
+import ProjectViewer from '../../components/projets/ProjectViewer.vue'
 import BaseIcon from '../../components/ui/BaseIcon.vue'
 import { aplat } from '../../utils/aplat'
 import imageDemo from './image-demo.svg'
@@ -19,6 +20,13 @@ const image = {
   largeur: 1200,
   hauteur: 1500,
 }
+// La visionneuse : deux images, puis une introuvable (l'aplat du projet tient sa place)
+const galerie = [
+  image,
+  { ...image, alt: 'Image de démonstration à rayures, deuxième' },
+  { src: '/introuvable.jpg', alt: 'Image introuvable', largeur: 1200, hauteur: 1500 },
+]
+const enGrand = ref<number | null>(null)
 const index = projets.map((p, i) => ({ ...p, href: `#projet-${i + 1}`, image }))
 const icones = ['precedent', 'suivant'] as const
 const durees = [
@@ -139,6 +147,31 @@ const durees = [
         label="Autres projets"
         precedent-label="Projet précédent"
         suivant-label="Projet suivant"
+      />
+    </section>
+
+    <section>
+      <h2>Visionneuse</h2>
+      <p class="note">
+        Cliquez une image : elle s'ouvre en grand. Flèches ou ← →, en boucle ; Fermer ou Échap. La
+        troisième est introuvable.
+      </p>
+      <ul class="miniatures">
+        <li v-for="(img, i) in galerie" :key="i">
+          <button type="button" @click="enGrand = i">
+            <ProjectImage v-bind="img" couleur="#ef6f96" />
+            <span class="visuellement-masque">voir en grand</span>
+          </button>
+        </li>
+      </ul>
+      <ProjectViewer
+        v-model:index="enGrand"
+        :images="galerie"
+        couleur="#ef6f96"
+        label="Images du projet"
+        fermer-label="Fermer"
+        precedente-label="Image précédente"
+        suivante-label="Image suivante"
       />
     </section>
 
@@ -281,6 +314,19 @@ section > .note {
   font-size: var(--taille-intertitre);
   font-weight: var(--graisse-intertitre);
   line-height: var(--interligne-titre);
+}
+
+.miniatures {
+  display: flex;
+  gap: var(--espace-3);
+  list-style: none;
+  padding: 0;
+}
+
+.miniatures button {
+  display: block;
+  width: 120px;
+  cursor: zoom-in;
 }
 
 .images {
