@@ -1,8 +1,8 @@
 # Architecture de contenu & UX — Mandolina, graphiste
 
-Version 0.6 — 07/12/2026 — **statut : à valider** (v0.6 : retours de la cliente du 07/12 : galerie en lignes de 1 à 3 images (case « Même ligne »), précédent / suivant toujours à portée, visionneuse ; v0.5 : page projet « Colonne fixe » et champs accroche, année, livrables ; v0.4 : accueil « Index et image » et header de costamask.dev, choisis par la cliente ; v0.3 : île de navigation ; v0.2 : page projet d'après la maquette de la cliente : bandeau, présentation sur deux colonnes, galerie en mosaïque)
+Version 0.7 — 07/12/2026 — **statut : à valider** (v0.7 : surlignage de l'index à la couleur du bandeau ; v0.6 : retours de la cliente du 07/12 : galerie en lignes de 1 à 3 images (case « Même ligne »), précédent / suivant toujours à portée, visionneuse ; v0.5 : page projet « Colonne fixe » et champs accroche, année, livrables ; v0.4 : accueil « Index et image » et header de costamask.dev, choisis par la cliente ; v0.3 : île de navigation ; v0.2 : page projet d'après la maquette de la cliente : bandeau, présentation sur deux colonnes, galerie en mosaïque)
 
-S'appuie sur le PRD v0.4 (pages, index des projets, bilingue, Dashility), le territoire de marque v0.1 (ton : « je » + vouvoiement) et la DA v0.4 (« Aplats » : aplat coloré par projet, header noir, motion posée). Aucune décision visuelle ici : les wireframes ne montrent que la structure.
+S'appuie sur le PRD v0.4 (pages, index des projets, bilingue, Dashility), le territoire de marque v0.1 (ton : « je » + vouvoiement) et la DA v0.7 (« Aplats » : aplat coloré par projet dans sa page, bandeau et surlignage vert sapin, motion posée). Aucune décision visuelle ici : les wireframes ne montrent que la structure.
 
 ---
 
@@ -55,7 +55,7 @@ flowchart LR
 
 1. Arrive sur `/fr` (ou directement sur un projet partagé).
 2. L'accueil montre la liste des projets et la couverture du premier.
-3. Survole les noms (ou les parcourt au clavier, ou fait défiler la liste au doigt) : chaque projet prend son aplat et montre sa couverture.
+3. Survole les noms (ou les parcourt au clavier, ou fait défiler la liste au doigt) : chaque projet se surligne et montre sa couverture.
 4. Clique : page projet. Lit le texte et la fiche dans la colonne, fait défiler les images à côté.
 5. Continue avec « Projet suivant », ou revient à l'accueil par le logotype ou « Projets » : le dernier projet vu est actif.
 
@@ -77,7 +77,7 @@ flowchart LR
 
 ### Header (toutes les pages)
 
-Barre noire suspendue au bord haut de l'écran, par-dessus le contenu (DA §5). Un lien d'évitement « Aller au contenu » le précède (visible au focus).
+Barre suspendue au bord haut de l'écran, à la couleur du bandeau, par-dessus le contenu (DA §5). Un lien d'évitement « Aller au contenu » le précède (visible au focus).
 
 | Ordre | Élément | Rôle |
 |---|---|---|
@@ -148,7 +148,7 @@ Types créés par le développeur dans l'espace de Mandolina. « Trad. » : sais
 | Livrables | Texte court, séparés par des virgules | oui | non | Fiche de la page projet, un livrable par ligne |
 | Couverture | Image (texte alternatif obligatoire) | alt : oui | oui | Image de l'accueil, page projet sans galerie, aperçu de partage |
 | Galerie | Groupe répétable : Image, Même ligne (case à cocher, clé `memeligne`) ; le sous-champ Largeur n'est plus lu | alt : oui | non | Images de la page projet. « Même ligne » cochée : l'image rejoint la ligne de la précédente, 3 images au plus par ligne (au-delà, nouvelle ligne) ; sans effet sur la première image |
-| Couleur | Texte court (`RRGGBB`, avec ou sans `#`) | non | oui | Aplat de l'index et de la colonne de la page projet ; vérifiée au build |
+| Couleur | Texte court (`RRGGBB`, avec ou sans `#`) | non | oui | Aplat de la colonne de la page projet ; vérifiée au build |
 | Ordre | Nombre | non | oui | Position dans l'index (croissant) ; à égalité, le plus récent d'abord |
 
 **À propos** (page unique) : accroche (texte court, trad.), présentation (texte riche, trad.), adresse mail (texte court), book (fichier PDF par langue, fonction CV de Dashility).
@@ -161,7 +161,7 @@ Types créés par le développeur dans l'espace de Mandolina. « Trad. » : sais
 
 | Geste | Ordinateur | Mobile |
 |---|---|---|
-| Survol d'un nom | Le projet prend son aplat, sa couverture s'affiche | — (pas de survol) |
+| Survol d'un nom | Le projet se surligne à la couleur du bandeau, sa couverture s'affiche | — (pas de survol) |
 | Défilement de la liste | — | Le projet qui passe en haut de la liste devient actif |
 | Clic / toucher sur un nom | Ouvre le projet | Ouvre le projet |
 | Clavier | `Tab` : d'un projet à l'autre, celui qui reçoit le focus devient actif ; `↑` `↓` : projet précédent / suivant, sans boucler ; `Entrée` : ouvre | Idem avec clavier externe |
