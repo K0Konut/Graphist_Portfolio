@@ -1,13 +1,14 @@
 <script setup lang="ts">
 // Visionneuse de la page projet (retour de la cliente du 07/12) : une image de la galerie en grand, entière.
 // <dialog> modal comme le menu (AppHeader) : le navigateur piège le focus, ferme avec Échap et rend le focus au lien.
-// Flèches gauche / droite et boutons pour passer d'une image à l'autre, en boucle.
+// Flèches gauche / droite et boutons pour passer d'une image à l'autre, en boucle. Un clic à côté de l'image la referme.
 import { ref, watch } from 'vue'
 import BaseIcon from '../ui/BaseIcon.vue'
 import ProjectImage, { type ImageProjet } from './ProjectImage.vue'
 
 const props = defineProps<{
   images: ImageProjet[]
+  couleur: string // aplat du projet : tient la place de l'image pendant le chargement ou si elle manque
   label: string
   fermerLabel: string
   precedenteLabel: string
@@ -20,6 +21,11 @@ watch(index, (i, avant) => {
   if (i === null) dialogue.value?.close()
   else if (avant === null) dialogue.value?.showModal()
 })
+
+// Tout clic hors de l'image et des boutons (fond, marges, compteur) referme la visionneuse
+const clic = (e: MouseEvent) => {
+  if (!(e.target as Element).closest('.image, button')) index.value = null
+}
 
 const aller = (pas: number) => {
   if (index.value === null) return
@@ -34,6 +40,7 @@ const aller = (pas: number) => {
     class="visionneuse"
     :aria-label="label"
     @close="index = null"
+    @click="clic"
     @keydown.left="aller(-1)"
     @keydown.right="aller(1)"
   >
@@ -44,9 +51,8 @@ const aller = (pas: number) => {
       <ProjectImage
         :key="index"
         v-bind="images[index]"
-        couleur="transparent"
-        remplir
-        sizes="100vw"
+        :couleur="couleur"
+        sizes="85vw"
         chargement="eager"
       />
     </div>
@@ -74,7 +80,7 @@ const aller = (pas: number) => {
   height: 100%;
   max-height: none;
   border: 0;
-  padding: var(--espace-3) var(--marge);
+  padding: var(--espace-4) var(--marge);
   background: var(--fond);
   color: var(--noir);
   opacity: 0;
@@ -91,7 +97,7 @@ const aller = (pas: number) => {
     'precedente cadre suivante' 1fr
     '. compteur .' auto
     / auto 1fr auto;
-  gap: var(--espace-3);
+  gap: var(--espace-4);
   align-items: center;
   opacity: 1;
   transition-duration: var(--duree-standard);
@@ -108,21 +114,25 @@ const aller = (pas: number) => {
   background: transparent;
 }
 
+/* L'image est à la taille exacte de son format (unités du conteneur), jamais plus de 85 % de la place : de l'air
+   autour, et un clic à côté tombe sur le cadre, pas sur l'image (issue #63) */
 .cadre {
   grid-area: cadre;
-  position: relative;
+  display: grid;
+  place-items: center;
   height: 100%;
+  container-type: size;
   transition: scale var(--duree-standard) var(--ease-signature);
+}
+
+.cadre :deep(.image) {
+  width: min(85cqw, 85cqh * var(--ratio, 1));
 }
 
 @starting-style {
   .visionneuse[open] .cadre {
     scale: 0.97;
   }
-}
-
-.cadre :deep(img) {
-  object-fit: contain;
 }
 
 .fermer {
@@ -169,6 +179,10 @@ const aller = (pas: number) => {
       'cadre cadre cadre' 1fr
       'precedente compteur suivante' auto
       / auto 1fr auto;
+  }
+
+  .cadre :deep(.image) {
+    width: min(100cqw, 100cqh * var(--ratio, 1));
   }
 }
 

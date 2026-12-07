@@ -20,7 +20,7 @@ const image = {
   largeur: 1200,
   hauteur: 1500,
 }
-// La visionneuse : deux images, puis une introuvable (l'aplat transparent laisse le fond)
+// La visionneuse : deux images, puis une introuvable (l'aplat du projet tient sa place)
 const galerie = [
   image,
   { ...image, alt: 'Image de démonstration à rayures, deuxième' },
@@ -167,6 +167,7 @@ const durees = [
       <ProjectViewer
         v-model:index="enGrand"
         :images="galerie"
+        couleur="#ef6f96"
         label="Images du projet"
         fermer-label="Fermer"
         precedente-label="Image précédente"

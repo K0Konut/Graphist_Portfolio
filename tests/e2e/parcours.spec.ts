@@ -174,6 +174,22 @@ test('page projet : une image s’ouvre en grand, on passe à la suivante, Écha
   await page.keyboard.press('Escape')
   await expect(visionneuse).toBeHidden()
   await expect(premiere).toBeFocused()
+
+  // Un clic sur l'image la laisse ouverte, un clic à côté la referme (issue #63)
+  await premiere.click()
+  await expect(visionneuse).toBeVisible()
+  const image = visionneuse.locator('.image')
+  await image.click()
+  await expect(visionneuse).toBeVisible()
+  const boite = (await image.boundingBox())!
+  await page.mouse.click(boite.x + boite.width / 2, boite.y - 10)
+  await expect(visionneuse).toBeHidden()
+})
+
+test('page projet : chaque image montre qu’elle s’ouvre en grand', async ({ page }) => {
+  await page.goto('/fr/projets/jenlain')
+  await expect(page.locator('.agrandir .indice')).toHaveCount(6)
+  await expect(page.locator('.agrandir .indice').first()).toBeVisible()
 })
 
 test('page projet : la fiche montre l’année et les livrables, et s’en passe s’ils sont vides', async ({
