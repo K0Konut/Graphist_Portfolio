@@ -72,11 +72,14 @@ const contenu = (l: Langue) => ({
               l === 'fr' ? 'Logo, Affiches, Réseaux sociaux' : 'Logo, Posters, Social media',
           }),
       couverture: image(p.nom, 1200, 1500, l),
-      // Formats variés : paysage, portrait, carré (une image par ligne sur la page projet)
+      // Formats variés en lignes de 1, 2 et 3 images (« Même ligne » cochée sur la page projet)
       galerie: [
         { image: image(p.nom, 2400, 1600, l) },
         { image: image(p.nom, 1200, 1500, l) },
+        { image: image(p.nom, 1200, 1500, l), memeligne: true },
         { image: image(p.nom, 1600, 1600, l) },
+        { image: image(p.nom, 2400, 1600, l), memeligne: true },
+        { image: image(p.nom, 1200, 1500, l), memeligne: true },
       ],
       couleur: p.couleur,
       ordre: i + 1,
