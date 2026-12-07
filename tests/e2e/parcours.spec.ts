@@ -12,7 +12,7 @@ test.describe('ordinateur', () => {
     await expect(actif(page)).toHaveAttribute('href', '/fr/projets/lutece-logo')
     await expect(couverture(page)).toBeVisible()
 
-    // Survol d'un nom : il prend l'aplat du projet et sa couverture s'affiche, sans ouvrir le projet
+    // Survol d'un nom : il se surligne et sa couverture s'affiche, sans ouvrir le projet
     const pswc = page.getByRole('link', { name: 'PSWC Identité visuelle et événementiel' })
     await pswc.hover()
     await expect(actif(page)).toHaveAttribute('href', '/fr/projets/pswc')
@@ -138,7 +138,42 @@ test('page projet : la colonne de texte reste en place pendant que les images d�
   await page.evaluate(() => scrollTo(0, 1500))
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(500)
   expect((await colonne.boundingBox())!.y).toBe(0)
-  await expect(page.locator('.galerie .image')).toHaveCount(3)
+  // Lignes de 1, 2 et 3 images ; sur une ligne, les images ont la même hauteur
+  await expect(page.locator('.galerie .ligne')).toHaveCount(3)
+  await expect(page.locator('.galerie .image')).toHaveCount(6)
+  const hauteurs = await page
+    .locator('.ligne:nth-child(3) .image')
+    .evaluateAll((images) => images.map((i) => i.getBoundingClientRect().height))
+  expect(Math.max(...hauteurs) - Math.min(...hauteurs)).toBeLessThan(1)
+})
+
+test('page projet : précédent / suivant restent visibles pendant le défilement', async ({
+  page,
+}) => {
+  await page.goto('/fr/projets/jenlain')
+  await page.evaluate(() => scrollTo(0, document.body.scrollHeight / 2))
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(500)
+  await expect(page.getByRole('link', { name: /Projet précédent/ })).toBeInViewport({ ratio: 1 })
+  await expect(page.getByRole('link', { name: /Projet suivant/ })).toBeInViewport({ ratio: 1 })
+})
+
+test('page projet : une image s’ouvre en grand, on passe à la suivante, Échap referme', async ({
+  page,
+}) => {
+  await page.goto('/fr/projets/jenlain')
+  const premiere = page.locator('.agrandir').first()
+  await premiere.click()
+  const visionneuse = page.getByRole('dialog', { name: 'Images du projet' })
+  await expect(visionneuse).toBeVisible()
+  await expect(visionneuse.locator('.compteur')).toHaveText('1 / 6')
+  await page.keyboard.press('ArrowRight')
+  await expect(visionneuse.locator('.compteur')).toHaveText('2 / 6')
+  await visionneuse.getByRole('button', { name: 'Image précédente' }).click()
+  await page.keyboard.press('ArrowLeft') // en boucle : de la première à la dernière
+  await expect(visionneuse.locator('.compteur')).toHaveText('6 / 6')
+  await page.keyboard.press('Escape')
+  await expect(visionneuse).toBeHidden()
+  await expect(premiere).toBeFocused()
 })
 
 test('page projet : la fiche montre l’année et les livrables, et s’en passe s’ils sont vides', async ({

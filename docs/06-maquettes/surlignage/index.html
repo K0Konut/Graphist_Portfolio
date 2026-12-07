@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Couleur du bandeau et du surlignage</title>
+    <meta
+      name="claude:search"
+      content="Planche de comparaison de cinq couleurs pour le bandeau du haut et le surlignage des projets d'un portfolio de graphiste. Pour chaque teinte, une capture de l'accueil avec un projet survolé et une capture de la page projet, avec le code couleur et le contraste du texte blanc. Sert à choisir une couleur avec la cliente."
+    />
+    <style>
+      :root {
+        --fond: #f8f2e6;
+        --noir: #000000;
+        --gris: #595959;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        font-family: system-ui, sans-serif;
+        background: var(--fond);
+        color: var(--noir);
+        padding: 48px clamp(16px, 4vw, 48px) 96px;
+        line-height: 1.5;
+      }
+      header {
+        max-width: 65ch;
+        margin-bottom: 64px;
+      }
+      h1 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        margin-bottom: 16px;
+      }
+      header p + p {
+        margin-top: 12px;
+      }
+      section {
+        margin-bottom: 72px;
+      }
+      h2 {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+      .pastille {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--c);
+        flex: none;
+      }
+      .infos {
+        color: var(--gris);
+        font-size: 0.875rem;
+        margin: 0 0 16px 56px;
+      }
+      .captures {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid rgb(0 0 0 / 0.12);
+      }
+      figcaption {
+        font-size: 0.875rem;
+        color: var(--gris);
+        margin-top: 6px;
+      }
+      @media (width <= 800px) {
+        .captures {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Couleur du bandeau et du surlignage</h1>
+      <p>
+        Retour du 07/12 : le surlignage des projets sur l'accueil prend une seule couleur, la même
+        que le bandeau du haut. La colonne de la page projet garde la couleur de chaque projet.
+      </p>
+      <p>
+        Captures du vrai site, seule la couleur change. Le texte reste blanc sur chaque teinte,
+        toujours lisible (contraste indiqué, 7:1 minimum recommandé).
+      </p>
+    </header>
+
+    <section style="--c: #000000">
+      <h2><span class="pastille"></span>Noir (actuel)</h2>
+      <p class="infos">#000000 · texte blanc 21:1</p>
+      <div class="captures">
+        <figure>
+          <img src="noir-accueil.jpg" alt="Accueil : bandeau noir, projet survolé surligné en noir" width="1440" height="810" />
+          <figcaption>Accueil, un projet survolé</figcaption>
+        </figure>
+        <figure>
+          <img src="noir-projet.jpg" alt="Page projet : bandeau noir au-dessus de la colonne turquoise du projet" width="1440" height="810" />
+          <figcaption>Page projet</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section style="--c: #2a2ad6">
+      <h2><span class="pastille"></span>Bleu outremer</h2>
+      <p class="infos">#2A2AD6 · texte blanc 8,7:1</p>
+      <div class="captures">
+        <figure>
+          <img src="outremer-accueil.jpg" alt="Accueil : bandeau bleu outremer, projet survolé surligné en bleu outremer" width="1440" height="810" />
+          <figcaption>Accueil, un projet survolé</figcaption>
+        </figure>
+        <figure>
+          <img src="outremer-projet.jpg" alt="Page projet : bandeau bleu outremer au-dessus de la colonne turquoise du projet" width="1440" height="810" />
+          <figcaption>Page projet</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section style="--c: #6b1530">
+      <h2><span class="pastille"></span>Bordeaux</h2>
+      <p class="infos">#6B1530 · texte blanc 11,8:1</p>
+      <div class="captures">
+        <figure>
+          <img src="bordeaux-accueil.jpg" alt="Accueil : bandeau bordeaux, projet survolé surligné en bordeaux" width="1440" height="810" />
+          <figcaption>Accueil, un projet survolé</figcaption>
+        </figure>
+        <figure>
+          <img src="bordeaux-projet.jpg" alt="Page projet : bandeau bordeaux au-dessus de la colonne turquoise du projet" width="1440" height="810" />
+          <figcaption>Page projet</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section style="--c: #17453a">
+      <h2><span class="pastille"></span>Vert sapin</h2>
+      <p class="infos">#17453A · texte blanc 10,8:1</p>
+      <div class="captures">
+        <figure>
+          <img src="sapin-accueil.jpg" alt="Accueil : bandeau vert sapin, projet survolé surligné en vert sapin" width="1440" height="810" />
+          <figcaption>Accueil, un projet survolé</figcaption>
+        </figure>
+        <figure>
+          <img src="sapin-projet.jpg" alt="Page projet : bandeau vert sapin au-dessus de la colonne turquoise du projet" width="1440" height="810" />
+          <figcaption>Page projet</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section style="--c: #5a2ca0">
+      <h2><span class="pastille"></span>Violet</h2>
+      <p class="infos">#5A2CA0 · texte blanc 9,1:1</p>
+      <div class="captures">
+        <figure>
+          <img src="violet-accueil.jpg" alt="Accueil : bandeau violet, projet survolé surligné en violet" width="1440" height="810" />
+          <figcaption>Accueil, un projet survolé</figcaption>
+        </figure>
+        <figure>
+          <img src="violet-projet.jpg" alt="Page projet : bandeau violet au-dessus de la colonne turquoise du projet" width="1440" height="810" />
+          <figcaption>Page projet</figcaption>
+        </figure>
+      </div>
+    </section>
+  </body>
+</html>

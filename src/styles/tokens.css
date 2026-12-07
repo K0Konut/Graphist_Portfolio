@@ -2,12 +2,13 @@
    Les composants n'utilisent que ces variables : aucune valeur en dur. */
 
 :root {
-  /* Couleurs : le site est noir et blanc, la couleur vient des projets (DA §3) */
+  /* Couleurs : noir sur fond crème ; la couleur vient des projets, sauf le bandeau (DA §3) */
   --blanc: #ffffff;
   --fond: #f8f2e6; /* fond du site : gris chaud tiré vers l'orange (choix de la cliente) */
   --noir: #000000;
   --gris: #595959; /* texte secondaire, 7:1 sur blanc */
-  --gris-sur-noir: #8c8c8c; /* langue non sélectionnée dans le header, 6:1 sur noir */
+  --bandeau: #17453a; /* header et surlignage de l'accueil, vert sapin (provisoire, retour du 07/12) ; texte blanc 10,8:1 */
+  --gris-sur-bandeau: #b3b3b3; /* langue non sélectionnée dans le header, 5,1:1 sur le bandeau */
 
   /* Typographie (DA §4) : Chivo seule, la graisse fait la hiérarchie */
   --police: 'Chivo Variable', system-ui, sans-serif;

@@ -18,7 +18,7 @@ withDefaults(
     couleur: string
     largeur?: number
     hauteur?: number
-    remplir?: boolean // true : recadrée pour remplir son parent (couverture de l'accueil) ; false : entière, pleine largeur (page projet)
+    remplir?: boolean // true : recadrée pour remplir son parent (couverture de l'accueil) ; false : entière, à la largeur de son parent (page projet)
     chargement?: 'lazy' | 'eager'
     srcset?: { avif?: string; webp?: string }
     sizes?: string // largeur affichée, pour choisir la variante
@@ -64,12 +64,10 @@ const erreur = ref(false)
 </template>
 
 <style scoped>
-/* Entière : pleine largeur, mais jamais plus haute que l'écran sous le header (une image en portrait reste visible en entier) */
+/* Entière, pleine largeur : une image en portrait peut dépasser la hauteur de l'écran (retour de la cliente du 07/12) */
 .image {
   width: 100%;
   aspect-ratio: var(--ratio);
-  max-width: calc((100svh - var(--degagement)) * var(--ratio, 100));
-  margin-inline: auto;
 }
 
 .image picture {

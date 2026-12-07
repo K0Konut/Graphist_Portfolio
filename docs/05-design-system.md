@@ -1,6 +1,6 @@
 # Design system — Mandolina, graphiste
 
-Version 0.4 — 03/12/2026 — **statut : à valider** (v0.4 : tokens de la page projet « Colonne fixe » ; v0.3 : `ProjectIndex` remplace le carrousel et la carte, header de costamask.dev à la place de l'île ; v0.2 : carrousel)
+Version 0.6 — 07/12/2026 — **statut : à valider** (v0.6 : jetons `--bandeau` et `--gris-sur-bandeau`, surlignage de l'index ; v0.5 : `ProjectViewer`, galerie en lignes, `ProjectPager` dans la colonne, `--fond` ; v0.4 : tokens de la page projet « Colonne fixe » ; v0.3 : `ProjectIndex` remplace le carrousel et la carte, header de costamask.dev à la place de l'île ; v0.2 : carrousel)
 
 S'appuie sur la DA v0.4 (« Aplats » : tokens de couleur, typographie, motion, index et header) et l'architecture UX v0.4 (pages, index, états). Vitrine : `npm run dev`, puis `/design-system.html` (développement seulement, absente du build).
 
@@ -19,7 +19,7 @@ S'appuie sur la DA v0.4 (« Aplats » : tokens de couleur, typographie, motion, 
 
 | Famille | Jetons | Source |
 |---|---|---|
-| Couleurs | `--blanc`, `--noir`, `--gris`, `--gris-sur-noir` ; l'aplat de chaque projet et son texte viennent de `aplat()` (seule source du gris par défaut) | DA §3, UX §7 |
+| Couleurs | `--fond` (crème, fond des pages), `--blanc`, `--noir`, `--gris`, `--bandeau` (header et surlignage de l'index), `--gris-sur-bandeau` ; l'aplat de chaque projet et son texte viennent de `aplat()` (seule source du gris par défaut) | DA §3, UX §7 |
 | Police et graisses | `--police` (Chivo Variable), `--graisse-texte` 400, `--graisse-intertitre` 700, `--graisse-titre` 800 | DA §4 |
 | Tailles | `--taille-legende`, `--taille-texte`, `--taille-intertitre`, `--taille-lien-menu`, `--taille-titre-projet` (pages de texte), `--taille-titre-colonne` et `--taille-accroche` (page projet) | DA §4 |
 | Interlignes | `--interligne-serre`, `--interligne-titre`, `--interligne-legende`, `--interligne-texte` | DA §4 |
@@ -35,7 +35,7 @@ S'appuie sur la DA v0.4 (« Aplats » : tokens de couleur, typographie, motion, 
 
 ## 3. Styles de base (`src/styles/base.css`)
 
-Remise à zéro, police et couleurs du `body`, liens soulignés au trait des tokens, contour de focus noir de 3 px sur tout élément (`:focus-visible`), classe `.visuellement-masque` (h1 de l'accueil), classe `.texte-riche` (contenu de Dashility : 65 caractères, intertitres, listes).
+Remise à zéro, police et couleurs du `body` (noir sur `--fond`), liens soulignés au trait des tokens, contour de focus noir de 3 px sur tout élément (`:focus-visible`), classe `.visuellement-masque` (h1 de l'accueil), classe `.texte-riche` (contenu de Dashility : 65 caractères, intertitres, listes).
 
 ---
 
@@ -49,7 +49,8 @@ Remise à zéro, police et couleurs du `body`, liens soulignés au trait des tok
 | `ProjectIndex` | projets | accueil | fait |
 | `ProjectImage` | projets | accueil (dans l'index), projet | fait |
 | `ProjectPager` | projets | projet | fait |
-| `aplat()` | utils | index, colonne de la page projet | fait, testé |
+| `ProjectViewer` (visionneuse) | projets | projet | fait |
+| `aplat()` | utils | colonne de la page projet | fait, testé |
 
 Pas de composant pour le texte riche ni pour les titres de page : une classe ou les tokens suffisent.
 
@@ -61,7 +62,7 @@ Pas de composant pour le texte riche ni pour les titres de page : une classe ou 
 
 Règle de la DA §3, testée sur les 17 couleurs de la cliente (`tests/unit/aplat.test.ts`).
 - Entrée : la valeur saisie dans Dashility. Une valeur qui n'est pas `RRGGBB` (avec ou sans `#`) donne `#727272`.
-- Sortie : `couleur`, `texte` (noir ou blanc, le plus contrasté), `opacite` (0,85, ou 1 si le pire cas passe sous 4,5:1). L'opacité servait au calque du carrousel ; l'index et la colonne de la page projet posent l'aplat opaque et ne l'utilisent plus.
+- Sortie : `couleur`, `texte` (noir ou blanc, le plus contrasté), `opacite` (0,85, ou 1 si le pire cas passe sous 4,5:1). L'opacité servait au calque du carrousel ; la colonne de la page projet pose l'aplat opaque et ne l'utilise plus.
 
 ### `SiteLogo`
 
@@ -71,7 +72,7 @@ Règle de la DA §3, testée sur les 17 couleurs de la cliente (`tests/unit/apla
 
 ### `AppHeader`
 
-- Rôle : le header repris de costamask.dev (DA §5) : barre noire suspendue, logotype vers l'accueil, liens et langues ; sur mobile, bouton « Menu » et menu plein écran. Contient aussi le lien d'évitement « Aller au contenu » (vers `main#contenu`).
+- Rôle : le header repris de costamask.dev (DA §5) : barre suspendue à la couleur du bandeau, logotype vers l'accueil, liens et langues ; sur mobile, bouton « Menu » et menu plein écran. Contient aussi le lien d'évitement « Aller au contenu » (vers `main#contenu`).
 - Props : `accueilHref`, `logoLabel`, `liens` (`{ href, label, courant? }[]`), `langues` (`{ href, label, code, courante }[]`), `ouvrirLabel` (« Menu »), `fermerLabel` (« Fermer »), `menuLabel`, `languesLabel`, `evitementLabel`. `v-model:ouvert` (menu mobile).
 - États :
 
@@ -81,8 +82,8 @@ Règle de la DA §3, testée sur les 17 couleurs de la cliente (`tests/unit/apla
 | Page en cours | Trait blanc sous le lien, `aria-current="page"` |
 | Survol d'un lien | Le trait se déroule de gauche à droite |
 | Mobile (≤ 767 px) | Logotype et bouton « Menu » en pilule |
-| Menu ouvert | `<dialog>` modal plein écran noir : logotype, « Fermer », liens en 3,25rem, langues en bas (la courante blanche et soulignée, l'autre en `--gris-sur-noir`) |
-| Focus | Contour blanc sur le noir |
+| Menu ouvert | `<dialog>` modal plein écran à la couleur du bandeau : logotype, « Fermer », liens en 3,25rem, langues en bas (la courante blanche et soulignée, l'autre en `--gris-sur-bandeau`) |
+| Focus | Contour blanc sur le bandeau |
 
 - Clavier : le `<dialog>` modal piège le focus, qui va sur « Fermer » à l'ouverture ; `Échap`, « Fermer » ou un lien du menu le referment, et le focus revient au bouton « Menu ». La mise en page le referme aussi à chaque changement de page.
 - Motion : trait des liens en 250 ms (`--ease-trace`) ; menu qui se déroule depuis le haut en 500 ms (`--ease-signature`). Mouvement réduit : le menu apparaît d'un coup.
@@ -102,25 +103,25 @@ Règle de la DA §3, testée sur les 17 couleurs de la cliente (`tests/unit/apla
 |---|---|
 | Chargement | Aplat du projet à la taille finale (`aspect-ratio` d'après largeur et hauteur) : pas de saut de mise en page |
 | Chargée | L'image recouvre l'aplat |
-| Entière (page projet) | Pleine largeur, mais jamais plus haute que l'écran sous le header : centrée si elle est plus haute que large |
+| Entière (page projet) | À la largeur de son parent : toute la largeur, ou sa part de la ligne de galerie ; peut dépasser la hauteur de l'écran |
 | Introuvable | L'image est retirée ; l'aplat reste, avec `role="img"` et le texte alternatif |
 
 ### `ProjectIndex`
 
 - Rôle : l'accueil « Index et image » (UX §5) : la liste des projets à gauche, la couverture du projet actif à droite. Remplit son parent : la page lui donne la hauteur de l'écran.
-- Props : `projets` (`{ href, nom, discipline, couleur, image }[]`, déjà triés par « Ordre »), `label` (« Projets »). `v-model:actif` (index du projet montré) : la page s'en sert pour revenir sur le dernier projet vu.
+- Props : `projets` (`{ href, nom, discipline, image }[]`, déjà triés par « Ordre »), `label` (« Projets »). `v-model:actif` (index du projet montré) : la page s'en sert pour revenir sur le dernier projet vu.
 - Structure : une liste `ul` de liens (nom en 700, discipline en petit) et, à côté, toutes les couvertures empilées, `aria-hidden` (la liste décrit déjà chaque projet). La colonne des noms fait 18rem : les disciplines commencent toujours au même endroit.
 - États :
 
 | État | Rendu |
 |---|---|
 | Au repos | Nom en noir, discipline à 70 % d'opacité |
-| Actif (survol, focus, ou dernier projet vu) | Aplat du projet sur toute la ligne, texte noir ou blanc selon `aplat()` ; sa couverture est affichée, entière |
+| Actif (survol, focus, ou dernier projet vu) | Surlignage `--bandeau` sur toute la ligne, texte blanc ; sa couverture est affichée, entière |
 | Mobile | Couverture au-dessus, liste en dessous, sans les disciplines |
 
 - Gestes : survol ou focus d'un lien = projet actif ; `↑` `↓` déplacent le focus dans la liste (sans boucler), en partant du lien focalisé ; au doigt (`hover: none`), le projet actif est celui qui passe en haut de la liste au défilement.
 - Au chargement : la liste défile (elle seule, jamais la page) jusqu'au projet actif.
-- Motion : l'aplat balaie la ligne en 250 ms (`--ease-signature`) et la quitte en 150 ms (`--ease-sortie`) ; couverture en fondu de 250 ms. Mouvement réduit : l'aplat apparaît sans balayage.
+- Motion : le surlignage balaie la ligne en 250 ms (`--ease-signature`) et la quitte en 150 ms (`--ease-sortie`) ; couverture en fondu de 250 ms. Mouvement réduit : le surlignage apparaît sans balayage.
 - Chargement : couverture du projet actif immédiate, les autres différées.
 - Sans JavaScript : une liste de liens ; la couverture du projet actif reste affichée.
 
@@ -129,6 +130,17 @@ Règle de la DA §3, testée sur les 17 couleurs de la cliente (`tests/unit/apla
 - Props : `precedent?`, `suivant?` (`{ href, nom }`), `label`, `precedentLabel`, `suivantLabel`.
 - Rendu : flèche + « Projet précédent » en gris et le nom en gras ; idem à droite pour le suivant. `rel="prev"` / `rel="next"`.
 - Survol : le nom se souligne. Sans cible (un seul projet), le composant ne rend rien.
+- Sur la page projet : en bas de la colonne fixe, collé en bas (`position: sticky`), libellés à la couleur du texte de la colonne, noms à la taille du texte. Sur mobile, barre fixe en bas de l'écran à l'aplat du projet, 44 px de cible au moins, un nom par ligne coupé par « … » s'il est trop long (lu en entier par les lecteurs d'écran).
+
+### `ProjectViewer`
+
+- Rôle : la visionneuse de la page projet (UX §3) : une image de la galerie en grand, entière.
+- Props : `images` (`ImageProjet[]`, toutes les images de la galerie à plat), `label` (« Images du projet »), `fermerLabel`, `precedenteLabel`, `suivanteLabel`. `v-model:index` : l'image ouverte, `null` quand la visionneuse est fermée.
+- Structure : `<dialog>` modal (le navigateur piège le focus, ferme avec `Échap` et rend le focus au lien cliqué), « Fermer » en haut à droite (focus à l'ouverture), `ProjectImage` en mode remplir avec `object-fit: contain`, flèches `BaseIcon` (libellés masqués visuellement), compteur `aria-live="polite"`. Fond `--fond`.
+- Gestes : boutons et touches `←` `→`, en boucle. Une seule image : ni flèches ni compteur.
+- Mobile (700 px et moins) : l'image prend toute la largeur, flèches en bas autour du compteur.
+- Motion : fondu d'opacité 250 ms (`--ease-signature`) et image de 97 à 100 % à l'ouverture (`@starting-style`), fondu 150 ms (`--ease-sortie`) à la fermeture (`transition-behavior: allow-discrete`). Mouvement réduit : fondu court seul. Un navigateur sans `@starting-style` ouvre et ferme sans transition.
+- Sur la page : chaque image de la galerie est un lien vers l'image seule (curseur loupe, texte masqué « voir en grand ») ; le clic l'ouvre dans la visionneuse. Sans JavaScript, le lien ouvre l'image.
 
 ---
 

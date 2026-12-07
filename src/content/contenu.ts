@@ -31,7 +31,7 @@ interface ChampsProjet {
   annee?: number | null
   livrables?: string | null // séparés par des virgules ou des retours à la ligne
   couverture: ImageDashility
-  galerie?: { image: ImageDashility }[] | null
+  galerie?: { image: ImageDashility; memeligne?: boolean | null }[] | null
   couleur: string
   ordre: number
 }
@@ -47,6 +47,17 @@ const image = (i: ImageDashility) => ({
   hauteur: i.height,
   srcset: i.srcset,
 })
+
+/** Lignes de la galerie : une image cochée « Même ligne » rejoint la précédente, 3 images au plus par ligne */
+export function lignes<T>(galerie: { image: T; memeligne?: boolean | null }[]): T[][] {
+  const resultat: T[][] = []
+  for (const { image, memeligne } of galerie) {
+    const derniere = resultat.at(-1)
+    if (memeligne && derniere && derniere.length < 3) derniere.push(image)
+    else resultat.push([image])
+  }
+  return resultat
+}
 
 export interface ProjetPublie extends Projet {
   slug: string
@@ -70,7 +81,7 @@ export function projets(langue: Langue): ProjetPublie[] {
         .map((l) => l.trim())
         .filter(Boolean),
       couverture: image(f.couverture),
-      galerie: (f.galerie ?? []).map((g) => image(g.image)),
+      galerie: lignes((f.galerie ?? []).map((g) => ({ ...g, image: image(g.image) }))),
     }))
 }
 

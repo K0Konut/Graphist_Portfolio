@@ -61,8 +61,9 @@ const durees = [
     <section>
       <h2>Index des projets</h2>
       <p class="note">
-        L'accueil : survol, Tab ou flèches haut/bas ; le projet prend son aplat et sa couverture
-        s'affiche. Au doigt, le projet montré est celui qui passe en haut de la liste. Projet
+        L'accueil : survol, Tab ou flèches haut/bas ; le projet se surligne à la couleur du bandeau
+        et sa couverture s'affiche. Au doigt, le projet montré est celui qui passe en haut de la
+        liste. Projet
         {{ actif + 1 }} sur {{ projets.length }}.
       </p>
       <div class="accueil-demo">

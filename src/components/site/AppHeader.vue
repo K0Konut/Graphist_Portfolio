@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Header repris de costamask.dev, choisi par la cliente sur les maquettes (docs/06-maquettes/carrousels/commun.css) :
-// barre noire suspendue au bord haut, coins du bas arrondis. Sur ordinateur, liens et langues sont visibles ;
+// barre suspendue au bord haut, à la couleur du bandeau, coins du bas arrondis. Sur ordinateur, liens et langues sont visibles ;
 // sur mobile, « Menu » ouvre un menu plein écran. <dialog> modal : le navigateur piège le focus, ferme avec Échap
 // et rend le focus au bouton.
 import { ref, watch } from 'vue'
@@ -149,11 +149,11 @@ const clicMenu = (e: MouseEvent) => (e.target as Element).closest('a') && (ouver
   align-items: center;
   gap: var(--espace-3);
   border-radius: 0 0 var(--entete-rayon) var(--entete-rayon);
-  background: var(--noir);
+  background: var(--bandeau);
   color: var(--blanc);
 }
 
-/* Contour de focus en blanc sur le noir */
+/* Contour de focus en blanc sur le bandeau */
 .entete :focus-visible {
   outline-color: var(--blanc);
 }
@@ -218,7 +218,7 @@ const clicMenu = (e: MouseEvent) => (e.target as Element).closest('a') && (ouver
 /* « / » entre les langues */
 .barre .langues li + li::before {
   content: '/';
-  color: var(--gris-sur-noir);
+  color: var(--gris-sur-bandeau);
 }
 
 .barre .langues li {
@@ -245,7 +245,7 @@ const clicMenu = (e: MouseEvent) => (e.target as Element).closest('a') && (ouver
 
 .bouton-menu:hover {
   background: var(--blanc);
-  color: var(--noir);
+  color: var(--bandeau);
 }
 
 .bouton-menu svg {
@@ -278,7 +278,7 @@ const clicMenu = (e: MouseEvent) => (e.target as Element).closest('a') && (ouver
   max-height: none;
   border: 0;
   padding: var(--espace-2) var(--gouttiere) var(--espace-5);
-  background: var(--noir);
+  background: var(--bandeau);
   color: var(--blanc);
 }
 
@@ -344,7 +344,7 @@ const clicMenu = (e: MouseEvent) => (e.target as Element).closest('a') && (ouver
   min-width: 44px;
   min-height: 44px;
   align-items: center;
-  color: var(--gris-sur-noir);
+  color: var(--gris-sur-bandeau);
   text-decoration: none;
 }
 
