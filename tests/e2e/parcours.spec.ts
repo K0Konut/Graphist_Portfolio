@@ -12,7 +12,7 @@ test.describe('ordinateur', () => {
     await expect(actif(page)).toHaveAttribute('href', '/fr/projets/lutece-logo')
     await expect(couverture(page)).toBeVisible()
 
-    // Survol d'un nom : il prend l'aplat du projet et sa couverture s'affiche, sans ouvrir le projet
+    // Survol d'un nom : il se surligne et sa couverture s'affiche, sans ouvrir le projet
     const pswc = page.getByRole('link', { name: 'PSWC Identité visuelle et événementiel' })
     await pswc.hover()
     await expect(actif(page)).toHaveAttribute('href', '/fr/projets/pswc')

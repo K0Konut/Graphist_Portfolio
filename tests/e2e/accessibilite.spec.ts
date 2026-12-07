@@ -37,13 +37,13 @@ test("le menu plein écran ouvert n'a aucune violation WCAG AA détectée", asyn
   expect((await analyser(page)).violations).toEqual([])
 })
 
-test('le projet survolé garde un texte lisible sur son aplat (contraste AA)', async ({
+test('le projet survolé garde un texte lisible sur son surlignage (contraste AA)', async ({
   page,
   isMobile,
 }) => {
   test.skip(isMobile, 'pas de survol au toucher')
   await page.goto('/fr')
-  // Chaque aplat de la démonstration, l'un après l'autre
+  // Chaque projet de la démonstration, l'un après l'autre
   for (const lien of await page.locator('.projet').all()) {
     await lien.hover()
     await expect(lien).toHaveClass(/actif/)
