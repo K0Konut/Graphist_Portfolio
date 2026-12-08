@@ -1,6 +1,6 @@
 # Architecture de contenu & UX — Mandolina, graphiste
 
-Version 0.8 — 07/12/2026 — **statut : à valider** (v0.8 : visionneuse, pastille « agrandir » et fermeture au clic à côté ; v0.7 : surlignage de l'index à la couleur du bandeau ; v0.6 : retours de la cliente du 07/12 : galerie en lignes de 1 à 3 images (case « Même ligne »), précédent / suivant toujours à portée, visionneuse ; v0.5 : page projet « Colonne fixe » et champs accroche, année, livrables ; v0.4 : accueil « Index et image » et header de costamask.dev, choisis par la cliente ; v0.3 : île de navigation ; v0.2 : page projet d'après la maquette de la cliente : bandeau, présentation sur deux colonnes, galerie en mosaïque)
+Version 0.9 — 08/12/2026 — **statut : à valider** (v0.9 : précédent / suivant en deux cases, flèche et nom ; v0.8 : visionneuse, pastille « agrandir » et fermeture au clic à côté ; v0.7 : surlignage de l'index à la couleur du bandeau ; v0.6 : retours de la cliente du 07/12 : galerie en lignes de 1 à 3 images (case « Même ligne »), précédent / suivant toujours à portée, visionneuse ; v0.5 : page projet « Colonne fixe » et champs accroche, année, livrables ; v0.4 : accueil « Index et image » et header de costamask.dev, choisis par la cliente ; v0.3 : île de navigation ; v0.2 : page projet d'après la maquette de la cliente : bandeau, présentation sur deux colonnes, galerie en mosaïque)
 
 S'appuie sur le PRD v0.4 (pages, index des projets, bilingue, Dashility), le territoire de marque v0.1 (ton : « je » + vouvoiement) et la DA v0.7 (« Aplats » : aplat coloré par projet dans sa page, bandeau et surlignage vert sapin, motion posée). Aucune décision visuelle ici : les wireframes ne montrent que la structure.
 
@@ -103,7 +103,7 @@ Titre de page `h1` présent mais masqué visuellement : « Mandolina, graphiste 
 | Ordre | Section | Contenu |
 |---|---|---|
 | 1 | Colonne fixe | À l'aplat du projet, reste en place pendant le défilement : « Client — Discipline » (`h1`, ex. « Lutèce Destroyeuses — Identité visuelle »), accroche, présentation (texte riche), fiche (client, discipline, année, livrables) |
-| 2 | Navigation | En bas de la colonne, toujours visible : « Projet précédent » et « Projet suivant », avec le nom du projet visé ; en boucle. Sur mobile, barre fixe en bas de l'écran |
+| 2 | Navigation | En bas de la colonne, toujours visible : deux liens côte à côte, flèche et nom du projet visé (« Projet précédent » / « Projet suivant » lus par les lecteurs d'écran) ; en boucle. Sur mobile, barre fixe en bas de l'écran |
 | 3 | Images | À côté de la colonne : les images de la galerie, entières, en lignes de 1 à 3 composées dans Dashility ; chacune a son texte alternatif. Galerie vide : la couverture seule. Un clic ouvre l'image dans la visionneuse |
 
 Sur mobile, la colonne passe au-dessus des images, qui s'empilent une par ligne. Si son texte dépasse la hauteur de l'écran, elle défile seule (région focalisable au clavier) ; précédent / suivant restent collés en bas.
@@ -195,8 +195,8 @@ MENU OUVERT (mobile)                              PROJET (ordinateur)
 │  Mentions légales                          │    │▓che   ▓│ │ 2 │ │ 3 │ │  (« Même ligne »)
 │                                            │    │▓Texte…▓│ └───┘ └───┘ │
 │  FR / EN                                   │    │▓Client▓│ ┌─┐ ┌─┐ ┌─┐ │  précédent / suivant
-│                                            │    │▓‹ Préc▓│ │4│ │5│ │6│ │  restent en bas de
-└────────────────────────────────────────────┘    │▓Suiv ›▓│ └─┘ └─┘ └─┘ │  la colonne
+│                                            │    │[‹ ][ ›]│ │4│ │5│ │6│ │  deux cases en bas
+└────────────────────────────────────────────┘    │[Nm][Nm]│ └─┘ └─┘ └─┘ │  de la colonne
                                                   └────────┴─────────────┘
 À PROPOS
 ┌────────────────────────────────────────────┐
