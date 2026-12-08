@@ -1,8 +1,8 @@
 <script setup lang="ts">
 // Page projet « Colonne fixe » (maquette docs/06-maquettes/carrousels/projet-colonne-fixe.html, choisie par la cliente) :
 // à gauche, une colonne à l'aplat du projet qui reste en place (titre, accroche, présentation, fiche) ; à droite,
-// les images entières, en lignes de 1 à 3 composées dans Dashility. Précédent / suivant restent à portée en bas de la colonne.
-// Sur mobile, la colonne passe au-dessus et précédent / suivant forment une barre en bas de l'écran.
+// les images entières, en lignes de 1 à 3 composées dans Dashility. Précédent / suivant forment un bloc en bas de la colonne,
+// dans le flux (jamais par-dessus le texte ni les images). Sur mobile, la colonne passe au-dessus, bloc compris.
 import { ref } from 'vue'
 import BaseIcon from '../components/ui/BaseIcon.vue'
 import ProjectImage, { type ImageProjet } from '../components/projets/ProjectImage.vue'
@@ -73,7 +73,7 @@ const flex = (i: ImageProjet) => `${i.largeur && i.hauteur ? i.largeur / i.haute
           <dd v-for="(livrable, i) in projet.livrables" :key="i">{{ livrable }}</dd>
         </div>
       </dl>
-      <!-- Toujours à portée (retour de la cliente du 07/12) : en bas de la colonne fixe, en barre en bas de l'écran sur mobile -->
+      <!-- Bloc en bas de la colonne, dans le flux (retours de la cliente du 07/12 et du 08/12) -->
       <ProjectPager
         :precedent="precedent"
         :suivant="suivant"
@@ -250,12 +250,8 @@ const flex = (i: ImageProjet) => `${i.largeur && i.hauteur ? i.largeur / i.haute
   transition-timing-function: var(--ease-signature);
 }
 
-/* Collé en bas de la colonne même quand son texte est assez long pour la faire défiler */
 .colonne :deep(.pager) {
-  position: sticky;
-  bottom: 0;
   padding: var(--espace-3) 0;
-  background: var(--aplat);
 }
 
 .colonne :deep(.lien) {
@@ -272,34 +268,8 @@ const flex = (i: ImageProjet) => `${i.largeur && i.hauteur ? i.largeur / i.haute
     height: auto;
   }
 
-  /* La barre de navigation fixe ne cache pas la dernière image */
   .images {
-    padding: var(--espace-2) 0 calc(44px + 2 * var(--espace-2) + var(--espace-4));
-  }
-
-  .colonne :deep(.pager) {
-    position: fixed;
-    inset: auto 0 0;
-    z-index: 10;
-    padding: var(--espace-2) var(--marge);
-    background: var(--aplat);
-  }
-
-  /* Barre basse : flèche et nom sur une ligne, un nom trop long est coupé à l'écran mais lu en entier */
-  .colonne :deep(.lien) {
-    flex-direction: row;
-    align-items: center;
-    padding: var(--espace-2) var(--espace-3);
-  }
-
-  .colonne :deep(.suivant) {
-    flex-direction: row-reverse;
-  }
-
-  .colonne :deep(.nom) {
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+    padding: var(--espace-2) 0 var(--espace-5);
   }
 
   /* Écran étroit : les images d'une ligne s'empilent, sinon elles seraient trop petites */

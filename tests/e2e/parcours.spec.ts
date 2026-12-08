@@ -147,14 +147,23 @@ test('page projet : la colonne de texte reste en place pendant que les images d�
   expect(Math.max(...hauteurs) - Math.min(...hauteurs)).toBeLessThan(1)
 })
 
-test('page projet : précédent / suivant restent visibles pendant le défilement', async ({
+test('page projet : précédent / suivant forment un bloc sous la fiche, dans le flux', async ({
   page,
+  isMobile,
 }) => {
   await page.goto('/fr/projets/jenlain')
-  await page.evaluate(() => scrollTo(0, document.body.scrollHeight / 2))
-  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(500)
-  await expect(page.getByRole('link', { name: /Projet précédent/ })).toBeInViewport({ ratio: 1 })
-  await expect(page.getByRole('link', { name: /Projet suivant/ })).toBeInViewport({ ratio: 1 })
+  const pager = page.getByRole('navigation', { name: 'Autres projets' })
+  // Juste après la fiche, sans position fixe ni collée : rien ne flotte par-dessus le texte ou les images
+  await expect(page.locator('.fiche + .pager')).toHaveCount(1)
+  expect(await pager.evaluate((el) => getComputedStyle(el).position)).toBe('static')
+  if (!isMobile) {
+    // Texte plus haut que l'écran : on atteint le bloc en faisant défiler la colonne ; il reste alors visible
+    // pendant que les images défilent, la colonne restant en place
+    await page.locator('.colonne').evaluate((c) => (c.scrollTop = c.scrollHeight))
+    await page.evaluate(() => scrollTo(0, document.body.scrollHeight / 2))
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(500)
+    await expect(page.getByRole('link', { name: /Projet suivant/ })).toBeInViewport({ ratio: 1 })
+  }
 })
 
 test('page projet : une image s’ouvre en grand, on passe à la suivante, Échap referme', async ({
