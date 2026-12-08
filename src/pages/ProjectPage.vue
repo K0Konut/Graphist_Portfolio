@@ -1,8 +1,9 @@
 <script setup lang="ts">
 // Page projet « Colonne fixe » (maquette docs/06-maquettes/carrousels/projet-colonne-fixe.html, choisie par la cliente) :
 // à gauche, une colonne à l'aplat du projet qui reste en place (titre, accroche, présentation, fiche) ; à droite,
-// les images entières, en lignes de 1 à 3 composées dans Dashility. Précédent / suivant restent à portée en bas de la colonne.
-// Sur mobile, la colonne passe au-dessus et précédent / suivant forment une barre en bas de l'écran.
+// les images entières, en lignes de 1 à 3 composées dans Dashility. Précédent / suivant forment un bloc collé en bas de la
+// colonne, opaque, sous un trait : le texte long défile dessous sans se voir. Sur mobile, la colonne passe au-dessus et le
+// bloc suit la fiche.
 import { ref } from 'vue'
 import BaseIcon from '../components/ui/BaseIcon.vue'
 import ProjectImage, { type ImageProjet } from '../components/projets/ProjectImage.vue'
@@ -73,7 +74,7 @@ const flex = (i: ImageProjet) => `${i.largeur && i.hauteur ? i.largeur / i.haute
           <dd v-for="(livrable, i) in projet.livrables" :key="i">{{ livrable }}</dd>
         </div>
       </dl>
-      <!-- Toujours à portée (retour de la cliente du 07/12) : en bas de la colonne fixe, en barre en bas de l'écran sur mobile -->
+      <!-- Bloc collé en bas de la colonne, le texte passe dessous sans se voir (retours de la cliente du 07/12 et du 08/12) -->
       <ProjectPager
         :precedent="precedent"
         :suivant="suivant"
@@ -141,7 +142,7 @@ const flex = (i: ImageProjet) => `${i.largeur && i.hauteur ? i.largeur / i.haute
   display: flex;
   flex-direction: column;
   gap: var(--espace-4);
-  padding: calc(var(--degagement) + var(--espace-4)) var(--marge) var(--espace-3);
+  padding: calc(var(--degagement) + var(--espace-4)) var(--marge) 0; /* en bas, c'est le bloc précédent / suivant qui fait la marge */
   background: var(--aplat);
   color: var(--aplat-texte);
 }
@@ -250,12 +251,26 @@ const flex = (i: ImageProjet) => `${i.largeur && i.hauteur ? i.largeur / i.haute
   transition-timing-function: var(--ease-signature);
 }
 
-/* Collé en bas de la colonne même quand son texte est assez long pour la faire défiler */
+/* Collé en bas de la colonne, toujours visible : le texte qui défile passe dessous, caché par l'aplat opaque
+   jusqu'au bord bas ; un trait sur toute la largeur de la colonne marque la séparation (retour de la cliente du 08/12) */
 .colonne :deep(.pager) {
   position: sticky;
   bottom: 0;
-  padding: var(--espace-3) 0;
+  margin-inline: calc(-1 * var(--marge));
+  padding: var(--espace-3) var(--marge);
+  border-top: 1.5px solid currentColor;
   background: var(--aplat);
+}
+
+/* Fondu au-dessus du trait : le texte s'efface avant de passer dessous, au lieu d'être coupé en deux. Il a la hauteur
+   de l'écart entre la fiche et le bloc : en fin de texte, il ne cache rien */
+.colonne :deep(.pager)::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 calc(100% + 1.5px); /* au-dessus du trait, pas par-dessus */
+  height: var(--espace-4);
+  background: linear-gradient(transparent, var(--aplat));
+  pointer-events: none;
 }
 
 .colonne :deep(.lien) {
@@ -272,34 +287,17 @@ const flex = (i: ImageProjet) => `${i.largeur && i.hauteur ? i.largeur / i.haute
     height: auto;
   }
 
-  /* La barre de navigation fixe ne cache pas la dernière image */
   .images {
-    padding: var(--espace-2) 0 calc(44px + 2 * var(--espace-2) + var(--espace-4));
+    padding: var(--espace-2) 0 var(--espace-5);
   }
 
+  /* Mobile : la colonne défile avec la page, le bloc reste sous la fiche */
   .colonne :deep(.pager) {
-    position: fixed;
-    inset: auto 0 0;
-    z-index: 10;
-    padding: var(--espace-2) var(--marge);
-    background: var(--aplat);
+    position: static;
   }
 
-  /* Barre basse : flèche et nom sur une ligne, un nom trop long est coupé à l'écran mais lu en entier */
-  .colonne :deep(.lien) {
-    flex-direction: row;
-    align-items: center;
-    padding: var(--espace-2) var(--espace-3);
-  }
-
-  .colonne :deep(.suivant) {
-    flex-direction: row-reverse;
-  }
-
-  .colonne :deep(.nom) {
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+  .colonne :deep(.pager)::before {
+    content: none;
   }
 
   /* Écran étroit : les images d'une ligne s'empilent, sinon elles seraient trop petites */
