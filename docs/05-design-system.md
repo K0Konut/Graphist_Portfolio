@@ -1,6 +1,6 @@
 # Design system — Mandolina, graphiste
 
-Version 0.7 — 07/12/2026 — **statut : à valider** (v0.7 : `ProjectViewer` moins zoomée et fermée au clic à côté, prop `couleur`, icône `agrandir`, pastille de la galerie ; v0.6 : jetons `--bandeau` et `--gris-sur-bandeau`, surlignage de l'index ; v0.5 : `ProjectViewer`, galerie en lignes, `ProjectPager` dans la colonne, `--fond` ; v0.4 : tokens de la page projet « Colonne fixe » ; v0.3 : `ProjectIndex` remplace le carrousel et la carte, header de costamask.dev à la place de l'île ; v0.2 : carrousel)
+Version 0.8 — 08/12/2026 — **statut : à valider** (v0.8 : `ProjectPager` en deux cases encadrées ; v0.7 : `ProjectViewer` moins zoomée et fermée au clic à côté, prop `couleur`, icône `agrandir`, pastille de la galerie ; v0.6 : jetons `--bandeau` et `--gris-sur-bandeau`, surlignage de l'index ; v0.5 : `ProjectViewer`, galerie en lignes, `ProjectPager` dans la colonne, `--fond` ; v0.4 : tokens de la page projet « Colonne fixe » ; v0.3 : `ProjectIndex` remplace le carrousel et la carte, header de costamask.dev à la place de l'île ; v0.2 : carrousel)
 
 S'appuie sur la DA v0.4 (« Aplats » : tokens de couleur, typographie, motion, index et header) et l'architecture UX v0.4 (pages, index, états). Vitrine : `npm run dev`, puis `/design-system.html` (développement seulement, absente du build).
 
@@ -128,9 +128,9 @@ Règle de la DA §3, testée sur les 17 couleurs de la cliente (`tests/unit/apla
 ### `ProjectPager`
 
 - Props : `precedent?`, `suivant?` (`{ href, nom }`), `label`, `precedentLabel`, `suivantLabel`.
-- Rendu : flèche + « Projet précédent » en gris et le nom en gras ; idem à droite pour le suivant. `rel="prev"` / `rel="next"`.
+- Rendu : deux cases encadrées côte à côte (grille à deux colonnes, trait de 1,5 px `currentColor`, bord du milieu partagé par une marge négative), 44 px de cible au moins ; dans chaque case, la flèche puis le nom en gras, à gauche pour le précédent, à droite pour le suivant. « Projet précédent » / « Projet suivant » en `.visuellement-masque` : ils restent dans le nom accessible. `rel="prev"` / `rel="next"`.
 - Survol : le nom se souligne. Sans cible (un seul projet), le composant ne rend rien.
-- Sur la page projet : en bas de la colonne fixe, collé en bas (`position: sticky`), libellés à la couleur du texte de la colonne, noms à la taille du texte. Sur mobile, barre fixe en bas de l'écran à l'aplat du projet, 44 px de cible au moins, un nom par ligne coupé par « … » s'il est trop long (lu en entier par les lecteurs d'écran).
+- Sur la page projet : en bas de la colonne fixe, collé en bas (`position: sticky`), trait et texte à la couleur du texte de la colonne, noms à la taille du texte. Sur mobile, barre fixe en bas de l'écran à l'aplat du projet, avec les deux cases : flèche et nom sur une ligne, nom coupé par « … » s'il est trop long (lu en entier par les lecteurs d'écran).
 
 ### `ProjectViewer`
 
