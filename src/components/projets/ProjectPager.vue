@@ -1,5 +1,7 @@
 <script setup lang="ts">
-// Navigation entre projets en bas de la page projet (UX §3), en boucle : les deux liens sont toujours présents dès 2 projets.
+// Navigation entre projets de la page projet (UX §3), en boucle : les deux liens sont toujours présents dès 2 projets.
+// Deux cases encadrées côte à côte, flèche et nom du projet visé (croquis de la cliente du 08/12) ; « Projet précédent » /
+// « Projet suivant » restent lus par les lecteurs d'écran.
 import BaseIcon from '../ui/BaseIcon.vue'
 
 interface Cible {
@@ -20,54 +22,47 @@ defineProps<{
   <nav v-if="precedent || suivant" class="pager" :aria-label="label">
     <a v-if="precedent" class="lien precedent" :href="precedent.href" rel="prev">
       <BaseIcon nom="precedent" />
-      <span>
-        <span class="sens">{{ precedentLabel }}</span>
-        <span class="nom">{{ precedent.nom }}</span>
-      </span>
+      <span class="visuellement-masque">{{ precedentLabel }}</span>
+      <span class="nom">{{ precedent.nom }}</span>
     </a>
     <a v-if="suivant" class="lien suivant" :href="suivant.href" rel="next">
-      <span>
-        <span class="sens">{{ suivantLabel }}</span>
-        <span class="nom">{{ suivant.nom }}</span>
-      </span>
       <BaseIcon nom="suivant" />
+      <span class="visuellement-masque">{{ suivantLabel }}</span>
+      <span class="nom">{{ suivant.nom }}</span>
     </a>
   </nav>
 </template>
 
 <style scoped>
 .pager {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--espace-4);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   padding: var(--espace-5) var(--marge);
 }
 
+/* Une case par sens, au trait du bouton « Menu » ; les deux cases partagent leur bord du milieu */
 .lien {
   display: flex;
-  align-items: center;
-  gap: var(--espace-3);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espace-2);
+  min-width: 0;
+  min-height: 44px;
+  padding: var(--espace-3);
+  border: 1.5px solid currentColor;
   font-size: var(--taille-intertitre);
   text-decoration: none;
 }
 
 .suivant {
-  margin-left: auto;
+  grid-column: 2;
+  margin-left: -1.5px;
+  align-items: flex-end;
   text-align: right;
 }
 
-.sens,
 .nom {
-  display: block;
-}
-
-.sens {
-  font-size: var(--taille-legende);
-  line-height: var(--interligne-legende);
-  color: var(--gris);
-}
-
-.nom {
+  max-width: 100%;
   font-weight: var(--graisse-intertitre);
   line-height: var(--interligne-titre);
 }
