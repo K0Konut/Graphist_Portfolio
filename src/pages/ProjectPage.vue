@@ -262,10 +262,6 @@ const flex = (i: ImageProjet) => `${i.largeur && i.hauteur ? i.largeur / i.haute
   font-size: var(--taille-texte);
 }
 
-.colonne :deep(.sens) {
-  color: inherit;
-}
-
 @media (width <= 700px) {
   .projet {
     grid-template-columns: 1fr;
@@ -278,36 +274,32 @@ const flex = (i: ImageProjet) => `${i.largeur && i.hauteur ? i.largeur / i.haute
 
   /* La barre de navigation fixe ne cache pas la dernière image */
   .images {
-    padding: var(--espace-2) 0 calc(44px + 2 * var(--espace-3) + var(--espace-4));
+    padding: var(--espace-2) 0 calc(44px + 2 * var(--espace-2) + var(--espace-4));
   }
 
   .colonne :deep(.pager) {
     position: fixed;
     inset: auto 0 0;
     z-index: 10;
-    padding: var(--espace-3) var(--marge);
+    padding: var(--espace-2) var(--marge);
     background: var(--aplat);
   }
 
-  /* Une ligne par nom : la barre garde sa hauteur, un nom trop long est coupé à l'écran mais lu en entier */
+  /* Barre basse : flèche et nom sur une ligne, un nom trop long est coupé à l'écran mais lu en entier */
   .colonne :deep(.lien) {
-    flex: 1 1 0;
-    min-width: 0;
-    min-height: 44px;
+    flex-direction: row;
+    align-items: center;
+    padding: var(--espace-2) var(--espace-3);
   }
 
-  .colonne :deep(.lien > span) {
-    min-width: 0;
+  .colonne :deep(.suivant) {
+    flex-direction: row-reverse;
   }
 
   .colonne :deep(.nom) {
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
-  }
-
-  .colonne :deep(.suivant) {
-    justify-content: flex-end;
   }
 
   /* Écran étroit : les images d'une ligne s'empilent, sinon elles seraient trop petites */
