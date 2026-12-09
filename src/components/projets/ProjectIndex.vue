@@ -90,7 +90,7 @@ function defiler() {
 .index {
   display: grid;
   /* Liste juste assez large pour les noms et les disciplines : l'image prend le reste (retour de la cliente du 09/12) */
-  grid-template-columns: minmax(320px, min(40%, 34rem)) 1fr;
+  grid-template-columns: var(--largeur-liste) 1fr;
   height: 100%;
 }
 
@@ -142,13 +142,14 @@ function defiler() {
 
 .cadre {
   position: relative;
+  z-index: 21; /* au-dessus de la bande du header : logo et burger sont à gauche, au-dessus de la liste */
   overflow: hidden;
 }
 
-/* La couverture entière, sans recadrage, aussi grande que possible : juste sous le logo et le bouton du header */
+/* La couverture entière, sans recadrage, sur toute la hauteur de l'écran (retour de la cliente du 09/12) */
 .couverture {
   position: absolute;
-  inset: var(--entete-hauteur) var(--espace-3) var(--espace-3) 0;
+  inset: 0;
   opacity: 0;
   transition: opacity var(--duree-standard) var(--ease-signature);
 }
@@ -177,6 +178,7 @@ function defiler() {
 
   .cadre {
     order: -1;
+    z-index: auto; /* la bande du header passe au-dessus de toute la largeur */
   }
 
   .couverture {

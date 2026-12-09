@@ -190,6 +190,8 @@ const flex = (i: ImageProjet) => `${i.largeur && i.hauteur ? i.largeur / i.haute
 }
 
 .images {
+  position: relative;
+  z-index: 21; /* les images passent sur la bande du header, qui ne garde que le logo et le burger, à gauche */
   min-width: 0;
   padding: var(--espace-4) var(--marge) var(--espace-5);
 }
@@ -291,6 +293,7 @@ const flex = (i: ImageProjet) => `${i.largeur && i.hauteur ? i.largeur / i.haute
   }
 
   .images {
+    z-index: auto;
     padding: var(--espace-2) 0 var(--espace-5);
   }
 

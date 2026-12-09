@@ -44,25 +44,20 @@ const durees = [
     :liens="[
       { href: '#', label: 'Projets', courant: true },
       { href: '#', label: 'À propos' },
-      { href: '#', label: 'Mentions légales' },
     ]"
-    :langues="[
-      { href: '#', label: 'FR', code: 'fr', courante: true },
-      { href: '#', label: 'EN', code: 'en', courante: false },
-    ]"
+    :pied="{ href: '#', label: 'Mentions légales' }"
     ouvrir-label="Menu"
     fermer-label="Fermer"
     evitement-label="Aller au contenu"
     menu-label="Menu principal"
-    langues-label="Langue"
   />
 
   <main class="vitrine">
     <div>
       <h1 class="titre-vitrine">Design system</h1>
       <p class="note">
-        Header ci-dessus : logotype, liens et langues ; en fenêtre étroite, « Menu » ouvre le menu
-        plein écran.
+        Header ci-dessus : logotype et burger ; le burger ouvre le menu (liens, mentions légales en
+        pied).
       </p>
     </div>
 

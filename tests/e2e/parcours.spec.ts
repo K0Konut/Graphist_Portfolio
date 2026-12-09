@@ -48,7 +48,7 @@ test.describe('ordinateur', () => {
   })
 })
 
-test('le menu garde le focus, se ferme avec Échap, montre la page en cours et change de langue', async ({
+test('le menu garde le focus, se ferme avec Échap, montre la page en cours et mène aux mentions légales', async ({
   page,
 }) => {
   await page.goto('/fr/projets/jenlain')
@@ -73,11 +73,10 @@ test('le menu garde le focus, se ferme avec Échap, montre la page en cours et c
   await menu.getByRole('link', { name: 'À propos' }).click()
   await expect(page).toHaveURL('/fr/a-propos')
 
-  await page.goto('/fr/projets/jenlain')
+  // Mentions légales, en pied du panneau
   await bouton.click()
-  await menu.getByRole('link', { name: 'EN', exact: true }).click()
-  await expect(page).toHaveURL('/en/projects/jenlain')
-  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await menu.getByRole('link', { name: 'Mentions légales' }).click()
+  await expect(page).toHaveURL('/fr/mentions-legales')
   await expect(menu).toBeHidden()
 })
 
