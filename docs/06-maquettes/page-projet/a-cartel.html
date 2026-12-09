@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page projet, maquette A</title>
+<meta name="claude:search" content="Maquette de page projet d'un portfolio de graphiste : colonne de texte à l'aplat du projet, fiche placée sous le titre comme un cartel d'exposition, images à droite. Variante A de trois.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="maquette.css">
+<style>
+/* A · Cartel : l'aplat reste ; la fiche monte sous le titre, comme le cartel à côté d'une œuvre */
+.colonne { background: var(--aplat); }
+.tete .fiche { margin-top: 20px; padding: 14px 0; border-block: 1.5px solid currentColor; }
+.corps { padding-bottom: 32px; }
+@media (width <= 760px) {
+  .tete, .corps, .pager { background: var(--aplat); }
+}
+</style>
+</head>
+<body data-variante="a">
+<div id="page"></div>
+<script src="maquette.js"></script>
+</body>
+</html>

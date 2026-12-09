@@ -1,0 +1,286 @@
+/*
+  VOICE   : posé, éditorial ; le travail de Mandolina d'abord, la page s'efface.
+  IDEA    : le cartel d'exposition à côté de l'œuvre ; la page projet comme un mur de galerie.
+  PICTURE : les images de la cliente, entières, alignées sur la même ligne de départ que le texte.
+  COLOUR  : fond crème #F8F2E6, noir #000, aplat du projet, vert sapin #17453A (DA v0.12).
+  TYPE    : Chivo seule ; la graisse fait la hiérarchie. LAYOUT : texte à gauche, images à droite.
+*/
+:root {
+  --fond: #f8f2e6;
+  --noir: #000;
+  --gris: #595959;
+  --bandeau: #17453a;
+  --attente: #ece4d4; /* place d'une image en chargement : neutre, pas l'aplat */
+  --marge: clamp(24px, 4vw, 48px);
+  --entete: clamp(60px, 4vw + 44px, 76px);
+  --colonne: max(340px, 36%);
+  --depart: calc(var(--entete) + 24px); /* même ligne de départ pour le texte et la première image */
+  --ecart: 32px;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  min-width: 0;
+}
+html {
+  scroll-padding-top: var(--depart);
+}
+body {
+  background: var(--fond);
+  color: var(--noir);
+  font: 400 17px/1.55 'Chivo', system-ui, sans-serif;
+  overflow-x: clip;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* ---------- Header du site (tel qu'en ligne) ---------- */
+.entete {
+  position: fixed;
+  z-index: 10;
+  inset: 0 auto auto 0;
+  width: var(--colonne);
+  height: var(--entete);
+  padding: 0 calc(var(--marge) - 10px) 0 var(--marge);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--fond);
+}
+.entete .logo {
+  height: clamp(28px, 3vw, 44px);
+  width: auto;
+  display: block;
+}
+.burger {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-content: center;
+  gap: 4px;
+  border: 0;
+  background: none;
+}
+.burger i {
+  width: 26px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--noir);
+}
+
+/* ---------- Mise en page commune ---------- */
+.projet {
+  display: grid;
+  grid-template-columns: var(--colonne) minmax(0, 1fr);
+  align-items: start;
+}
+.colonne {
+  position: sticky;
+  top: var(--entete);
+  height: calc(100svh - var(--entete));
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 24px var(--marge) 0;
+}
+.images {
+  padding: var(--depart) var(--marge) 96px;
+  display: grid;
+  gap: var(--ecart);
+}
+.titre {
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.discipline {
+  margin-top: 8px;
+  font-weight: 700;
+}
+.texte h2 {
+  font-size: 1rem;
+  font-weight: 800;
+  margin: 20px 0 4px;
+}
+.texte p {
+  max-width: 60ch;
+}
+.fiche {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 20px;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.fiche dt {
+  font-weight: 400;
+}
+.fiche dd {
+  font-weight: 700;
+}
+.provisoire {
+  font-weight: 400;
+  opacity: 0.6;
+}
+
+/* Une image : entière, cliquable ; l'indice n'apparaît que sur celle qu'on survole */
+.image {
+  position: relative;
+  display: block;
+  cursor: zoom-in;
+  background: var(--attente);
+}
+.image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.indice {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--fond);
+  font-size: 0.875rem;
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 150ms;
+}
+.image:is(:hover, :focus-visible) .indice {
+  opacity: 1;
+}
+
+/* Précédent / suivant léger : deux liens texte sous un trait */
+.pager {
+  position: sticky;
+  bottom: 0;
+  margin: auto calc(-1 * var(--marge)) 0;
+  padding: 16px var(--marge) 20px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1.5px solid currentColor;
+  background: inherit;
+  font-weight: 700;
+}
+.pager a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  text-decoration: none;
+}
+.pager a:hover span {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.pager small {
+  display: block;
+  white-space: nowrap;
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+.pager .suivant {
+  text-align: right;
+}
+
+/* ---------- Barre des maquettes (pas dans le site) ---------- */
+.barre {
+  position: fixed;
+  z-index: 20;
+  right: 12px;
+  top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #000;
+  color: #fff;
+  font-size: 0.75rem;
+  max-width: calc(100vw - 24px);
+}
+.barre a {
+  flex: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.barre a[aria-current] {
+  background: #fff;
+  color: #000;
+}
+.barre .sep {
+  width: 1px;
+  background: #555;
+  margin: 4px 2px;
+}
+
+/* ---------- Mobile : titre, puis les images, puis le texte ---------- */
+@media (width <= 760px) {
+  .entete {
+    width: 100%;
+  }
+  .projet {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: var(--entete);
+  }
+  .colonne {
+    display: contents;
+  }
+  .colonne > * {
+    padding-inline: var(--marge);
+  }
+  .tete {
+    order: 1;
+    padding-top: 16px;
+    padding-bottom: 20px;
+  }
+  .images {
+    order: 2;
+    padding: 0 0 8px;
+    gap: 12px;
+  }
+  .corps {
+    order: 3;
+    padding-top: 24px;
+    padding-bottom: 32px;
+  }
+  .pager {
+    order: 4;
+    position: static;
+    margin: 0;
+  }
+  .indice {
+    display: none;
+  }
+  /* Une ligne en bas de l'écran, qui défile de côté */
+  .barre {
+    top: auto;
+    bottom: 8px;
+    left: 8px;
+    right: 8px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  .images {
+    padding-bottom: 56px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

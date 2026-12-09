@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page projet, maquette C</title>
+<meta name="claude:search" content="Maquette de page projet d'un portfolio de graphiste : colonne à l'aplat du projet avec une planche contact des images qui sert de sommaire, images à droite. Variante C de trois.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="maquette.css">
+<style>
+/* C · Planche contact : toutes les images du projet en vignettes sous le titre ; un clic y mène, l'image visible est marquée */
+.colonne { background: var(--aplat); }
+.planche { list-style: none; padding: 0; margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px; }
+.planche a { display: block; aspect-ratio: 1; background: var(--attente); }
+.planche img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 150ms; }
+.planche a:not([aria-current]) img { opacity: 0.55; }
+.planche a[aria-current] { outline: 2px solid currentColor; outline-offset: 2px; }
+.corps { padding-top: 8px; padding-bottom: 32px; }
+.corps .fiche { margin-top: 24px; padding-top: 14px; border-top: 1.5px solid currentColor; }
+@media (width <= 760px) {
+  .tete, .corps, .pager { background: var(--aplat); }
+  .planche { display: none; }
+}
+</style>
+</head>
+<body data-variante="c">
+<div id="page"></div>
+<script src="maquette.js"></script>
+</body>
+</html>

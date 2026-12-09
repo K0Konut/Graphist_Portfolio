@@ -52,3 +52,15 @@ Dix façons de présenter un projet avec du texte, dans le même dossier que les
 - **Écarts avec la DA** signalés sur le sommaire : la couleur sur toute la page (Page en aplat), le défilement horizontal (Planche horizontale).
 - Si une variante est retenue, le modèle de contenu de Dashility (UX §4) devra s'enrichir : accroche, parties, année, livrables, légende des images.
 - Fichiers communs : `projet.js` (textes, galerie, fiche, navigation) et `projet.css`. Captures ordinateur et mobile dans `carrousels/captures/projet-*.png`.
+
+## Page projet — v0.3, 09/12/2026, à valider
+
+Trois mises en page de la page projet, sur la structure retenue (texte à gauche, images à droite), après l'audit du 09/12 : `page-projet/index.html` (sommaire), puis `a-cartel.html`, `b-fond.html`, `c-planche.html`. La barre noire passe d'une variante à l'autre et d'un projet à l'autre (Blé Noir, Lutèce Destroyeuses, PSWC).
+
+- **A · Cartel** : l'aplat reste ; client, année et livrables montent sous le titre.
+- **B · Fond du site** : colonne crème, couleur du projet en étiquette derrière le titre ; portraits tenus dans l'écran ; précédent / suivant avec la couverture du projet visé.
+- **C · Planche contact** : vignettes de toutes les images sous le titre, qui mènent à l'image et marquent celle qu'on regarde.
+- **Corrigé dans les trois** : titre = nom du projet (discipline dessous), départ commun du texte et de la première image, « La demande » / « La réponse » en intertitres, précédent / suivant en liens texte, « Agrandir » sur l'image survolée seulement, fond neutre pendant le chargement, portrait seul en pleine largeur (A, C), sur mobile le titre puis les images puis le texte.
+- **Contenu** : textes et images réels de Dashility, remis en forme comme le contenu à venir ; années marquées « provisoire » à confirmer.
+- **Images de la cliente non versionnées** (dépôt public) : `page-projet/images/` est ignoré par Git. Pour revoir les maquettes en local, après `npm run contenu`, copier les images listées dans `page-projet/maquette.js` depuis `public/medias/<id>/` (variante 1280, 848 ou 800 px, couvertures en 640 px) vers `page-projet/images/<id>.webp`, puis servir le dossier (`python3 -m http.server`).
+- Version partageable publiée sur claude.ai (privée, à partager depuis sa page).
