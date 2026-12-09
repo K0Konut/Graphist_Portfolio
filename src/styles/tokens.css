@@ -46,13 +46,13 @@
 
   /* Mise en page */
   --hauteur-logo: clamp(28px, 3.4vw, 44px);
-  /* Header (StaggeredMenu de Vue Bits, choix de la cliente) : logo et bouton « Menu » en noir, posés sur la page */
-  --entete-hauteur: 60px;
-  --entete-logo: clamp(
-    24px,
-    6vw,
-    32px
-  ); /* logotype du header, plus grand (retour de la cliente du 09/12) */
+  /* Header (StaggeredMenu de Vue Bits, choix de la cliente) : logo puis burger, en noir, en haut à gauche, sur une bande
+     au fond du site de 60 px (téléphone) à 76 px (ordinateur). Le logotype suit la largeur de l'écran pour tenir, avec le
+     burger, au-dessus de la liste des projets de l'accueil (44 px au plus) */
+  --entete-hauteur: clamp(60px, 4vw + 44px, 76px);
+  --entete-logo: clamp(28px, 3vw, 44px);
+  /* Colonne de la liste des projets (accueil) : le panneau du menu prend le reste, à la place de l'image */
+  --largeur-liste: max(320px, min(40%, 34rem));
   --gouttiere: clamp(1rem, 4vw, 3rem);
   /* Le contenu qui commence en haut de page laisse passer le header */
   --degagement: calc(var(--entete-hauteur) + var(--espace-4));

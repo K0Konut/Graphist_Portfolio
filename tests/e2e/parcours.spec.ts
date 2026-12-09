@@ -48,7 +48,7 @@ test.describe('ordinateur', () => {
   })
 })
 
-test('le menu garde le focus, se ferme avec Échap, montre la page en cours et change de langue', async ({
+test('le menu garde le focus, se ferme avec Échap, montre la page en cours et mène aux mentions légales', async ({
   page,
 }) => {
   await page.goto('/fr/projets/jenlain')
@@ -73,11 +73,10 @@ test('le menu garde le focus, se ferme avec Échap, montre la page en cours et c
   await menu.getByRole('link', { name: 'À propos' }).click()
   await expect(page).toHaveURL('/fr/a-propos')
 
-  await page.goto('/fr/projets/jenlain')
+  // Mentions légales, en pied du panneau
   await bouton.click()
-  await menu.getByRole('link', { name: 'EN', exact: true }).click()
-  await expect(page).toHaveURL('/en/projects/jenlain')
-  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await menu.getByRole('link', { name: 'Mentions légales' }).click()
+  await expect(page).toHaveURL('/fr/mentions-legales')
   await expect(menu).toBeHidden()
 })
 
@@ -124,7 +123,11 @@ test('page projet : la colonne de texte reste en place pendant que les images d�
   const colonne = page.locator('.colonne')
   await page.evaluate(() => scrollTo(0, 1500))
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(500)
-  expect((await colonne.boundingBox())!.y).toBe(0)
+  // Juste sous la bande du header, qui garde le logo et le menu à part
+  const bande = await page
+    .locator('header.entete')
+    .evaluate((el) => el.getBoundingClientRect().bottom)
+  expect((await colonne.boundingBox())!.y).toBe(bande)
   // Lignes de 1, 2 et 3 images ; sur une ligne, les images ont la même hauteur
   await expect(page.locator('.galerie .ligne')).toHaveCount(3)
   await expect(page.locator('.galerie .image')).toHaveCount(6)

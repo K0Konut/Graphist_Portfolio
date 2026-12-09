@@ -1,15 +1,15 @@
 <script setup lang="ts">
-// Mise en page de toutes les pages : le header + le contenu. Le menu mobile se referme quand la page change.
+// Mise en page de toutes les pages : le header + le contenu. Le menu se referme quand la page change.
 import { ref, watch } from 'vue'
 import type { Textes } from '../../content/textes'
-import AppHeader, { type Langue, type LienMenu } from './AppHeader.vue'
+import AppHeader, { type LienMenu } from './AppHeader.vue'
 
 const props = defineProps<{
   t: Textes
   page: string // identifiant de la page affichée : le menu se ferme quand il change
   accueilHref: string
   liens: LienMenu[]
-  langues: Langue[]
+  pied: LienMenu
 }>()
 
 const menuOuvert = ref(false)
@@ -25,11 +25,10 @@ watch(
     :accueil-href="accueilHref"
     :logo-label="t.logo"
     :liens="liens"
-    :langues="langues"
+    :pied="pied"
     :ouvrir-label="t.ouvrirMenu"
     :fermer-label="t.fermerMenu"
     :menu-label="t.menu"
-    :langues-label="t.langue"
     :evitement-label="t.evitement"
   />
   <main id="contenu">
