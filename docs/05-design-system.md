@@ -1,6 +1,6 @@
 # Design system — Mandolina, graphiste
 
-Version 0.9 — 08/12/2026 — **statut : à valider** (v0.9 : `ProjectPager` opaque sous un trait dans la colonne, plus de barre fixe sur mobile ; v0.8 : `ProjectPager` en deux cases encadrées ; v0.7 : `ProjectViewer` moins zoomée et fermée au clic à côté, prop `couleur`, icône `agrandir`, pastille de la galerie ; v0.6 : jetons `--bandeau` et `--gris-sur-bandeau`, surlignage de l'index ; v0.5 : `ProjectViewer`, galerie en lignes, `ProjectPager` dans la colonne, `--fond` ; v0.4 : tokens de la page projet « Colonne fixe » ; v0.3 : `ProjectIndex` remplace le carrousel et la carte, header de costamask.dev à la place de l'île ; v0.2 : carrousel)
+Version 0.10 — 09/12/2026 — **statut : à valider** (v0.10 : `AppHeader` d'après le StaggeredMenu de Vue Bits (GSAP), tokens du header de costamask.dev et `--gris-sur-bandeau` retirés, `ProjectIndex` à image plus grande ; v0.9 : `ProjectPager` opaque sous un trait dans la colonne, plus de barre fixe sur mobile ; v0.8 : `ProjectPager` en deux cases encadrées ; v0.7 : `ProjectViewer` moins zoomée et fermée au clic à côté, prop `couleur`, icône `agrandir`, pastille de la galerie ; v0.6 : jetons `--bandeau` et `--gris-sur-bandeau`, surlignage de l'index ; v0.5 : `ProjectViewer`, galerie en lignes, `ProjectPager` dans la colonne, `--fond` ; v0.4 : tokens de la page projet « Colonne fixe » ; v0.3 : `ProjectIndex` remplace le carrousel et la carte, header de costamask.dev à la place de l'île ; v0.2 : carrousel)
 
 S'appuie sur la DA v0.4 (« Aplats » : tokens de couleur, typographie, motion, index et header) et l'architecture UX v0.4 (pages, index, états). Vitrine : `npm run dev`, puis `/design-system.html` (développement seulement, absente du build).
 
@@ -11,7 +11,7 @@ S'appuie sur la DA v0.4 (« Aplats » : tokens de couleur, typographie, motion, 
 - **Tokens seulement** : aucun composant n'écrit de valeur en dur ; tout passe par `src/styles/tokens.css`.
 - **Textes en props** : chaque libellé (menu, boutons, noms accessibles) est passé par le parent, pour que l'i18n (phase 7) reste hors des composants.
 - **Liens natifs** : les composants rendent des `<a href>`. Le routeur (phase 7) pourra les intercepter sans changer leur forme.
-- **Mouvement réduit par les tokens** : sous `prefers-reduced-motion`, les durées passent à 150 ms ; un composant ne gère lui-même que ce qui doit disparaître (balayage de l'aplat, déroulé du menu).
+- **Mouvement réduit par les tokens** : sous `prefers-reduced-motion`, les durées passent à 150 ms ; un composant ne gère lui-même que ce qui doit disparaître (balayage de l'aplat ; animation du menu, qui passe directement à sa fin).
 
 ---
 
@@ -19,15 +19,15 @@ S'appuie sur la DA v0.4 (« Aplats » : tokens de couleur, typographie, motion, 
 
 | Famille | Jetons | Source |
 |---|---|---|
-| Couleurs | `--fond` (crème, fond des pages), `--blanc`, `--noir`, `--gris`, `--bandeau` (header et surlignage de l'index), `--gris-sur-bandeau` ; l'aplat de chaque projet et son texte viennent de `aplat()` (seule source du gris par défaut) | DA §3, UX §7 |
+| Couleurs | `--fond` (crème, fond des pages), `--blanc`, `--noir`, `--gris`, `--bandeau` (calques et accents du menu, surlignage de l'index) ; l'aplat de chaque projet et son texte viennent de `aplat()` (seule source du gris par défaut) | DA §3, UX §7 |
 | Police et graisses | `--police` (Chivo Variable), `--graisse-texte` 400, `--graisse-intertitre` 700, `--graisse-titre` 800 | DA §4 |
-| Tailles | `--taille-legende`, `--taille-texte`, `--taille-intertitre`, `--taille-lien-menu`, `--taille-titre-projet` (pages de texte), `--taille-titre-colonne` et `--taille-accroche` (page projet) | DA §4 |
+| Tailles | `--taille-legende`, `--taille-texte`, `--taille-intertitre`, `--taille-lien-menu` (`min(3.25rem, 12vw)`), `--taille-titre-projet` (pages de texte), `--taille-titre-colonne` et `--taille-accroche` (page projet) | DA §4 |
 | Interlignes | `--interligne-serre`, `--interligne-titre`, `--interligne-legende`, `--interligne-texte` | DA §4 |
 | Texte | `--mesure` (65ch), `--soulignement` (2 px), `--soulignement-decalage` (0,2em) | DA §4 |
 | Espacements | `--espace-1` à `--espace-6` (4 → 96 px), `--marge`, `--gouttiere` (header) | DA §5 |
-| Header | `--entete-hauteur` (60 px), `--entete-largeur` (1240 px), `--entete-rayon` (28 px), `--entete-logo`, `--degagement` (header + 24 px, pour le contenu qui commence en haut) | DA §5 |
+| Header | `--entete-hauteur` (60 px, aussi le haut de la couverture de l'accueil), `--entete-logo`, `--degagement` (header + 24 px, pour le contenu qui commence en haut) | DA §5 |
 | Mise en page | `--hauteur-logo`, `--largeur-colonne` (36 %) et `--largeur-colonne-min` (340 px) pour la colonne de la page projet, `--contour-focus` | DA §5 |
-| Mouvement | `--duree-rapide` / `-standard` / `-lente`, `--ease-signature`, `--ease-sortie`, `--ease-trace` | DA §7 |
+| Mouvement | `--duree-rapide` / `-standard` / `-lente`, `--ease-signature`, `--ease-sortie` (le menu garde les courbes GSAP de Vue Bits, dans le composant) | DA §7 |
 
 **Police** : Chivo variable (version 2022, licence OFL) par `@fontsource-variable/chivo`, importée dans `base.css` ; le navigateur ne télécharge que les sous-ensembles utiles (latin, latin étendu). Pas d'appel à Google Fonts.
 
@@ -44,7 +44,7 @@ Remise à zéro, police et couleurs du `body` (noir sur `--fond`), liens soulign
 | Composant | Famille | Pages | État |
 |---|---|---|---|
 | `SiteLogo` | site | toutes (header) | fait |
-| `AppHeader` (avec le menu plein écran) | site | toutes | fait |
+| `AppHeader` (StaggeredMenu) | site | toutes | fait |
 | `BaseIcon` | ui | page projet | fait |
 | `ProjectIndex` | projets | accueil | fait |
 | `ProjectImage` | projets | accueil (dans l'index), projet | fait |
@@ -72,21 +72,23 @@ Règle de la DA §3, testée sur les 17 couleurs de la cliente (`tests/unit/apla
 
 ### `AppHeader`
 
-- Rôle : le header repris de costamask.dev (DA §5) : barre suspendue à la couleur du bandeau, logotype vers l'accueil, liens et langues ; sur mobile, bouton « Menu » et menu plein écran. Contient aussi le lien d'évitement « Aller au contenu » (vers `main#contenu`).
-- Props : `accueilHref`, `logoLabel`, `liens` (`{ href, label, courant? }[]`), `langues` (`{ href, label, code, courante }[]`), `ouvrirLabel` (« Menu »), `fermerLabel` (« Fermer »), `menuLabel`, `languesLabel`, `evitementLabel`. `v-model:ouvert` (menu mobile).
+- Rôle : le StaggeredMenu de Vue Bits (vue-bits.dev), adapté (DA §5) : logotype vers l'accueil et bouton « Menu + », en noir, posés sur la page ; le bouton ouvre un panneau avec les liens et les langues, sur tous les écrans. Contient aussi le lien d'évitement « Aller au contenu » (vers `main#contenu`).
+- Adaptations par rapport à Vue Bits : `<dialog>` modal au lieu d'un `aside` (focus piégé, `Échap`, focus rendu), repère `<nav>`, langues à la place des réseaux sociaux, numéros en vrais éléments `aria-hidden`, couleurs et tailles des tokens, `SiteLogo` au lieu d'une image, mouvement réduit.
+- Props : `accueilHref`, `logoLabel`, `liens` (`{ href, label, courant? }[]`), `langues` (`{ href, label, code, courante }[]`), `ouvrirLabel` (« Menu »), `fermerLabel` (« Fermer »), `menuLabel`, `languesLabel`, `evitementLabel`. `v-model:ouvert` (menu ouvert).
+- Structure : la rangée du header (logotype, bouton) et, dans le `<dialog>`, deux calques, le panneau, et une copie de la rangée au-dessus du panneau, dont le bouton devient « Fermer × » sur place. Les deux boutons empilent « Menu » et « Fermer » pour avoir la même largeur.
 - États :
 
 | État | Rendu |
 |---|---|
-| Ordinateur | Logotype à gauche ; Projets, À propos, Mentions légales, FR / EN à droite |
-| Page en cours | Trait blanc sous le lien, `aria-current="page"` |
-| Survol d'un lien | Le trait se déroule de gauche à droite |
-| Mobile (≤ 767 px) | Logotype et bouton « Menu » en pilule |
-| Menu ouvert | `<dialog>` modal plein écran à la couleur du bandeau : logotype, « Fermer », liens en 3,25rem, langues en bas (la courante blanche et soulignée, l'autre en `--gris-sur-bandeau`) |
-| Focus | Contour blanc sur le bandeau |
+| Fermé | Logotype à gauche, « Menu + » à droite, en noir, sans fond |
+| Menu ouvert | Calques `--bandeau`, panneau `--fond` (`clamp(320px, 42vw, 560px)`, toute la largeur sous 1024 px) : liens en capitales (`--taille-lien-menu`, 800), numéros 01 à 03 en `--bandeau` ; « Langue » et FR / EN en pied (courante noire et soulignée, l'autre en `--gris`) ; « Fermer × » |
+| Page en cours | Lien du menu souligné (4 px), `aria-current="page"` |
+| Survol d'un lien du menu | Texte en `--bandeau` |
+| Focus | Contour noir ; dans le panneau, à l'intérieur du lien (sa ligne coupe ce qui dépasse) |
 
-- Clavier : le `<dialog>` modal piège le focus, qui va sur « Fermer » à l'ouverture ; `Échap`, « Fermer » ou un lien du menu le referment, et le focus revient au bouton « Menu ». La mise en page le referme aussi à chaque changement de page.
-- Motion : trait des liens en 250 ms (`--ease-trace`) ; menu qui se déroule depuis le haut en 500 ms (`--ease-signature`). Mouvement réduit : le menu apparaît d'un coup.
+- Clavier : le `<dialog>` modal piège le focus, qui va sur « Fermer » à l'ouverture ; `Échap`, « Fermer », un lien du menu ou un clic à côté du panneau le referment, et le focus revient au bouton « Menu ». La mise en page le referme aussi à chaque changement de page.
+- Motion (GSAP, timings de Vue Bits, DA §7) : calques puis panneau qui glissent de la droite, liens qui montent un à un, « + » qui tourne en « × », texte du bouton qui défile ; fermeture en 320 ms, le `<dialog>` se ferme à la fin. Mouvement réduit : chaque animation passe directement à sa fin.
+- Limite connue : sans fond, le logotype et « Menu » peuvent manquer de contraste au-dessus d'un aplat ou d'une image foncés (choix de la cliente).
 - Le lien d'évitement reste un lien natif : le routeur laisse au navigateur les liens vers une ancre de la page en cours (`main.ts`).
 
 ### `BaseIcon`
@@ -108,7 +110,7 @@ Règle de la DA §3, testée sur les 17 couleurs de la cliente (`tests/unit/apla
 
 ### `ProjectIndex`
 
-- Rôle : l'accueil « Index et image » (UX §5) : la liste des projets à gauche, la couverture du projet actif à droite. Remplit son parent : la page lui donne la hauteur de l'écran.
+- Rôle : l'accueil « Index et image » (UX §5) : la liste des projets à gauche (34rem au plus, 40 % de la largeur), la couverture du projet actif à droite, aussi grande que possible (sous le header, 16 px de marge à droite et en bas). Remplit son parent : la page lui donne la hauteur de l'écran.
 - Props : `projets` (`{ href, nom, discipline, image }[]`, déjà triés par « Ordre »), `label` (« Projets »). `v-model:actif` (index du projet montré) : la page s'en sert pour revenir sur le dernier projet vu.
 - Structure : une liste `ul` de liens (nom en 700, discipline en petit) et, à côté, toutes les couvertures empilées, `aria-hidden` (la liste décrit déjà chaque projet). La colonne des noms fait 18rem : les disciplines commencent toujours au même endroit.
 - États :
@@ -117,7 +119,7 @@ Règle de la DA §3, testée sur les 17 couleurs de la cliente (`tests/unit/apla
 |---|---|
 | Au repos | Nom en noir, discipline à 70 % d'opacité |
 | Actif (survol, focus, ou dernier projet vu) | Surlignage `--bandeau` sur toute la ligne, texte blanc ; sa couverture est affichée, entière |
-| Mobile | Couverture au-dessus, liste en dessous, sans les disciplines |
+| Mobile | Couverture au-dessus (62 % de la hauteur), liste en dessous, sans les disciplines |
 
 - Gestes : survol ou focus d'un lien = projet actif ; `↑` `↓` déplacent le focus dans la liste (sans boucler), en partant du lien focalisé ; au doigt (`hover: none`), le projet actif est celui qui passe en haut de la liste au défilement.
 - Au chargement : la liste défile (elle seule, jamais la page) jusqu'au projet actif.

@@ -1,6 +1,6 @@
 # PRD — Portfolio de Mandolina, graphiste
 
-Version 0.5 — 03/12/2026 — **statut : validé** (v0.5 : page projet « Colonne fixe », avec accroche, année et livrables ; v0.4 : l'accueil devient un index des projets avec la couverture du projet survolé, et le header montre ses liens sur ordinateur, choix de la cliente sur les maquettes ; v0.3 : alignement sur la DA v0.1 et la maquette de la cliente : carte entièrement cliquable sans bouton, calque discipline + client, navigation par menu, 17 projets au lancement ; v0.2 : réponses aux questions ouvertes de la v0.1 ; pas de pied de page, mentions légales dans le header ; carte du carrousel avec survol coloré)
+Version 0.6 — 09/12/2026 — **statut : validé** (v0.6 : les liens et les langues passent dans un menu sur tous les écrans, choix de la cliente ; v0.5 : page projet « Colonne fixe », avec accroche, année et livrables ; v0.4 : l'accueil devient un index des projets avec la couverture du projet survolé, et le header montre ses liens sur ordinateur, choix de la cliente sur les maquettes ; v0.3 : alignement sur la DA v0.1 et la maquette de la cliente : carte entièrement cliquable sans bouton, calque discipline + client, navigation par menu, 17 projets au lancement ; v0.2 : réponses aux questions ouvertes de la v0.1 ; pas de pied de page, mentions légales dans le header ; carte du carrousel avec survol coloré)
 
 ---
 
@@ -86,7 +86,7 @@ Mesure par les analytics de Dashility : sans cookies ni données personnelles, d
 ## 6. Périmètre
 
 ### MVP (V1)
-- **Header** sur toutes les pages : logotype de Mandolina (retour à l'accueil), liens Projets, À propos, Mentions légales et choix de la langue. Sur mobile, ces liens passent dans un **menu** plein écran. **Pas de pied de page.**
+- **Header** sur toutes les pages : logotype de Mandolina (retour à l'accueil), et un bouton « Menu » qui ouvre, sur tous les écrans, les liens Projets, À propos, Mentions légales et le choix de la langue (choix de la cliente, 09/12/2026). **Pas de pied de page.**
 - **Accueil « Index et image »** : la liste des projets (nom et discipline) à gauche, la couverture du projet survolé à droite. Le projet survolé prend la couleur qui lui est propre. Tout le nom est le lien vers la page du projet, sans bouton. Au clavier, le focus a le même effet que le survol. Pas de défilement automatique.
 - **Accueil sur mobile** (pas de survol au toucher) : la couverture au-dessus, la liste en dessous ; le projet montré est celui qui passe en haut de la liste quand on la fait défiler.
 - **Page projet « Colonne fixe »** : une colonne à la couleur du projet reste en place avec le titre, une accroche, le texte de présentation et une fiche (client, discipline, année, livrables) ; les images défilent à côté, une par ligne ; liens projet précédent / suivant. L'accroche, l'année et les livrables sont facultatifs.
