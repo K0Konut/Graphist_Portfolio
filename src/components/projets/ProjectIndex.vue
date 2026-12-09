@@ -145,7 +145,7 @@ function defiler() {
   overflow: hidden;
 }
 
-/* La couverture entière, sans recadrage, aussi grande que possible : juste sous les pastilles du header */
+/* La couverture entière, sans recadrage, aussi grande que possible : juste sous le logo et le bouton du header */
 .couverture {
   position: absolute;
   inset: var(--entete-hauteur) var(--espace-3) var(--espace-3) 0;

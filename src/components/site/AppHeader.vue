@@ -42,10 +42,10 @@ const finir = (tl: gsap.core.Timeline) =>
 async function ouvrir() {
   const d = menu.value
   if (!d) return
-  anim?.kill()
   lignes.value = [props.ouvrirLabel, props.fermerLabel, props.ouvrirLabel, props.fermerLabel]
   if (!d.open) d.showModal()
   await nextTick()
+  anim?.kill() // après l'attente : une ouverture et une fermeture rapprochées ne se chevauchent pas
   const q = gsap.utils.selector(d)
   const calques = q('.calque')
   const panneau = calques.length * 0.07 + 0.01 // le panneau suit le dernier calque
@@ -86,9 +86,9 @@ async function ouvrir() {
 async function fermer() {
   const d = menu.value
   if (!d?.open) return
-  anim?.kill()
   lignes.value = [props.fermerLabel, props.ouvrirLabel, props.fermerLabel, props.ouvrirLabel]
   await nextTick()
+  anim?.kill()
   const q = gsap.utils.selector(d)
   // Le <dialog> se ferme une fois tout sorti : le bouton du header, identique, reprend sa place
   const tl = (anim = gsap.timeline({ onComplete: () => d.close() }))
@@ -156,14 +156,16 @@ const clic = (e: MouseEvent) => {
       <div class="calque" />
     </div>
     <div class="panneau">
-      <ul class="liens">
-        <li v-for="(lien, i) in liens" :key="lien.href">
-          <a class="lien" :href="lien.href" :aria-current="lien.courant ? 'page' : undefined">
-            <span class="lien-texte">{{ lien.label }}</span>
-            <span class="numero" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }}</span>
-          </a>
-        </li>
-      </ul>
+      <nav :aria-label="menuLabel">
+        <ul class="liens">
+          <li v-for="(lien, i) in liens" :key="i">
+            <a class="lien" :href="lien.href" :aria-current="lien.courant ? 'page' : undefined">
+              <span class="lien-texte">{{ lien.label }}</span>
+              <span class="numero" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }}</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
       <div class="pied">
         <p id="titre-langues">{{ languesLabel }}</p>
         <ul class="langues" aria-labelledby="titre-langues">
@@ -380,6 +382,12 @@ const clic = (e: MouseEvent) => {
 .lien-texte {
   display: inline-block;
   transform-origin: 50% 100%;
+}
+
+.lien:focus-visible {
+  outline-offset: calc(
+    -1 * var(--contour-focus)
+  ); /* à l'intérieur : la ligne coupe ce qui dépasse */
 }
 
 .lien:hover {
