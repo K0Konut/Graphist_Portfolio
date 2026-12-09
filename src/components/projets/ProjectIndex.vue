@@ -142,7 +142,6 @@ function defiler() {
 
 .cadre {
   position: relative;
-  z-index: 21; /* au-dessus de la bande du header : logo et burger sont à gauche, au-dessus de la liste */
   overflow: hidden;
 }
 
@@ -178,7 +177,6 @@ function defiler() {
 
   .cadre {
     order: -1;
-    z-index: auto; /* la bande du header passe au-dessus de toute la largeur */
   }
 
   .couverture {

@@ -189,7 +189,9 @@ const clic = (e: MouseEvent) => {
   transform: none;
 }
 
-/* Logo puis burger, en haut à gauche : la droite reste libre pour l'image de l'accueil, sur toute la hauteur */
+/* Logo à gauche, burger au bout de la rangée, juste à gauche de l'image de l'accueil (retour de la cliente du 09/12) :
+   le burger s'aligne sur le bord droit du surlignage de la liste. La droite reste libre pour l'image, sur toute la
+   hauteur : sur ordinateur, la rangée et sa bande s'arrêtent avant l'image (et avant les images de la page projet) */
 .entete {
   position: fixed;
   z-index: 20;
@@ -197,16 +199,23 @@ const clic = (e: MouseEvent) => {
   left: 0;
   right: 0;
   min-height: var(--entete-hauteur);
-  padding: var(--espace-2) var(--gouttiere);
+  padding: var(--espace-2) calc(var(--marge) - var(--espace-3)) var(--espace-2) var(--marge);
   display: flex;
   align-items: center;
-  gap: var(--espace-4);
+  justify-content: space-between;
   pointer-events: none;
 }
 
+/* Ordinateur : la rangée a la largeur de la liste de l'accueil ; sur écran étroit, toute la largeur */
+@media (width > 800px) {
+  .entete {
+    right: auto;
+    width: var(--largeur-liste);
+  }
+}
+
 /* Bande au fond du site : le contenu passe dessous, logo et menu restent à part (retour de la cliente du 09/12).
-   Elle capte les clics, pour ne pas toucher le contenu caché dessous. La copie dans le menu ouvert reste transparente.
-   À droite, l'image de l'accueil et celles de la page projet passent par-dessus (z-index de leur colonne) */
+   Elle capte les clics, pour ne pas toucher le contenu caché dessous. La copie dans le menu ouvert reste transparente */
 header.entete {
   pointer-events: auto;
   background: var(--fond);
@@ -244,19 +253,19 @@ header.entete {
   opacity: 0;
 }
 
-/* Trois traits de 2 px, à 7 px d'écart */
+/* Trois traits de 3 px, à 7 px d'écart (plus gras, retour de la cliente du 09/12) */
 .burger {
   position: relative;
-  width: 24px;
-  height: 16px;
+  width: 26px;
+  height: 17px;
 }
 
 .burger > span {
   position: absolute;
   left: 0;
   width: 100%;
-  height: 2px;
-  border-radius: 2px;
+  height: 3px;
+  border-radius: 3px;
   background: currentColor;
 }
 
