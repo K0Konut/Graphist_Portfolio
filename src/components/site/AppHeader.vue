@@ -2,7 +2,7 @@
 // StaggeredMenu de Vue Bits (vue-bits.dev), choix de la cliente du 09/12 : logo et bouton « Menu » posés sur la page ;
 // le bouton ouvre, sur tous les écrans, un panneau qui glisse de la droite derrière deux calques décalés, puis les
 // liens montent un à un. Adapté : <dialog> modal (le navigateur piège le focus, ferme avec Échap et rend le focus
-// au bouton), langues en pied de panneau, couleurs du site, pastilles lisibles sur toute page, mouvement réduit.
+// au bouton), langues en pied de panneau, couleurs du site, mouvement réduit.
 import { gsap } from 'gsap'
 import { nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import SiteLogo from './SiteLogo.vue'
@@ -121,9 +121,9 @@ const clic = (e: MouseEvent) => {
 <template>
   <a class="evitement" href="#contenu">{{ evitementLabel }}</a>
   <header class="entete">
-    <a class="pastille nom" :href="accueilHref"><SiteLogo :label="logoLabel" /></a>
+    <a class="cible nom" :href="accueilHref"><SiteLogo :label="logoLabel" /></a>
     <button
-      class="pastille bouton"
+      class="cible bouton"
       type="button"
       :aria-label="ouvrirLabel"
       aria-haspopup="dialog"
@@ -182,9 +182,9 @@ const clic = (e: MouseEvent) => {
     </div>
     <!-- Même rangée que le header, au-dessus du panneau : le bouton se change en « Fermer × » sur place -->
     <div class="entete">
-      <a class="pastille nom" :href="accueilHref"><SiteLogo :label="logoLabel" /></a>
+      <a class="cible nom" :href="accueilHref"><SiteLogo :label="logoLabel" /></a>
       <button
-        class="pastille bouton"
+        class="cible bouton"
         type="button"
         autofocus
         :aria-label="fermerLabel"
@@ -219,7 +219,7 @@ const clic = (e: MouseEvent) => {
   transform: none;
 }
 
-/* Rangée posée sur la page, sans barre : seules les pastilles captent les clics */
+/* Rangée posée sur la page, sans barre : seules les cibles captent les clics */
 .entete {
   position: fixed;
   z-index: 20;
@@ -234,22 +234,21 @@ const clic = (e: MouseEvent) => {
   pointer-events: none;
 }
 
-/* Pastilles à la couleur du bandeau : lisibles sur le fond, les aplats des projets et les images */
-.pastille {
+/* Logo et bouton en noir, posés sur la page sans fond, comme la démo de Vue Bits (retour de la cliente du 09/12) */
+.cible {
   pointer-events: auto;
   display: inline-flex;
   align-items: center;
   gap: var(--espace-2);
   min-height: 44px;
-  padding: 0 var(--espace-3);
+  padding: 0;
   border: 0;
-  border-radius: 999px;
-  background: var(--bandeau);
-  color: var(--blanc);
+  background: none;
+  color: var(--noir);
 }
 
-.pastille:focus-visible {
-  outline-color: var(--bandeau);
+.cible:focus-visible {
+  outline-color: var(--noir);
   outline-offset: 2px;
 }
 
