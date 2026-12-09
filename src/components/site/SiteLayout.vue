@@ -10,6 +10,7 @@ const props = defineProps<{
   accueilHref: string
   liens: LienMenu[]
   pied: LienMenu
+  couleurs?: { fond: string; texte: string } // bande du header (page projet : couleurs de la colonne)
 }>()
 
 const menuOuvert = ref(false)
@@ -26,6 +27,7 @@ watch(
     :logo-label="t.logo"
     :liens="liens"
     :pied="pied"
+    :couleurs="couleurs"
     :ouvrir-label="t.ouvrirMenu"
     :fermer-label="t.fermerMenu"
     :menu-label="t.menu"

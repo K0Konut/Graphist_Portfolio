@@ -7,6 +7,7 @@
   --fond: #f8f2e6; /* fond du site : gris chaud tiré vers l'orange (choix de la cliente) */
   --noir: #000000;
   --gris: #595959; /* texte secondaire, 7:1 sur blanc */
+  --attente: #ece4d4; /* place d'une image de la page projet en chargement : neutre, pas l'aplat */
   --bandeau: #17453a; /* header et surlignage de l'accueil, vert sapin (provisoire, retour du 07/12) ; texte blanc 10,8:1 */
 
   /* Typographie (DA §4) : Chivo seule, la graisse fait la hiérarchie */
@@ -23,7 +24,11 @@
     12vw
   ); /* liens du menu ; plus petits sur un téléphone étroit pour tenir dans le panneau */
   --taille-titre-projet: clamp(2.5rem, 6vw, 4.5rem);
-  --taille-titre-colonne: clamp(2rem, 3.4vw, 3rem); /* titre de la page projet */
+  --taille-titre-colonne: clamp(
+    1.75rem,
+    2.6vw,
+    2.5rem
+  ); /* nom du projet dans le cartel, une ou deux lignes */
   --taille-accroche: 1.25rem;
 
   --interligne-serre: 1.05;
@@ -56,8 +61,6 @@
   --gouttiere: clamp(1rem, 4vw, 3rem);
   /* Le contenu qui commence en haut de page laisse passer le header */
   --degagement: calc(var(--entete-hauteur) + var(--espace-4));
-  --largeur-colonne: 36%; /* colonne de texte de la page projet */
-  --largeur-colonne-min: 340px;
   --contour-focus: 3px;
 
   /* Mouvement (DA §7) */
