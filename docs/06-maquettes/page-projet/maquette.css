@@ -50,7 +50,8 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: var(--fond);
+  /* Même fond que la colonne de texte : la couleur du projet dans A et C, le crème dans B */
+  background: var(--fond-entete, var(--fond));
 }
 .entete .logo {
   height: clamp(28px, 3vw, 44px);
@@ -84,6 +85,7 @@ a {
   top: var(--entete);
   height: calc(100svh - var(--entete));
   overflow-y: auto;
+  scrollbar-width: none; /* pas de barre : la colonne défile à la molette, au doigt et au clavier */
   display: flex;
   flex-direction: column;
   padding: 24px var(--marge) 0;

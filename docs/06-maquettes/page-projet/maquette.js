@@ -107,11 +107,12 @@
     const p = PROJETS[i]
     const n = PROJETS.length
     document.title = `${p.nom} · maquette ${variante.toUpperCase()}`
+    document.documentElement.style.setProperty('--aplat', p.couleur) // aussi pour le fond du header
     document.getElementById('page').innerHTML = `
       <header class="entete"><a href="index.html">${LOGO}</a><button class="burger" type="button" aria-label="Menu"><i></i><i></i><i></i></button></header>
       <main>
         <article class="projet" style="--aplat:${p.couleur}">
-          <div class="colonne">
+          <div class="colonne" tabindex="0" role="region" aria-label="Texte du projet">
             <div class="tete">${tetes[variante](p)}</div>
             <div class="corps">${corps[variante](p)}</div>
             <nav class="pager" aria-label="Autres projets">${lien(PROJETS[(i - 1 + n) % n], 'precedent')}${lien(PROJETS[(i + 1) % n], 'suivant')}</nav>
