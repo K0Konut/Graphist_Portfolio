@@ -1,4 +1,4 @@
-// Libellés de l'interface en FR et EN (ton : territoire de marque §5). Le contenu éditorial, lui, vient de Dashility.
+// Libellés de l'interface (ton : territoire de marque §5), en français seul depuis le 09/12/2026. Le contenu éditorial, lui, vient de Dashility.
 // shortcut: simple dictionnaire typé, ~20 chaînes ; passer à vue-i18n seulement si les pluriels ou les formats l'exigent.
 
 const fr = {
@@ -7,7 +7,6 @@ const fr = {
   fermerMenu: 'Fermer',
   evitement: 'Aller au contenu',
   menu: 'Menu principal',
-  langue: 'Langue',
   aPropos: 'À propos',
   mentions: 'Mentions légales',
   projets: 'Projets',
@@ -35,37 +34,5 @@ const fr = {
 
 export type Textes = typeof fr
 
-const en: Textes = {
-  logo: 'Mandolina, back to home',
-  ouvrirMenu: 'Menu',
-  fermerMenu: 'Close',
-  evitement: 'Skip to content',
-  menu: 'Main menu',
-  langue: 'Language',
-  aPropos: 'About',
-  mentions: 'Legal notice',
-  projets: 'Projects',
-  titreAccueil: 'Mandolina, graphic designer — projects',
-  site: 'Mandolina, graphic designer',
-  descriptionAccueil:
-    'Visual identity, packaging, publishing: a selection of projects by Mandolina, graphic designer.',
-  autresProjets: 'Other projects',
-  client: 'Client',
-  discipline: 'Discipline',
-  annee: 'Year',
-  livrables: 'Deliverables',
-  precedent: 'Previous project',
-  suivant: 'Next project',
-  agrandir: 'view larger',
-  visionneuse: 'Project images',
-  imagePrecedente: 'Previous image',
-  imageSuivante: 'Next image',
-  contact: 'For a project, write to me:',
-  book: 'Download my portfolio',
-  introuvable: "This page doesn't exist.",
-  retour: 'Back to projects',
-  aucunProjet: 'Projects are coming soon.',
-}
-
-export const textes = { fr, en }
+export const textes = { fr }
 export type Langue = keyof typeof textes
