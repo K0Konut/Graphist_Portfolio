@@ -100,7 +100,7 @@ function defiler() {
   margin: 0;
   overflow-y: auto;
   padding: var(--degagement) var(--marge) var(--espace-5);
-  scrollbar-width: thin;
+  scrollbar-width: none; /* pas de barre de défilement (retour de la cliente du 09/12) : molette, doigt et flèches suffisent */
 }
 
 .projet {

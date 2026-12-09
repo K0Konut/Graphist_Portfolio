@@ -48,7 +48,11 @@
   --hauteur-logo: clamp(28px, 3.4vw, 44px);
   /* Header (StaggeredMenu de Vue Bits, choix de la cliente) : logo et bouton « Menu » en noir, posés sur la page */
   --entete-hauteur: 60px;
-  --entete-logo: 18px;
+  --entete-logo: clamp(
+    24px,
+    6vw,
+    32px
+  ); /* logotype du header, plus grand (retour de la cliente du 09/12) */
   --gouttiere: clamp(1rem, 4vw, 3rem);
   /* Le contenu qui commence en haut de page laisse passer le header */
   --degagement: calc(var(--entete-hauteur) + var(--espace-4));
