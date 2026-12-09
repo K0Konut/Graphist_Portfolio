@@ -53,7 +53,7 @@ Dix façons de présenter un projet avec du texte, dans le même dossier que les
 - Si une variante est retenue, le modèle de contenu de Dashility (UX §4) devra s'enrichir : accroche, parties, année, livrables, légende des images.
 - Fichiers communs : `projet.js` (textes, galerie, fiche, navigation) et `projet.css`. Captures ordinateur et mobile dans `carrousels/captures/projet-*.png`.
 
-## Page projet — v0.3, 09/12/2026, à valider
+## Page projet — v0.3, 09/12/2026, **variante A · Cartel retenue**
 
 Trois mises en page de la page projet, sur la structure retenue (texte à gauche, images à droite), après l'audit du 09/12 : `page-projet/index.html` (sommaire), puis `a-cartel.html`, `b-fond.html`, `c-planche.html`. La barre noire passe d'une variante à l'autre et d'un projet à l'autre (Blé Noir, Lutèce Destroyeuses, PSWC).
 
