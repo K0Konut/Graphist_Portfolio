@@ -131,18 +131,21 @@ const flex = (i: ImageProjet) => `${i.largeur && i.hauteur ? i.largeur / i.haute
 .projet {
   display: grid;
   grid-template-columns: minmax(var(--largeur-colonne-min), var(--largeur-colonne)) 1fr;
+  padding-top: var(
+    --entete-hauteur
+  ); /* la colonne et les images commencent sous la bande du header */
 }
 
 /* La colonne de texte reste en place pendant que les images défilent ; elle défile seule si son texte est long */
 .colonne {
   position: sticky;
-  top: 0;
-  height: 100svh;
+  top: var(--entete-hauteur);
+  height: calc(100svh - var(--entete-hauteur));
   overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: var(--espace-4);
-  padding: calc(var(--degagement) + var(--espace-4)) var(--marge) 0; /* en bas, c'est le bloc précédent / suivant qui fait la marge */
+  padding: var(--espace-5) var(--marge) 0; /* en bas, c'est le bloc précédent / suivant qui fait la marge */
   background: var(--aplat);
   color: var(--aplat-texte);
 }
@@ -188,7 +191,7 @@ const flex = (i: ImageProjet) => `${i.largeur && i.hauteur ? i.largeur / i.haute
 
 .images {
   min-width: 0;
-  padding: var(--degagement) var(--marge) var(--espace-5);
+  padding: var(--espace-4) var(--marge) var(--espace-5);
 }
 
 .galerie {

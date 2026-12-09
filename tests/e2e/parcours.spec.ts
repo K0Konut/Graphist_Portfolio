@@ -124,7 +124,11 @@ test('page projet : la colonne de texte reste en place pendant que les images d�
   const colonne = page.locator('.colonne')
   await page.evaluate(() => scrollTo(0, 1500))
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(500)
-  expect((await colonne.boundingBox())!.y).toBe(0)
+  // Juste sous la bande du header, qui garde le logo et le menu à part
+  const bande = await page
+    .locator('header.entete')
+    .evaluate((el) => el.getBoundingClientRect().bottom)
+  expect((await colonne.boundingBox())!.y).toBe(bande)
   // Lignes de 1, 2 et 3 images ; sur une ligne, les images ont la même hauteur
   await expect(page.locator('.galerie .ligne')).toHaveCount(3)
   await expect(page.locator('.galerie .image')).toHaveCount(6)

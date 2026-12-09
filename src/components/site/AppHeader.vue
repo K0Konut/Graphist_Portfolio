@@ -236,6 +236,13 @@ const clic = (e: MouseEvent) => {
   pointer-events: none;
 }
 
+/* Bande au fond du site : le contenu passe dessous, logo et menu restent à part (retour de la cliente du 09/12).
+   Elle capte les clics, pour ne pas toucher le contenu caché dessous. La copie dans le menu ouvert reste transparente */
+header.entete {
+  pointer-events: auto;
+  background: var(--fond);
+}
+
 /* Logo et bouton en noir, posés sur la page sans fond, comme la démo de Vue Bits (retour de la cliente du 09/12) */
 .cible {
   pointer-events: auto;
