@@ -27,6 +27,8 @@ dist-ssr
 /content/
 public/medias/
 public/book/
+# Images de la cliente copiées pour les maquettes de la page projet (voir docs/06-maquettes/README.md)
+docs/06-maquettes/page-projet/images/
 
 # Tests de bout en bout
 playwright-report/
