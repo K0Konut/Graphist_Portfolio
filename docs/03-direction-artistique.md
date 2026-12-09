@@ -1,6 +1,6 @@
 # Direction artistique — Mandolina, graphiste
 
-Version 0.11 — 09/12/2026 — **statut : à valider** (v0.11 : StaggeredMenu de Vue Bits à la place du header de costamask.dev, logo et « Menu » en noir posés sur la page ; couverture de l'accueil plus grande ; v0.10 : bloc précédent / suivant opaque sous un trait, plus de barre fixe sur mobile ; v0.9 : précédent / suivant en deux cases encadrées ; v0.8 : visionneuse moins zoomée, pastille « agrandir », fermeture au clic à côté ; v0.7 : bandeau et surlignage de l'accueil en vert sapin, provisoire ; v0.6 : retours de la cliente du 07/12 : galerie en lignes de 1 à 3 images, précédent / suivant toujours à portée, visionneuse, surlignage d'une seule couleur, fond crème ; v0.5 : page projet « Colonne fixe », choisie par la cliente ; v0.4 : accueil « Index et image » et header de costamask.dev, choisis par la cliente sur les maquettes ; v0.3 : île de navigation ; v0.2 : page projet d'après la maquette de la cliente)
+Version 0.12 — 09/12/2026 — **statut : à valider** (v0.12 : logo plus gros et burger sur une bande au fond du site, menu à la place de l'image de l'accueil, image sur toute la hauteur, mentions légales en pied du menu, site en français seul ; v0.11 : StaggeredMenu de Vue Bits à la place du header de costamask.dev, logo et « Menu » en noir posés sur la page ; couverture de l'accueil plus grande ; v0.10 : bloc précédent / suivant opaque sous un trait, plus de barre fixe sur mobile ; v0.9 : précédent / suivant en deux cases encadrées ; v0.8 : visionneuse moins zoomée, pastille « agrandir », fermeture au clic à côté ; v0.7 : bandeau et surlignage de l'accueil en vert sapin, provisoire ; v0.6 : retours de la cliente du 07/12 : galerie en lignes de 1 à 3 images, précédent / suivant toujours à portée, visionneuse, surlignage d'une seule couleur, fond crème ; v0.5 : page projet « Colonne fixe », choisie par la cliente ; v0.4 : accueil « Index et image » et header de costamask.dev, choisis par la cliente sur les maquettes ; v0.3 : île de navigation ; v0.2 : page projet d'après la maquette de la cliente)
 
 S'appuie sur le PRD v0.4 (index des projets, aplat coloré par projet au survol, WCAG 2.2 AA) et le territoire de marque v0.1 (retenue, clarté, soin du détail ; « le site s'efface derrière les images »). Planche de tendance : `docs/06-maquettes/moodboard.html`.
 
@@ -25,7 +25,7 @@ Une seule, fournie par la cliente : sa maquette de l'accueil (header blanc, logo
 
 Écarts assumés avec la maquette :
 - **Index et image** au lieu de trois colonnes égales : la liste des projets à gauche, la couverture du projet survolé à droite (choix de la cliente parmi dix maquettes, 03/12/2026). Il a remplacé le carrousel à carte centrale des versions précédentes.
-- **StaggeredMenu de Vue Bits** au lieu du header blanc : logotype et bouton « Menu » en noir posés sur la page, menu dans un panneau qui glisse de la droite (choix de la cliente, 09/12/2026 ; remplace le header noir de costamask.dev du 03/12/2026).
+- **StaggeredMenu de Vue Bits** au lieu du header blanc : logotype et burger en noir, en haut à gauche sur une bande au fond du site, menu dans un panneau qui glisse de la droite à la place de l'image (choix de la cliente, 09/12/2026 ; remplace le header noir de costamask.dev du 03/12/2026).
 - **Texte noir sur les aplats** (blanc seulement sur le gris) au lieu du blanc de la maquette, illisible sur les couleurs claires (contraste 1,9:1 sur le bleu de Lutèce).
 - **Pas de bouton « Voir le projet »** : toute la ligne du projet est le lien (choix du 17/11/2026).
 
@@ -39,8 +39,8 @@ Une seule, fournie par la cliente : sa maquette de l'accueil (header blanc, logo
 |---|---|---|---|
 | `--fond` | `#F8F2E6` | Fond de toutes les pages et de la visionneuse : gris chaud tiré vers l'orange (choix de la cliente) | noir 18,8:1, gris 6,3:1 |
 | `--blanc` | `#FFFFFF` | Texte du projet surligné sur l'accueil | 21:1 sur noir |
-| `--noir` | `#000000` | Texte, logotype et bouton « Menu », liens du menu, focus, lien d'évitement | 21:1 sur blanc |
-| `--bandeau` | `#17453A` (vert sapin, provisoire) | Calques du menu, numéros, titre « Langue » et survol des liens du menu, surlignage du projet actif sur l'accueil | blanc 10,8:1, sur `--fond` 9,7:1 |
+| `--noir` | `#000000` | Texte, logotype et burger, liens du menu, focus, lien d'évitement | 21:1 sur blanc |
+| `--bandeau` | `#17453A` (vert sapin, provisoire) | Calques du menu, numéros et survol des liens du menu, surlignage du projet actif sur l'accueil | blanc 10,8:1, sur `--fond` 9,7:1 |
 | `--gris` | `#595959` | Texte secondaire (légendes, mentions) | 7:1 sur blanc |
 
 Noir pur, comme le logotype de la maquette : pas de noir teinté.
@@ -93,9 +93,8 @@ Chivo est une grotesque au dessin ferme, avec des graisses très lourdes : c'est
 | Intertitre (À propos, mentions) | 700 | 1,5rem | 1,2 |
 | Texte courant | 400 | 1,0625rem (17 px) | 1,55 |
 | Légende, mentions | 400 | 0,875rem | 1,4 |
-| Bouton « Menu » | 700 | 0,875rem | 1 |
 | Liens du menu, en capitales | 800 | 3,25rem (12vw au plus sur un téléphone étroit) | 1,05 |
-| Langues du menu | 700 | 1,5rem | — |
+| Mentions légales (pied du menu) | 700 | 1,5rem | — |
 
 - Échelle de rapport 1,25 autour de 17 px, avec les titres en `clamp()` pour suivre l'écran.
 - **Soulignement** : 2 px d'épaisseur sous les liens du texte courant ; 4 px sous le lien du menu de la page en cours. C'est le seul ornement typographique du site.
@@ -111,18 +110,18 @@ Chivo est une grotesque au dessin ferme, avec des graisses très lourdes : c'est
 
 ```
 Ordinateur — accueil
-┌─────────────────────────────────────────────────────┐
-│ MANDOLINA                                   Menu +  │  logo et bouton en noir,
-├────────────────────────┬────────────────────────────┤  sans fond, 60 px
-│▓Lutèce — Logo  Identité▓│                            │
-│ PSWC           Identité │   couverture du projet     │  liste 34rem au plus
-│ FR Skates — …  Communic.│   survolé, entière         │  (40 %), image : le reste
-│ …                       │                            │  hauteur : écran
+┌────────────────────────┬────────────────────────────┐
+│ MANDOLINA            ≡ │                            │  logo et burger en noir,
+│                         │                            │  bande de 76 px au fond
+│▓Lutèce — Logo  Identité▓│   couverture du projet     │  du site ; liste 34rem
+│ PSWC           Identité │   survolé, entière, sur    │  au plus (40 %), image :
+│ FR Skates — …  Communic.│   toute la hauteur         │  le reste, de haut en bas
+│ …                       │                            │
 └────────────────────────┴────────────────────────────┘
 
 Mobile — accueil
 ┌───────────────────────┐
-│ MANDOLINA      Menu + │
+│ MANDOLINA           ≡ │
 ├───────────────────────┤
 │  couverture du projet │  62 % de la hauteur
 ├───────────────────────┤
@@ -147,12 +146,13 @@ Mobile — accueil
 - **Accueil « Index et image »** (choix de la cliente, 03/12/2026) :
   - à gauche, la **liste des projets** : nom en 700, discipline en petit dans une colonne qui commence toujours au même endroit (la colonne des noms fait 18rem) ; le projet survolé ou focalisé est **surligné à la couleur du bandeau**, texte blanc ;
   - la liste fait 34rem au plus (40 % de la largeur), juste de quoi tenir les noms et les disciplines ; l'image prend le reste (retour de la cliente du 09/12) ;
-  - à droite, la **couverture** du projet actif, **entière** (`object-fit: contain`) et aussi grande que possible : elle commence juste sous le logo et le bouton « Menu » (60 px), 16 px de marge à droite et en bas ; elle change en fondu. Sans recadrage, une image paysage reste limitée par la largeur ;
+  - à droite, la **couverture** du projet actif, **entière** (`object-fit: contain`), **sur toute la hauteur de l'écran**, sans rien par-dessus : le logo et le burger sont au-dessus de la liste (retour de la cliente du 09/12) ; elle change en fondu. Sans recadrage, une image paysage reste limitée par la largeur ;
   - sur mobile, la couverture passe au-dessus (62 % de la hauteur), la liste en dessous, sans les disciplines.
 - **Header : StaggeredMenu de Vue Bits** (choix de la cliente, 09/12/2026) : remplace le header de costamask.dev du 03/12/2026.
-  - **Logotype à gauche et bouton « Menu + » à droite, en noir, sans fond ni barre**, posés sur la page, 60 px de haut, **par-dessus le contenu**, sur tous les écrans. Pastilles vertes essayées puis retirées à la demande de la cliente : sur un aplat ou une image foncés, le noir peut manquer de contraste.
-  - Le bouton ouvre le **menu** : deux calques à la couleur du bandeau (le premier à 45 % d'opacité) glissent de la droite l'un après l'autre, puis un **panneau crème** (560 px de large au plus, 42 % de l'écran ; toute la largeur sous 1024 px). Dedans, Projets, À propos et Mentions légales **en capitales** (800, 3,25rem), numérotés 01 à 03 à la couleur du bandeau, le lien de la page en cours souligné ; en pied, « Langue » puis FR / EN (la langue courante en noir et soulignée, l'autre en gris).
-  - Pendant que le menu est ouvert, le bouton devient « Fermer × », au même endroit. Un clic à côté du panneau referme le menu.
+  - **Logotype, puis burger, en noir, sans fond**, sur une **bande au fond du site** (crème), de 60 px (téléphone) à 76 px (ordinateur) : le contenu passe dessous, le logo et le menu restent à part, « comme un header mais sans header » (retour de la cliente du 09/12). Le logotype suit la largeur de l'écran, de 28 à 44 px de haut, nettement plus gros que les noms de projets.
+  - Sur ordinateur, la rangée a la largeur de la liste de l'accueil : le **burger** (trois traits de 3 px) est **juste à gauche de l'image**, aligné sur le bord droit du surlignage ; sous 800 px, au bord droit de l'écran. L'image de l'accueil et les images de la page projet ne passent jamais sous la bande.
+  - Le burger ouvre le **menu** : deux calques à la couleur du bandeau (le premier à 45 % d'opacité) glissent de la droite l'un après l'autre, puis un **panneau crème** qui prend **la place de l'image de l'accueil** (même largeur, toute la hauteur ; toute la largeur sous 800 px). Dedans, Projets et À propos **en capitales** (800, 3,25rem), numérotés 01 et 02 à la couleur du bandeau, le lien de la page en cours souligné ; en pied, **Mentions légales** (700, 1,5rem). Plus de choix de langue : le site est en français seul.
+  - Pendant que le menu est ouvert, le burger devient une croix, au même endroit. Un clic à côté du panneau referme le menu.
   - Le contenu qui commence en haut (accueil, page projet, pages de texte) laisse un dégagement de 84 px (`--degagement`).
 
 ---
@@ -160,7 +160,7 @@ Mobile — accueil
 ## 6. Imagerie et icônes
 
 - **Images** : celles des projets, telles que fournies, entières sur l'accueil comme sur la page projet et dans la visionneuse. Aucun filtre, aucun effet (pas de zoom au survol, pas de noir et blanc). La pastille « agrandir » et le curseur loupe signalent qu'une image de la page projet s'ouvre en grand.
-- **Icônes** : flèches précédent / suivant et « agrandir » (deux flèches vers les coins), dessinées en SVG au trait épais (page projet), et la croix du bouton « Menu » (un « + » qui tourne en « × »). Couleur héritée.
+- **Icônes** : flèches précédent / suivant et « agrandir » (deux flèches vers les coins), dessinées en SVG au trait épais (page projet), et le burger du menu (trois traits qui se croisent en « × »). Couleur héritée.
 
 ---
 
@@ -178,7 +178,7 @@ Mobile — accueil
 
 **Ce qui s'anime**
 - **Surlignage de l'index** (le moment mémorable) : la couleur du bandeau balaie la ligne du projet survolé de gauche à droite (250 ms, `--ease-signature`) et le texte passe en blanc ; il quitte le projet plus vite qu'il n'arrive (150 ms, `--ease-sortie`). La couverture change en fondu (250 ms).
-- **Menu** (StaggeredMenu de Vue Bits, animé avec GSAP) : à l'ouverture, les deux calques glissent de la droite à 70 ms d'écart (500 ms, `power4.out`), puis le panneau (650 ms) ; les liens montent un à un depuis le bas de leur ligne en se redressant (1 s, 100 ms d'écart), suivis des numéros et des langues en fondu. Le « + » tourne en « × » et le texte du bouton défile de « Menu » à « Fermer » (deux allers-retours). À la fermeture, tout ressort vers la droite en 320 ms (`power3.in`). Seule exception à « posée » : ce menu est un choix de la cliente.
+- **Menu** (StaggeredMenu de Vue Bits, animé avec GSAP) : à l'ouverture, les deux calques glissent de la droite à 70 ms d'écart (500 ms, `power4.out`), puis le panneau (650 ms) ; les liens montent un à un depuis le bas de leur ligne en se redressant (1 s, 100 ms d'écart), suivis des numéros et des mentions légales en fondu. Les traits du haut et du bas du burger se croisent en « × » pendant que celui du milieu s'efface (500 ms). À la fermeture, tout ressort vers la droite en 320 ms (`power3.in`). Seule exception à « posée » : ce menu est un choix de la cliente.
 - **Visionneuse** : elle apparaît en fondu (250 ms, `--ease-signature`) pendant que l'image grandit à peine, de 97 à 100 % ; elle disparaît en fondu plus court (150 ms, `--ease-sortie`). Le passage d'une image à l'autre est immédiat.
 - **Pastille « agrandir »** : au survol ou au focus, le texte « voir en grand » se déroule à côté de l'icône (250 ms, `--ease-signature`) et se replie plus vite (150 ms, `--ease-sortie`).
 

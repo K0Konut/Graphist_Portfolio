@@ -1,6 +1,6 @@
 # PRD — Portfolio de Mandolina, graphiste
 
-Version 0.6 — 09/12/2026 — **statut : validé** (v0.6 : les liens et les langues passent dans un menu sur tous les écrans, choix de la cliente ; v0.5 : page projet « Colonne fixe », avec accroche, année et livrables ; v0.4 : l'accueil devient un index des projets avec la couverture du projet survolé, et le header montre ses liens sur ordinateur, choix de la cliente sur les maquettes ; v0.3 : alignement sur la DA v0.1 et la maquette de la cliente : carte entièrement cliquable sans bouton, calque discipline + client, navigation par menu, 17 projets au lancement ; v0.2 : réponses aux questions ouvertes de la v0.1 ; pas de pied de page, mentions légales dans le header ; carte du carrousel avec survol coloré)
+Version 0.7 — 09/12/2026 — **statut : validé** (v0.7 : site en français seul, menu derrière un burger, mentions légales en pied du menu, choix de la cliente ; v0.6 : les liens et les langues passent dans un menu sur tous les écrans, choix de la cliente ; v0.5 : page projet « Colonne fixe », avec accroche, année et livrables ; v0.4 : l'accueil devient un index des projets avec la couverture du projet survolé, et le header montre ses liens sur ordinateur, choix de la cliente sur les maquettes ; v0.3 : alignement sur la DA v0.1 et la maquette de la cliente : carte entièrement cliquable sans bouton, calque discipline + client, navigation par menu, 17 projets au lancement ; v0.2 : réponses aux questions ouvertes de la v0.1 ; pas de pied de page, mentions légales dans le header ; carte du carrousel avec survol coloré)
 
 ---
 
@@ -70,14 +70,13 @@ Mesure par les analytics de Dashility : sans cookies ni données personnelles, d
 - En tant que visiteur, je veux voir la couverture d'un projet en survolant son nom (souris, clavier, toucher), afin de choisir quoi ouvrir.
 - En tant que visiteur, je veux ouvrir un projet en cliquant sur son nom, afin de découvrir son contenu en détail.
 - En tant que visiteur, je veux passer au projet suivant ou précédent depuis une page projet, afin de continuer sans revenir à l'accueil.
-- En tant que visiteur, je veux choisir entre le français et l'anglais, afin de lire le site dans ma langue.
 
 **Client freelance (P2)**
 - En tant que client potentiel, je veux une page À propos, afin de savoir qui elle est et ce qu'elle fait.
 - En tant que client potentiel, je veux un lien mail et son book en PDF, afin de la contacter ou de garder une trace de son travail.
 
 **Mandolina (P3)**
-- En tant que graphiste, je veux créer un projet (nom, discipline, client, texte, images, couleur de survol) en FR et en EN dans Dashility, afin de le publier sans le développeur.
+- En tant que graphiste, je veux créer un projet (nom, discipline, client, texte, images, couleur de survol) dans Dashility, afin de le publier sans le développeur.
 - En tant que graphiste, je veux fixer l'ordre des projets dans Dashility, afin de mettre en avant mes meilleurs travaux en haut de l'index.
 - En tant que graphiste, je veux que le site se mette à jour quelques minutes après « Publier », afin de voir mon travail en ligne tout de suite.
 
@@ -86,14 +85,14 @@ Mesure par les analytics de Dashility : sans cookies ni données personnelles, d
 ## 6. Périmètre
 
 ### MVP (V1)
-- **Header** sur toutes les pages : logotype de Mandolina (retour à l'accueil), et un bouton « Menu » qui ouvre, sur tous les écrans, les liens Projets, À propos, Mentions légales et le choix de la langue (choix de la cliente, 09/12/2026). **Pas de pied de page.**
+- **Header** sur toutes les pages : logotype de Mandolina (retour à l'accueil), et un bouton burger, juste à côté, qui ouvre sur tous les écrans les liens Projets et À propos, et en pied les Mentions légales (choix de la cliente, 09/12/2026). **Pas de pied de page.**
 - **Accueil « Index et image »** : la liste des projets (nom et discipline) à gauche, la couverture du projet survolé à droite. Le projet survolé prend la couleur qui lui est propre. Tout le nom est le lien vers la page du projet, sans bouton. Au clavier, le focus a le même effet que le survol. Pas de défilement automatique.
 - **Accueil sur mobile** (pas de survol au toucher) : la couverture au-dessus, la liste en dessous ; le projet montré est celui qui passe en haut de la liste quand on la fait défiler.
 - **Page projet « Colonne fixe »** : une colonne à la couleur du projet reste en place avec le titre, une accroche, le texte de présentation et une fiche (client, discipline, année, livrables) ; les images défilent à côté, une par ligne ; liens projet précédent / suivant. L'accroche, l'année et les livrables sont facultatifs.
-- **Page À propos** : présentation, lien mail, téléchargement du book PDF (un fichier par langue).
-- **Bilingue FR/EN** dès la V1, traduction manuelle saisie dans Dashility.
+- **Page À propos** : présentation, lien mail, téléchargement du book PDF.
+- **En français seul** (choix de la cliente du 09/12/2026, qui ne veut pas de traductions ; le site a été bilingue FR/EN jusque-là). Les anciennes adresses anglaises redirigent vers leur équivalent français.
 - **Contenu géré dans Dashility**, tous les projets compris : projets (collection), À propos (page unique), book PDF ; mise en ligne automatique à chaque publication.
-- **Mentions légales** (obligation légale en France), version basique : éditrice, contact, hébergeur, propriété intellectuelle des visuels. Lien dans le header.
+- **Mentions légales** (obligation légale en France), version basique : éditrice, contact, hébergeur, propriété intellectuelle des visuels. Lien en pied du menu.
 - Partage : chaque projet a sa propre adresse, avec titre et image d'aperçu (Open Graph) pour les réseaux.
 - Analytics Dashility (sans cookies).
 
@@ -106,8 +105,8 @@ Mesure par les analytics de Dashility : sans cookies ni données personnelles, d
 ### Hors périmètre
 - Boutique, vente d'œuvres ou de prestations en ligne.
 - Blog ou actualités.
-- Autres langues que le français et l'anglais.
-- Vidéos (Dashility ne gère que des images et des fichiers PDF par langue).
+- Autres langues que le français (l'anglais a été retiré le 09/12/2026).
+- Vidéos (Dashility ne gère que des images et des fichiers PDF).
 
 ---
 

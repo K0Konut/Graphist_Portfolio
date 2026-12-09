@@ -1,8 +1,8 @@
 # Architecture de contenu & UX — Mandolina, graphiste
 
-Version 0.11 — 09/12/2026 — **statut : à valider** (v0.11 : menu StaggeredMenu sur tous les écrans, couverture de l'accueil plus grande ; v0.10 : précédent / suivant sous la fiche sur mobile, le texte long passe sous le bloc ; v0.9 : précédent / suivant en deux cases, flèche et nom ; v0.8 : visionneuse, pastille « agrandir » et fermeture au clic à côté ; v0.7 : surlignage de l'index à la couleur du bandeau ; v0.6 : retours de la cliente du 07/12 : galerie en lignes de 1 à 3 images (case « Même ligne »), précédent / suivant toujours à portée, visionneuse ; v0.5 : page projet « Colonne fixe » et champs accroche, année, livrables ; v0.4 : accueil « Index et image » et header de costamask.dev, choisis par la cliente ; v0.3 : île de navigation ; v0.2 : page projet d'après la maquette de la cliente : bandeau, présentation sur deux colonnes, galerie en mosaïque)
+Version 0.12 — 09/12/2026 — **statut : à valider** (v0.12 : site en français seul, anciennes adresses anglaises redirigées ; burger à côté du logo, menu à la place de l'image, mentions légales en pied ; accueil avec l'image sur toute la hauteur ; v0.11 : menu StaggeredMenu sur tous les écrans, couverture de l'accueil plus grande ; v0.10 : précédent / suivant sous la fiche sur mobile, le texte long passe sous le bloc ; v0.9 : précédent / suivant en deux cases, flèche et nom ; v0.8 : visionneuse, pastille « agrandir » et fermeture au clic à côté ; v0.7 : surlignage de l'index à la couleur du bandeau ; v0.6 : retours de la cliente du 07/12 : galerie en lignes de 1 à 3 images (case « Même ligne »), précédent / suivant toujours à portée, visionneuse ; v0.5 : page projet « Colonne fixe » et champs accroche, année, livrables ; v0.4 : accueil « Index et image » et header de costamask.dev, choisis par la cliente ; v0.3 : île de navigation ; v0.2 : page projet d'après la maquette de la cliente : bandeau, présentation sur deux colonnes, galerie en mosaïque)
 
-S'appuie sur le PRD v0.4 (pages, index des projets, bilingue, Dashility), le territoire de marque v0.1 (ton : « je » + vouvoiement) et la DA v0.7 (« Aplats » : aplat coloré par projet dans sa page, bandeau et surlignage vert sapin, motion posée). Aucune décision visuelle ici : les wireframes ne montrent que la structure.
+S'appuie sur le PRD v0.7 (pages, index des projets, français seul, Dashility), le territoire de marque v0.1 (ton : « je » + vouvoiement) et la DA v0.7 (« Aplats » : aplat coloré par projet dans sa page, bandeau et surlignage vert sapin, motion posée). Aucune décision visuelle ici : les wireframes ne montrent que la structure.
 
 ---
 
@@ -10,28 +10,23 @@ S'appuie sur le PRD v0.4 (pages, index des projets, bilingue, Dashility), le ter
 
 ```mermaid
 flowchart TD
-    R["/"] -->|langue du navigateur| FR["/fr — Accueil (index des projets)"]
-    R -->|langue du navigateur| EN["/en — Home"]
+    R["/"] --> FR["/fr — Accueil (index des projets)"]
     FR --> P["/fr/projets/:slug — Projet"]
     FR --> A["/fr/a-propos — À propos"]
     FR --> M["/fr/mentions-legales — Mentions légales"]
-    EN --> PE["/en/projects/:slug — Project"]
-    EN --> AE["/en/about — About"]
-    EN --> ME["/en/legal-notice — Legal notice"]
     P -->|précédent / suivant, en boucle| P
 ```
 
-| Page | FR | EN |
-|---|---|---|
-| Accueil | `/fr` | `/en` |
-| Projet | `/fr/projets/lutece-logo` | `/en/projects/lutece-logo` |
-| À propos | `/fr/a-propos` | `/en/about` |
-| Mentions légales | `/fr/mentions-legales` | `/en/legal-notice` |
-| Page introuvable | toute adresse inconnue sous `/fr` | toute adresse inconnue sous `/en` |
+| Page | Adresse |
+|---|---|
+| Accueil | `/fr` |
+| Projet | `/fr/projets/lutece-logo` |
+| À propos | `/fr/a-propos` |
+| Mentions légales | `/fr/mentions-legales` |
+| Page introuvable | toute adresse inconnue |
 
-- `/` redirige vers `/fr` ou `/en` selon la langue préférée du navigateur (français par défaut).
-- Le **slug** d'un projet est le même dans les deux langues (celui de Dashility), pour que le changement de langue garde le même projet.
-- Le **choix de langue** du menu mène à la même page dans l'autre langue. Un projet sans version anglaise complète n'existe pas en anglais (règle de Dashility) : le lien de langue mène alors à l'accueil anglais.
+- `/` redirige vers `/fr`. Le site est **en français seul** depuis le 09/12/2026 (choix de la cliente) ; les adresses gardent leur préfixe `/fr`.
+- Les **anciennes adresses anglaises** redirigent de façon permanente (301) vers leur équivalent français : `/en/projects/:slug` → `/fr/projets/:slug`, `/en/about` → `/fr/a-propos`, `/en/legal-notice` → `/fr/mentions-legales`, toute autre adresse sous `/en` → `/fr`.
 - Adresses sans `/` final ni `.html`.
 
 ---
@@ -62,7 +57,7 @@ flowchart LR
 ### P2 — Client freelance : juger, puis contacter
 
 1. Parcourt deux ou trois projets comme P1.
-2. Ouvre le menu (« Menu + ») et clique **À propos**.
+2. Ouvre le menu (burger) et clique **À propos**.
 3. Lit la présentation, puis clique sur l'adresse mail (ouvre sa messagerie) ou télécharge le book PDF dans sa langue.
 
 ### P3 — Mandolina : publier un projet
@@ -77,24 +72,23 @@ flowchart LR
 
 ### Header (toutes les pages)
 
-Logotype et bouton « Menu » posés sur la page, par-dessus le contenu, sans barre (StaggeredMenu de Vue Bits, DA §5). Un lien d'évitement « Aller au contenu » les précède (visible au focus).
+Logotype et burger côte à côte, en haut à gauche, sur une bande au fond du site ; le contenu passe dessous (StaggeredMenu de Vue Bits, DA §5). Sur ordinateur, la rangée a la largeur de la liste de l'accueil : le burger est juste à gauche de l'image. Un lien d'évitement « Aller au contenu » les précède (visible au focus).
 
 | Ordre | Élément | Rôle |
 |---|---|---|
-| 1 | Logotype « MANDOLINA » | Lien vers l'accueil de la langue courante ; texte alternatif « Mandolina, retour à l'accueil » |
+| 1 | Logotype « MANDOLINA » | Lien vers l'accueil ; texte alternatif « Mandolina, retour à l'accueil » |
 | 2 | Projets | Accueil ; marqué comme page en cours (`aria-current`) sur l'accueil et les pages projet |
 | 3 | À propos | Page À propos |
-| 4 | Mentions légales | Page Mentions légales |
-| 5 | FR / EN | Même page dans l'autre langue ; la langue courante est indiquée (`aria-current`) |
+| 4 | Mentions légales | Page Mentions légales, en pied du menu |
 
-Sur tous les écrans, les éléments 2 à 5 sont dans le **menu**, ouvert par le bouton « Menu » (`aria-expanded`) : un panneau à droite sur ordinateur, toute la largeur sous 1024 px. Les liens 2 à 4 forment un repère de navigation (« Menu principal »), numérotés 01 à 03 ; FR / EN sont en pied de panneau, sous « Langue ». C'est une fenêtre modale : le focus y reste, va sur « Fermer » à l'ouverture, et revient au bouton à la fermeture (« Fermer », `Échap`, un lien du menu, un clic à côté du panneau, ou un changement de page).
+Sur tous les écrans, les éléments 2 à 4 sont dans le **menu**, ouvert par le burger (nom accessible « Menu », `aria-expanded`) : un panneau qui prend la place de l'image de l'accueil (même largeur, sur toute la hauteur), toute la largeur sous 800 px. Les liens 2 et 3 forment un repère de navigation (« Menu principal »), numérotés 01 et 02 ; les mentions légales sont en pied de panneau. C'est une fenêtre modale : le focus y reste, va sur le bouton « Fermer » (le burger devenu ×) à l'ouverture, et revient au burger à la fermeture (×, `Échap`, un lien du menu, un clic à côté du panneau, ou un changement de page).
 
 ### Accueil
 
 | Section | Contenu | Message clé |
 |---|---|---|
 | Index | Les projets publiés, triés par le champ « Ordre » : nom et discipline de chacun | Tout le travail, d'un coup d'œil |
-| Couverture | La couverture du projet survolé ou focalisé, entière | Le travail, tout de suite |
+| Couverture | La couverture du projet survolé ou focalisé, entière, sur toute la hauteur de l'écran (ordinateur) | Le travail, tout de suite |
 
 Titre de page `h1` présent mais masqué visuellement : « Mandolina, graphiste — projets ».
 
@@ -133,7 +127,7 @@ Titre (`h1`), puis : éditrice (nom, contact), hébergeur, propriété intellect
 
 ## 4. Modèle de contenu dans Dashility
 
-Types créés par le développeur dans l'espace de Mandolina. « Trad. » : saisi en FR et en EN.
+Types créés par le développeur dans l'espace de Mandolina. Saisis en français seul depuis le 09/12/2026 : la colonne « Trad. » indique les champs qui étaient traduits en anglais ; le site ne lit plus la version anglaise.
 
 **Projet** (collection)
 
@@ -151,7 +145,7 @@ Types créés par le développeur dans l'espace de Mandolina. « Trad. » : sais
 | Couleur | Texte court (`RRGGBB`, avec ou sans `#`) | non | oui | Aplat de la colonne de la page projet ; vérifiée au build |
 | Ordre | Nombre | non | oui | Position dans l'index (croissant) ; à égalité, le plus récent d'abord |
 
-**À propos** (page unique) : accroche (texte court, trad.), présentation (texte riche, trad.), adresse mail (texte court), book (fichier PDF par langue, fonction CV de Dashility).
+**À propos** (page unique) : accroche (texte court, trad.), présentation (texte riche, trad.), adresse mail (texte court), book (fichier PDF, fonction CV de Dashility ; seul le français est lu).
 
 **Mentions légales** (page unique) : contenu (texte riche, trad.).
 
@@ -176,35 +170,35 @@ Types créés par le développeur dans l'espace de Mandolina. « Trad. » : sais
 ## 6. Wireframes
 
 ```
-ACCUEIL — ordinateur (header par-dessus)          ACCUEIL — mobile
- LOGOTYPE                             Menu +       LOGO        Menu +
-┌──────────────────┬─────────────────────────┐    ┌────────────────────┐
-│▓Nom 1 Discipline▓│                         │    │  couverture du     │
-│ Nom 2 Discipline │  couverture du projet   │    │  projet actif (62%)│
-│ Nom 3 Discipline │  actif, entière         │    ├────────────────────┤
+ACCUEIL — ordinateur                              ACCUEIL — mobile
+┌──────────────────┬─────────────────────────┐     LOGO               ≡
+│ LOGOTYPE      ≡  │                         │    ┌────────────────────┐
+│▓Nom 1 Discipline▓│  couverture du projet   │    │  couverture du     │
+│ Nom 2 Discipline │  actif, entière, sur    │    │  projet actif (62%)│
+│ Nom 3 Discipline │  toute la hauteur       │    ├────────────────────┤
 │ …                │                         │    │▓Nom 1▓▓▓▓▓▓▓▓▓▓▓▓▓▓│
 └──────────────────┴─────────────────────────┘    │ Nom 2              │
                                                   └────────────────────┘
 
-MENU OUVERT (ordinateur)                          PROJET (ordinateur)
-┌─────────────────────┬─┬────────────────────┐    ┌────────┬─────────────┐
-│ LOGOTYPE            │▒│          Fermer ×  │    │▓Client▓│ ┌─────────┐ │  colonne à l'aplat,
-│                     │▒│                    │    │▓— Dis-▓│ │ image 1 │ │  fixe ; les images
-│  (page visible)     │▒│ PROJETS        01  │    │▓cipline│ └─────────┘ │  défilent à droite,
-│                     │▒│ À PROPOS       02  │    │▓Accro-▓│ ┌───┐ ┌───┐ │  en lignes de 1 à 3
-│                     │▒│ MENTIONS       03  │    │▓che   ▓│ │ 2 │ │ 3 │ │  (« Même ligne »)
-│                     │▒│ LÉGALES            │    │▓Texte…▓│ └───┘ └───┘ │
-│                     │▒│                    │    │▓Client▓│ ┌─┐ ┌─┐ ┌─┐ │  précédent / suivant
-│                     │▒│ Langue  FR  EN     │    │[‹ ][ ›]│ │4│ │5│ │6│ │  deux cases en bas
-└─────────────────────┴─┴────────────────────┘    │[Nm][Nm]│ └─┘ └─┘ └─┘ │  de la colonne
+MENU OUVERT (à la place de l'image)               PROJET (ordinateur)
+┌──────────────────┬─┬───────────────────────┐    ┌────────┬─────────────┐
+│ LOGOTYPE      ×  │▒│                       │    │▓Client▓│ ┌─────────┐ │  colonne à l'aplat,
+│                  │▒│ PROJETS          01   │    │▓— Dis-▓│ │ image 1 │ │  fixe ; les images
+│ (liste visible)  │▒│ À PROPOS         02   │    │▓cipline│ └─────────┘ │  défilent à droite,
+│                  │▒│                       │    │▓Accro-▓│ ┌───┐ ┌───┐ │  en lignes de 1 à 3
+│                  │▒│                       │    │▓che   ▓│ │ 2 │ │ 3 │ │  (« Même ligne »)
+│                  │▒│                       │    │▓Texte…▓│ └───┘ └───┘ │
+│                  │▒│                       │    │▓Client▓│ ┌─┐ ┌─┐ ┌─┐ │  précédent / suivant
+│                  │▒│ Mentions légales      │    │[‹ ][ ›]│ │4│ │5│ │6│ │  deux cases en bas
+└──────────────────┴─┴───────────────────────┘    │[Nm][Nm]│ └─┘ └─┘ └─┘ │  de la colonne
                                                   └────────┴─────────────┘
 À PROPOS
 ┌────────────────────────────────────────────┐
-│ LOGOTYPE                           Menu +  │
+│ LOGOTYPE      ≡                            │
 │                                            │
 │ À propos (h1)                              │    INTROUVABLE
 │ Je suis Mandolina, graphiste.              │    ┌──────────────────────┐
-│ Présentation…                              │    │ LOGOTYPE      Menu + │
+│ Présentation…                              │    │ LOGOTYPE           ≡ │
 │                                            │    │ Cette page n'existe  │
 │ Pour un projet, écrivez-moi :              │    │ pas.                 │
 │ adresse@mail                               │    │ Retour aux projets   │
@@ -224,7 +218,6 @@ MENU OUVERT (ordinateur)                          PROJET (ordinateur)
 | Projet sans galerie | La page montre la couverture seule |
 | Galerie d'une seule image | La visionneuse s'ouvre sans flèches ni compteur |
 | Projet sans accroche, présentation, année ou livrables | L'élément vide n'apparaît pas ; la fiche garde le client et la discipline |
-| Projet incomplet en anglais | Absent du site anglais (index et précédent / suivant) |
 | Couleur invalide dans Dashility | Aplat gris par défaut (`#727272`, texte blanc) ; le build le signale |
 | Book absent | Le lien de téléchargement n'est pas affiché |
 | Un seul projet publié | Un index d'une ligne, pas de précédent / suivant |
@@ -243,6 +236,6 @@ MENU OUVERT (ordinateur)                          PROJET (ordinateur)
 | Mentions légales | Mentions légales · Mandolina, graphiste | — (`noindex`) |
 
 - **Aperçu de partage** (Open Graph) : la couverture du projet sur une page projet, la couverture du premier projet ailleurs.
-- `hreflang` entre les versions FR et EN de chaque page ; `sitemap.xml` des pages des deux langues.
+- Une adresse canonique par page, pas de `hreflang` (site en français seul) ; `sitemap.xml` des pages indexables. Les anciennes adresses anglaises redirigent en 301, pour que les moteurs les remplacent.
 - **Intentions de recherche** : le nom « Mandolina graphiste », les noms des clients (« Lutèce Destroyeuses logo », « Jenlain packaging »).
 - Les pages doivent être **pré-rendues** pour que titres, descriptions et aperçus soient lus par les moteurs et les réseaux (décision technique en phase 7).

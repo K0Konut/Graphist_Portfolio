@@ -7,44 +7,32 @@ import {
   type ContenuPublie,
 } from '../../src/router/pages'
 
-// Deux projets en français, un seul traduit ; À propos pas encore publié en anglais
+// Deux projets publiés ; À propos pas encore publié
 const contenu: ContenuPublie = {
-  slugs: (l) => (l === 'fr' ? ['a', 'b'] : ['a']),
-  existe: (l, type) => !(l === 'en' && type === 'a-propos'),
+  slugs: () => ['a', 'b'],
+  existe: (_, type) => type !== 'a-propos',
 }
 
 describe('chemin', () => {
-  it('donne l’adresse de chaque page dans chaque langue', () => {
+  it('donne l’adresse de chaque page', () => {
     expect(chemin('projet', 'fr', 'jenlain')).toBe('/fr/projets/jenlain')
-    expect(chemin('projet', 'en', 'jenlain')).toBe('/en/projects/jenlain')
-    expect(chemin('mentions', 'en')).toBe('/en/legal-notice')
+    expect(chemin('mentions', 'fr')).toBe('/fr/mentions-legales')
   })
 })
 
 describe('cheminDansLangue', () => {
-  it('ne donne une adresse que si la page existe dans la langue', () => {
-    expect(cheminDansLangue(contenu, 'projet', 'en', 'a')).toBe('/en/projects/a')
-    expect(cheminDansLangue(contenu, 'projet', 'en', 'b')).toBeUndefined()
-    expect(cheminDansLangue(contenu, 'aPropos', 'en')).toBeUndefined()
-    expect(cheminDansLangue(contenu, 'accueil', 'en')).toBe('/en')
+  it('ne donne une adresse que si la page existe', () => {
+    expect(cheminDansLangue(contenu, 'projet', 'fr', 'a')).toBe('/fr/projets/a')
+    expect(cheminDansLangue(contenu, 'projet', 'fr', 'c')).toBeUndefined()
+    expect(cheminDansLangue(contenu, 'aPropos', 'fr')).toBeUndefined()
+    expect(cheminDansLangue(contenu, 'accueil', 'fr')).toBe('/fr')
   })
 })
 
 describe('cheminsAPreRendre', () => {
-  it('pré-rend les projets publiés et seulement les pages uniques qui existent dans la langue', () => {
+  it('pré-rend les projets publiés et seulement les pages uniques qui existent, en français seul', () => {
     expect(cheminsAPreRendre(contenu).sort()).toEqual(
-      [
-        '/fr',
-        '/fr/projets/a',
-        '/fr/projets/b',
-        '/fr/a-propos',
-        '/fr/mentions-legales',
-        '/fr/404',
-        '/en',
-        '/en/projects/a',
-        '/en/legal-notice',
-        '/en/404',
-      ].sort(),
+      ['/fr', '/fr/projets/a', '/fr/projets/b', '/fr/mentions-legales', '/fr/404'].sort(),
     )
   })
 })
@@ -58,15 +46,8 @@ describe('sitemapXml', () => {
     expect(xml).not.toContain('<loc>https://exemple.fr/fr/mentions-legales</loc>')
   })
 
-  it('relie un projet à ses traductions existantes et à la version par défaut', () => {
-    const entree = xml
-      .split('\n')
-      .find((l) => l.includes('<loc>https://exemple.fr/en/projects/a</loc>'))
-    expect(entree).toContain('hreflang="fr" href="https://exemple.fr/fr/projets/a"')
-    expect(entree).toContain('hreflang="x-default" href="https://exemple.fr/fr/projets/a"')
-    const seul = xml
-      .split('\n')
-      .find((l) => l.includes('<loc>https://exemple.fr/fr/projets/b</loc>'))
-    expect(seul).not.toContain('hreflang="en"')
+  it('n’a ni adresse anglaise ni hreflang', () => {
+    expect(xml).not.toContain('/en')
+    expect(xml).not.toContain('hreflang')
   })
 })

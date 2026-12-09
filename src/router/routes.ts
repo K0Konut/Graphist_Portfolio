@@ -1,4 +1,4 @@
-/* Routes FR/EN (architecture technique §3), construites depuis la table des pages. Les pages reçoivent leur
+/* Routes du site (architecture technique §3), construites depuis la table des pages. Les pages reçoivent leur
    contenu en props : elles ne savent rien du routeur ni de Dashility. */
 import type { RouteRecordRaw } from 'vue-router'
 import { aPropos, book, mentions, projets } from '../content/contenu'
@@ -101,7 +101,7 @@ function routesDe(l: Langue): RouteRecordRaw[] {
 }
 
 export const routes: RouteRecordRaw[] = [
-  // En production, Nginx redirige « / » selon la langue du navigateur (§3) ; ici, le français par défaut
+  // « / » mène à l'accueil (Nginx fait de même en production)
   { path: '/', redirect: chemin('accueil', 'fr') },
   ...LANGUES.flatMap(routesDe),
   { path: '/:inconnue(.*)*', redirect: chemin('introuvable', 'fr') },

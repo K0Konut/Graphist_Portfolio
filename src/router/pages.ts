@@ -1,16 +1,17 @@
-/* Table des pages (architecture technique §3), sans dépendance : le routeur, le changement de langue, les balises
-   hreflang et la config du pré-rendu et du sitemap (vite.config.ts) la lisent tous. */
+/* Table des pages (architecture technique §3), sans dépendance : le routeur, les balises <head> et la config du
+   pré-rendu et du sitemap (vite.config.ts) la lisent tous. Site en français seul depuis le 09/12/2026 (choix de la
+   cliente) : la liste des langues n'en garde qu'une, les adresses gardent leur préfixe /fr. */
 
-export const LANGUES = ['fr', 'en'] as const
+export const LANGUES = ['fr'] as const
 export type Langue = (typeof LANGUES)[number]
 export const LANGUE_PAR_DEFAUT: Langue = 'fr'
 
 export const PAGES = {
-  accueil: { fr: '/fr', en: '/en' },
-  projet: { fr: '/fr/projets/:slug', en: '/en/projects/:slug' },
-  aPropos: { fr: '/fr/a-propos', en: '/en/about' },
-  mentions: { fr: '/fr/mentions-legales', en: '/en/legal-notice' },
-  introuvable: { fr: '/fr/404', en: '/en/404' },
+  accueil: { fr: '/fr' },
+  projet: { fr: '/fr/projets/:slug' },
+  aPropos: { fr: '/fr/a-propos' },
+  mentions: { fr: '/fr/mentions-legales' },
+  introuvable: { fr: '/fr/404' },
 } as const
 
 export type Page = keyof typeof PAGES
@@ -27,7 +28,7 @@ export interface ContenuPublie {
   existe: (l: Langue, type: 'a-propos' | 'mentions-legales') => boolean
 }
 
-/** L'adresse de la page dans la langue, si elle y existe : un projet ou une page unique peut manquer en anglais. */
+/** L'adresse de la page, si elle existe : un projet ou une page unique peut ne pas être publié. */
 export function cheminDansLangue(contenu: ContenuPublie, page: Page, l: Langue, slug = '') {
   const existe = {
     accueil: true,
@@ -60,23 +61,14 @@ function instances(contenu: ContenuPublie) {
 export const cheminsAPreRendre = (contenu: ContenuPublie) =>
   instances(contenu).flatMap((i) => i.chemins.map(([, c]) => c))
 
-/** sitemap.xml : chaque page indexable dans chaque langue, liée à ses équivalents (hreflang, x-default). */
+/** sitemap.xml : chaque page indexable */
 export function sitemapXml(site: string, contenu: ContenuPublie) {
-  const lien = (hreflang: string, href: string) =>
-    `<xhtml:link rel="alternate" hreflang="${hreflang}" href="${site}${href}"/>`
   const urls = instances(contenu)
     .filter((i) => !NON_INDEXEES.includes(i.page))
-    .flatMap(({ chemins }) => {
-      const parDefaut = chemins.find(([l]) => l === LANGUE_PAR_DEFAUT)
-      const liens = [
-        ...chemins.map(([l, c]) => lien(l, c)),
-        ...(parDefaut ? [lien('x-default', parDefaut[1])] : []),
-      ].join('')
-      return chemins.map(([, c]) => `<url><loc>${site}${c}</loc>${liens}</url>`)
-    })
+    .flatMap(({ chemins }) => chemins.map(([, c]) => `<url><loc>${site}${c}</loc></url>`))
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ...urls,
     '</urlset>',
     '',

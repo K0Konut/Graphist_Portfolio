@@ -1,17 +1,11 @@
 /* Balises <head> de la page courante (UX §8, architecture technique §8) : langue, titre, description, canonical,
-   hreflang vers les seules langues où la page existe, Open Graph avec la couverture du projet, noindex. */
+   Open Graph avec la couverture du projet, noindex. Site en français seul : pas de hreflang. */
 import { useHead, useSeoMeta } from '@unhead/vue'
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { aPropos, contenuPublie, projets } from '../content/contenu'
 import { textes } from '../content/textes'
-import {
-  cheminDansLangue,
-  LANGUE_PAR_DEFAUT,
-  LANGUES,
-  NON_INDEXEES,
-  type Langue,
-} from '../router/pages'
+import { cheminDansLangue, LANGUE_PAR_DEFAUT, NON_INDEXEES } from '../router/pages'
 
 const SITE = (import.meta.env.VITE_SITE_URL ?? '').replace(/\/$/, '')
 
@@ -33,8 +27,10 @@ export function useSeo() {
   const slug = computed(() => String(route.params.slug ?? ''))
   const t = computed(() => textes[langue.value])
 
-  /** Adresse de la page courante dans une langue, si elle y existe */
-  const dans = (l: Langue) => cheminDansLangue(contenuPublie, page.value, l, slug.value)
+  /** Adresse de la page courante, si elle existe */
+  const adresse = computed(() =>
+    cheminDansLangue(contenuPublie, page.value, langue.value, slug.value),
+  )
 
   const projet = computed(() => projets(langue.value).find((p) => p.slug === slug.value))
   const titre = computed(() => {
@@ -74,16 +70,9 @@ export function useSeo() {
   useHead({
     htmlAttrs: { lang: langue },
     title: titre,
-    link: computed(() => {
-      if (!SITE || !indexee.value) return []
-      const alternatives = LANGUES.map((l) => [l, dans(l)] as const).filter(([, c]) => c)
-      const parDefaut = dans(LANGUE_PAR_DEFAUT)
-      return [
-        { rel: 'canonical', href: url(dans(langue.value)) },
-        ...alternatives.map(([l, c]) => ({ rel: 'alternate', hreflang: l, href: url(c) })),
-        ...(parDefaut ? [{ rel: 'alternate', hreflang: 'x-default', href: url(parDefaut) }] : []),
-      ]
-    }),
+    link: computed(() =>
+      SITE && indexee.value ? [{ rel: 'canonical', href: url(adresse.value) }] : [],
+    ),
   })
   useSeoMeta({
     description,
@@ -92,13 +81,11 @@ export function useSeo() {
     ogSiteName: computed(() => t.value.site),
     ogTitle: titre,
     ogDescription: description,
-    ogUrl: computed(() => (indexee.value ? url(dans(langue.value)) : undefined)),
-    ogLocale: computed(() => (langue.value === 'fr' ? 'fr_FR' : 'en_US')),
+    ogUrl: computed(() => (indexee.value ? url(adresse.value) : undefined)),
+    ogLocale: 'fr_FR',
     // Sans largeur ni hauteur : `src` est la plus grande variante de Dashility, pas l'original mesuré
     ogImage: computed(() => url(image.value?.src)),
     ogImageAlt: computed(() => image.value?.alt),
     twitterCard: 'summary_large_image',
   })
-
-  return { dans }
 }
