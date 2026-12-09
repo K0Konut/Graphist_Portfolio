@@ -1,6 +1,6 @@
 # Architecture de contenu & UX — Mandolina, graphiste
 
-Version 0.12 — 09/12/2026 — **statut : à valider** (v0.12 : site en français seul, anciennes adresses anglaises redirigées ; burger à côté du logo, menu à la place de l'image, mentions légales en pied ; accueil avec l'image sur toute la hauteur ; v0.11 : menu StaggeredMenu sur tous les écrans, couverture de l'accueil plus grande ; v0.10 : précédent / suivant sous la fiche sur mobile, le texte long passe sous le bloc ; v0.9 : précédent / suivant en deux cases, flèche et nom ; v0.8 : visionneuse, pastille « agrandir » et fermeture au clic à côté ; v0.7 : surlignage de l'index à la couleur du bandeau ; v0.6 : retours de la cliente du 07/12 : galerie en lignes de 1 à 3 images (case « Même ligne »), précédent / suivant toujours à portée, visionneuse ; v0.5 : page projet « Colonne fixe » et champs accroche, année, livrables ; v0.4 : accueil « Index et image » et header de costamask.dev, choisis par la cliente ; v0.3 : île de navigation ; v0.2 : page projet d'après la maquette de la cliente : bandeau, présentation sur deux colonnes, galerie en mosaïque)
+Version 0.13 — 09/12/2026 — **statut : à valider** (v0.13 : page projet « Cartel » : nom, discipline, cartel, puis texte ; mobile qui montre les images avant le texte ; v0.12 : site en français seul, anciennes adresses anglaises redirigées ; burger à côté du logo, menu à la place de l'image, mentions légales en pied ; accueil avec l'image sur toute la hauteur ; v0.11 : menu StaggeredMenu sur tous les écrans, couverture de l'accueil plus grande ; v0.10 : précédent / suivant sous la fiche sur mobile, le texte long passe sous le bloc ; v0.9 : précédent / suivant en deux cases, flèche et nom ; v0.8 : visionneuse, pastille « agrandir » et fermeture au clic à côté ; v0.7 : surlignage de l'index à la couleur du bandeau ; v0.6 : retours de la cliente du 07/12 : galerie en lignes de 1 à 3 images (case « Même ligne »), précédent / suivant toujours à portée, visionneuse ; v0.5 : page projet « Colonne fixe » et champs accroche, année, livrables ; v0.4 : accueil « Index et image » et header de costamask.dev, choisis par la cliente ; v0.3 : île de navigation ; v0.2 : page projet d'après la maquette de la cliente : bandeau, présentation sur deux colonnes, galerie en mosaïque)
 
 S'appuie sur le PRD v0.7 (pages, index des projets, français seul, Dashility), le territoire de marque v0.1 (ton : « je » + vouvoiement) et la DA v0.7 (« Aplats » : aplat coloré par projet dans sa page, bandeau et surlignage vert sapin, motion posée). Aucune décision visuelle ici : les wireframes ne montrent que la structure.
 
@@ -51,7 +51,7 @@ flowchart LR
 1. Arrive sur `/fr` (ou directement sur un projet partagé).
 2. L'accueil montre la liste des projets et la couverture du premier.
 3. Survole les noms (ou les parcourt au clavier, ou fait défiler la liste au doigt) : chaque projet se surligne et montre sa couverture.
-4. Clique : page projet. Lit le texte et la fiche dans la colonne, fait défiler les images à côté.
+4. Clique : page projet. Lit le cartel (nom, discipline, client, année, livrables) puis le texte dans la colonne, fait défiler les images à côté.
 5. Continue avec « Projet suivant », ou revient à l'accueil par le logotype ou « Projets » : le dernier projet vu est actif.
 
 ### P2 — Client freelance : juger, puis contacter
@@ -96,11 +96,12 @@ Titre de page `h1` présent mais masqué visuellement : « Mandolina, graphiste 
 
 | Ordre | Section | Contenu |
 |---|---|---|
-| 1 | Colonne fixe | À l'aplat du projet, reste en place pendant le défilement : « Client — Discipline » (`h1`, ex. « Lutèce Destroyeuses — Identité visuelle »), accroche, présentation (texte riche), fiche (client, discipline, année, livrables) |
-| 2 | Navigation | En bas de la colonne, toujours visible : deux liens côte à côte, flèche et nom du projet visé (« Projet précédent » / « Projet suivant » lus par les lecteurs d'écran) ; en boucle. Le texte long de la colonne passe sous ce bloc sans se voir. Sur mobile, le bloc suit la fiche |
-| 3 | Images | À côté de la colonne : les images de la galerie, entières, en lignes de 1 à 3 composées dans Dashility ; chacune a son texte alternatif. Galerie vide : la couverture seule. Un clic ouvre l'image dans la visionneuse |
+| 1 | Colonne fixe : cartel | À l'aplat du projet, reste en place pendant le défilement : le nom du projet (`h1`, ex. « Blé Noir »), la discipline, puis client, année et livrables (« Cartel », choix de la cliente du 09/12/2026) |
+| 2 | Colonne fixe : texte | Accroche, puis présentation (texte riche, intertitres saisis dans Dashility : « La demande », « La réponse »…) |
+| 3 | Navigation | En bas de la colonne, toujours visible : deux liens, « Projet précédent » / « Projet suivant » puis le nom du projet visé ; en boucle. Le texte long de la colonne passe sous ce bloc sans se voir |
+| 4 | Images | À côté de la colonne : les images de la galerie, entières, en lignes de 1 à 3 composées dans Dashility ; chacune a son texte alternatif. Galerie vide : la couverture seule. Un clic ouvre l'image dans la visionneuse |
 
-Si le texte de la colonne dépasse la hauteur de l'écran, elle défile seule (région focalisable au clavier) ; précédent / suivant restent collés en bas. Sur mobile, la colonne passe au-dessus des images, qui s'empilent une par ligne, et défile avec la page ; précédent / suivant suivent la fiche.
+Si le texte de la colonne dépasse la hauteur de l'écran, elle défile seule (région focalisable au clavier, sans barre visible) ; précédent / suivant restent collés en bas. Sur mobile (800 px et moins), l'ordre devient : cartel, images (une par ligne), texte, précédent / suivant ; on voit le travail avant le texte.
 
 **Visionneuse** (`<dialog>` modal, nommée « Images du projet ») : l'image en grand, entière, avec de l'air autour ; « Fermer », `Échap` ou un clic à côté de l'image la referment, et le focus revient sur l'image cliquée ; boutons « Image précédente » / « Image suivante » et touches `←` `→`, en boucle sur toutes les images du projet ; compteur « 2 / 6 » annoncé aux lecteurs d'écran. Chaque image de la galerie est un lien vers l'image seule (« voir en grand »), signalé par une pastille « agrandir » toujours visible dans son coin.
 
@@ -133,9 +134,9 @@ Types créés par le développeur dans l'espace de Mandolina. Saisis en françai
 
 | Champ | Type Dashility | Trad. | Obligatoire | Usage |
 |---|---|---|---|---|
-| Nom | Texte court | oui | oui | Index de l'accueil, navigation précédent / suivant, titre de l'onglet (ex. « Lutèce — Logo ») |
-| Discipline | Texte court | oui | oui | Index de l'accueil, titre et fiche de la page projet (ex. « Identité visuelle ») |
-| Client | Texte court | non | oui | Titre et fiche de la page projet (ex. « Lutèce Destroyeuses ») |
+| Nom | Texte court | oui | oui | Titre de la page projet (cartel), index de l'accueil, navigation précédent / suivant, titre de l'onglet (ex. « Blé Noir ») |
+| Discipline | Texte court | oui | oui | Index de l'accueil, sous le titre de la page projet (ex. « Identité visuelle ») |
+| Client | Texte court | non | oui | Cartel de la page projet (ex. « Lutèce Destroyeuses ») |
 | Accroche | Texte court | oui | non | Phrase en gras sous le titre de la page projet |
 | Présentation | Texte riche | oui | non | Texte de la page projet ; intertitres libres (ex. « Le contexte », « La demande ») |
 | Année | Nombre | non | non | Fiche de la page projet |
@@ -182,15 +183,15 @@ ACCUEIL — ordinateur                              ACCUEIL — mobile
 
 MENU OUVERT (à la place de l'image)               PROJET (ordinateur)
 ┌──────────────────┬─┬───────────────────────┐    ┌────────┬─────────────┐
-│ LOGOTYPE      ×  │▒│                       │    │▓Client▓│ ┌─────────┐ │  colonne à l'aplat,
-│                  │▒│ PROJETS          01   │    │▓— Dis-▓│ │ image 1 │ │  fixe ; les images
-│ (liste visible)  │▒│ À PROPOS         02   │    │▓cipline│ └─────────┘ │  défilent à droite,
-│                  │▒│                       │    │▓Accro-▓│ ┌───┐ ┌───┐ │  en lignes de 1 à 3
-│                  │▒│                       │    │▓che   ▓│ │ 2 │ │ 3 │ │  (« Même ligne »)
-│                  │▒│                       │    │▓Texte…▓│ └───┘ └───┘ │
-│                  │▒│                       │    │▓Client▓│ ┌─┐ ┌─┐ ┌─┐ │  précédent / suivant
-│                  │▒│ Mentions légales      │    │[‹ ][ ›]│ │4│ │5│ │6│ │  deux cases en bas
-└──────────────────┴─┴───────────────────────┘    │[Nm][Nm]│ └─┘ └─┘ └─┘ │  de la colonne
+│ LOGOTYPE      ×  │▒│                       │    │▓Nom   ▓│ ┌─────────┐ │  colonne à l'aplat,
+│                  │▒│ PROJETS          01   │    │▓Discip.│ │ image 1 │ │  fixe ; le cartel :
+│ (liste visible)  │▒│ À PROPOS         02   │    │▓───────│ └─────────┘ │  nom, discipline,
+│                  │▒│                       │    │▓Client▓│ ┌───┐ ┌───┐ │  client, année,
+│                  │▒│                       │    │▓───────│ │ 2 │ │ 3 │ │  livrables ; puis
+│                  │▒│                       │    │▓Texte…▓│ └───┘ └───┘ │  le texte. Images
+│                  │▒│                       │    │▓      ▓│ ┌─┐ ┌─┐ ┌─┐ │  en lignes de 1 à 3
+│                  │▒│ Mentions légales      │    │────────│ │4│ │5│ │6│ │  précédent / suivant
+└──────────────────┴─┴───────────────────────┘    │‹ Nm Nm›│ └─┘ └─┘ └─┘ │  en bas de la colonne
                                                   └────────┴─────────────┘
 À PROPOS
 ┌────────────────────────────────────────────┐
@@ -213,11 +214,11 @@ MENU OUVERT (à la place de l'image)               PROJET (ordinateur)
 
 | Situation | Comportement |
 |---|---|
-| Image en cours de chargement | L'emplacement est rempli de l'aplat du projet, à la taille finale de l'image (pas de saut de mise en page) |
+| Image en cours de chargement | L'emplacement est rempli d'un fond neutre (`--attente`), à la taille finale de l'image (pas de saut de mise en page) |
 | Image introuvable | L'aplat reste, dans la page comme dans la visionneuse ; le texte alternatif est disponible pour les lecteurs d'écran |
 | Projet sans galerie | La page montre la couverture seule |
 | Galerie d'une seule image | La visionneuse s'ouvre sans flèches ni compteur |
-| Projet sans accroche, présentation, année ou livrables | L'élément vide n'apparaît pas ; la fiche garde le client et la discipline |
+| Projet sans accroche, présentation, année ou livrables | L'élément vide n'apparaît pas ; le cartel garde le nom, la discipline et le client |
 | Couleur invalide dans Dashility | Aplat gris par défaut (`#727272`, texte blanc) ; le build le signale |
 | Book absent | Le lien de téléchargement n'est pas affiché |
 | Un seul projet publié | Un index d'une ligne, pas de précédent / suivant |

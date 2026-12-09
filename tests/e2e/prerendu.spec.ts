@@ -12,7 +12,7 @@ const pages = [
     chemin: '/fr/projets/jenlain/',
     lang: 'fr',
     titre: 'Jenlain · Mandolina, graphiste',
-    h1: 'Jenlain — Identité visuelle et packaging',
+    h1: 'Jenlain',
   },
   { chemin: '/fr/a-propos/', lang: 'fr', titre: 'À propos · Mandolina, graphiste', h1: 'À propos' },
 ]

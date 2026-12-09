@@ -1,9 +1,9 @@
 <script setup lang="ts">
-// Page projet « Colonne fixe » (maquette docs/06-maquettes/carrousels/projet-colonne-fixe.html, choisie par la cliente) :
-// à gauche, une colonne à l'aplat du projet qui reste en place (titre, accroche, présentation, fiche) ; à droite,
-// les images entières, en lignes de 1 à 3 composées dans Dashility. Précédent / suivant forment un bloc collé en bas de la
-// colonne, opaque, sous un trait : le texte long défile dessous sans se voir. Sur mobile, la colonne passe au-dessus et le
-// bloc suit la fiche.
+// Page projet « Cartel » (maquette A, docs/06-maquettes/page-projet/, choisie par la cliente le 09/12) : à gauche, une
+// colonne à l'aplat du projet qui reste en place ; le nom, la discipline, puis client / année / livrables entre deux
+// traits, comme le cartel à côté d'une œuvre ; ensuite l'accroche et la présentation. À droite, les images entières, en
+// lignes de 1 à 3 composées dans Dashility. Précédent / suivant restent collés en bas de la colonne, sous un trait. Sur
+// mobile : le cartel, puis les images, puis le texte, puis précédent / suivant.
 import { ref } from 'vue'
 import BaseIcon from '../components/ui/BaseIcon.vue'
 import ProjectImage, { type ImageProjet } from '../components/projets/ProjectImage.vue'
@@ -37,44 +37,46 @@ const a = aplat(props.projet.couleur)
 const galerie = props.projet.galerie.length ? props.projet.galerie : [[props.projet.couverture]]
 const images = galerie.flat()
 const enGrand = ref<number | null>(null) // image ouverte dans la visionneuse
-// Une image grandit selon son format : celles d'une même ligne ont la même hauteur
-const flex = (i: ImageProjet) => `${i.largeur && i.hauteur ? i.largeur / i.hauteur : 1} 1 0`
+// Une image grandit selon son format : celles d'une même ligne ont la même hauteur. Seule sur sa ligne, elle prend toute
+// la largeur : avec son format pour seul facteur, une image en portrait (moins de 1) n'en prenait qu'une partie
+const flex = (i: ImageProjet, seule: boolean) =>
+  `${seule || !i.largeur || !i.hauteur ? 1 : i.largeur / i.hauteur} 1 0`
 </script>
 
 <template>
   <article class="projet" :style="{ '--aplat': a.couleur, '--aplat-texte': a.texte }">
     <!-- Région focalisable : quand son texte dépasse, la colonne défile seule, aussi au clavier -->
     <div class="colonne" role="region" aria-labelledby="titre-projet" tabindex="0">
-      <h1 id="titre-projet" class="titre">{{ projet.client }} — {{ projet.discipline }}</h1>
-      <p v-if="projet.accroche" class="accroche">{{ projet.accroche }}</p>
-      <!-- texte riche de Dashility : HTML de tiptap, balises limitées, texte échappé (architecture §4) -->
-      <!-- eslint-disable vue/no-v-html -->
-      <div
-        v-if="projet.presentation"
-        class="texte-riche presentation"
-        v-html="projet.presentation"
-      />
-      <!-- eslint-enable vue/no-v-html -->
-      <dl class="fiche">
-        <div>
-          <dt>{{ t.client }}</dt>
-          <dd>{{ projet.client }}</dd>
-        </div>
-        <div>
-          <dt>{{ t.discipline }}</dt>
-          <dd>{{ projet.discipline }}</dd>
-        </div>
-        <div v-if="projet.annee">
-          <dt>{{ t.annee }}</dt>
-          <dd>{{ projet.annee }}</dd>
-        </div>
-        <div v-if="projet.livrables.length">
-          <dt>{{ t.livrables }}</dt>
-          <!-- clé par position : le même livrable ou la même image peut revenir deux fois, la liste ne change pas -->
-          <dd v-for="(livrable, i) in projet.livrables" :key="i">{{ livrable }}</dd>
-        </div>
-      </dl>
-      <!-- Bloc collé en bas de la colonne, le texte passe dessous sans se voir (retours de la cliente du 07/12 et du 08/12) -->
+      <div class="cartel">
+        <h1 id="titre-projet" class="titre">{{ projet.nom }}</h1>
+        <p class="discipline">{{ projet.discipline }}</p>
+        <dl class="fiche">
+          <div>
+            <dt>{{ t.client }}</dt>
+            <dd>{{ projet.client }}</dd>
+          </div>
+          <div v-if="projet.annee">
+            <dt>{{ t.annee }}</dt>
+            <dd>{{ projet.annee }}</dd>
+          </div>
+          <div v-if="projet.livrables.length">
+            <dt>{{ t.livrables }}</dt>
+            <dd>{{ projet.livrables.join(', ') }}</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="corps">
+        <p v-if="projet.accroche" class="accroche">{{ projet.accroche }}</p>
+        <!-- texte riche de Dashility : HTML de tiptap, balises limitées, texte échappé (architecture §4) -->
+        <!-- eslint-disable vue/no-v-html -->
+        <div
+          v-if="projet.presentation"
+          class="texte-riche presentation"
+          v-html="projet.presentation"
+        />
+        <!-- eslint-enable vue/no-v-html -->
+      </div>
+      <!-- Collé en bas de la colonne, le texte passe dessous sans se voir (retours de la cliente du 07/12 et du 08/12) -->
       <ProjectPager
         :precedent="precedent"
         :suivant="suivant"
@@ -88,22 +90,24 @@ const flex = (i: ImageProjet) => `${i.largeur && i.hauteur ? i.largeur / i.haute
       <div class="galerie">
         <div v-for="(ligne, i) in galerie" :key="i" class="ligne">
           <!-- Sans JavaScript, le lien ouvre l'image seule -->
+          <!-- clé par position : la même image peut revenir deux fois, la ligne ne change pas -->
           <a
             v-for="(image, j) in ligne"
             :key="j"
             class="agrandir"
             :href="image.src"
-            :style="{ flex: flex(image) }"
+            :style="{ flex: flex(image, ligne.length === 1) }"
             @click.prevent="enGrand = images.indexOf(image)"
           >
+            <!-- Fond neutre pendant le chargement : l'aplat du projet faisait de grands rectangles de couleur au défilement -->
             <ProjectImage
               v-bind="image"
-              :couleur="a.couleur"
+              couleur="var(--attente)"
               :sizes="`(width <= 700px) 100vw, ${Math.ceil(64 / ligne.length)}vw`"
               :chargement="i === 0 ? 'eager' : 'lazy'"
             />
             <span class="visuellement-masque">{{ t.agrandir }}</span>
-            <!-- Indice visible que l'image s'ouvre en grand (issue #63) ; le libellé ci-dessus nomme le lien -->
+            <!-- Indice que l'image s'ouvre en grand, sur l'image survolée ou focalisée seulement ; le libellé ci-dessus nomme le lien -->
             <span class="indice" aria-hidden="true">
               <BaseIcon nom="agrandir" />
               <span class="indice-texte"
@@ -130,7 +134,9 @@ const flex = (i: ImageProjet) => `${i.largeur && i.hauteur ? i.largeur / i.haute
 <style scoped>
 .projet {
   display: grid;
-  grid-template-columns: minmax(var(--largeur-colonne-min), var(--largeur-colonne)) 1fr;
+  /* Même largeur que la liste de l'accueil : le logo et le burger restent au même endroit d'une page à l'autre */
+  grid-template-columns: var(--largeur-liste) minmax(0, 1fr);
+  align-items: start;
   padding-top: var(
     --entete-hauteur
   ); /* la colonne et les images commencent sous la bande du header */
@@ -142,10 +148,12 @@ const flex = (i: ImageProjet) => `${i.largeur && i.hauteur ? i.largeur / i.haute
   top: var(--entete-hauteur);
   height: calc(100svh - var(--entete-hauteur));
   overflow-y: auto;
+  scrollbar-width: none; /* pas de barre (retour de la cliente) : la colonne défile à la molette, au doigt et au clavier */
   display: flex;
   flex-direction: column;
   gap: var(--espace-4);
-  padding: var(--espace-5) var(--marge) 0; /* en bas, c'est le bloc précédent / suivant qui fait la marge */
+  /* Même départ que la première image ; en bas, c'est le bloc précédent / suivant qui fait la marge */
+  padding: var(--espace-4) var(--marge) 0;
   background: var(--aplat);
   color: var(--aplat-texte);
 }
@@ -175,18 +183,36 @@ const flex = (i: ImageProjet) => `${i.largeur && i.hauteur ? i.largeur / i.haute
   margin-top: var(--espace-4);
 }
 
+.discipline {
+  margin-top: var(--espace-2);
+  font-weight: var(--graisse-intertitre);
+}
+
+/* Le cartel : client, année, livrables entre deux traits, sous le titre */
 .fiche {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--espace-3);
-  margin-top: auto;
-  padding-top: var(--espace-4);
+  grid-template-columns: max-content 1fr;
+  gap: var(--espace-2) var(--espace-4);
+  margin-top: var(--espace-4);
+  padding-block: var(--espace-3);
+  border-block: 1.5px solid currentColor;
   font-size: var(--taille-legende);
   line-height: var(--interligne-legende);
 }
 
+.fiche div {
+  display: contents;
+}
+
 .fiche dd {
   font-weight: var(--graisse-intertitre);
+}
+
+.corps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+  padding-bottom: var(--espace-4);
 }
 
 .images {
@@ -212,7 +238,8 @@ const flex = (i: ImageProjet) => `${i.largeur && i.hauteur ? i.largeur / i.haute
   cursor: zoom-in;
 }
 
-/* Pastille « agrandir » dans le coin de chaque image ; au survol ou au focus, elle s'ouvre sur « voir en grand » */
+/* Pastille « agrandir » dans le coin de l'image survolée ou focalisée seulement (une par image faisait du bruit) ;
+   elle s'ouvre alors sur « voir en grand » */
 .indice {
   position: absolute;
   right: var(--espace-3);
@@ -227,7 +254,10 @@ const flex = (i: ImageProjet) => `${i.largeur && i.hauteur ? i.largeur / i.haute
   font-weight: var(--graisse-intertitre);
   line-height: 1;
   column-gap: 0;
-  transition: column-gap var(--duree-rapide) var(--ease-sortie);
+  opacity: 0;
+  transition:
+    column-gap var(--duree-rapide) var(--ease-sortie),
+    opacity var(--duree-rapide) var(--ease-sortie);
 }
 
 /* Le texte se déroule en animant la piste de grille (0fr → 1fr) : pas de largeur à deviner */
@@ -244,6 +274,7 @@ const flex = (i: ImageProjet) => `${i.largeur && i.hauteur ? i.largeur / i.haute
 
 .agrandir:is(:hover, :focus-visible) .indice {
   column-gap: var(--espace-2);
+  opacity: 1;
   transition-duration: var(--duree-standard);
   transition-timing-function: var(--ease-signature);
 }
@@ -259,7 +290,7 @@ const flex = (i: ImageProjet) => `${i.largeur && i.hauteur ? i.largeur / i.haute
 .colonne :deep(.pager) {
   position: sticky;
   bottom: 0;
-  margin-inline: calc(-1 * var(--marge));
+  margin: auto calc(-1 * var(--marge)) 0; /* en bas de la colonne, même quand le texte est court */
   padding: var(--espace-3) var(--marge);
   border-top: 1.5px solid currentColor;
   background: var(--aplat);
@@ -280,23 +311,48 @@ const flex = (i: ImageProjet) => `${i.largeur && i.hauteur ? i.largeur / i.haute
   font-size: var(--taille-texte);
 }
 
-@media (width <= 700px) {
+/* Même seuil que le header : en dessous, il prend toute la largeur */
+@media (width <= 800px) {
+  /* Mobile : le cartel, puis les images, puis le texte, puis précédent / suivant (retour de la cliente : voir le
+     travail plus tôt). La colonne s'efface pour que ses blocs se rangent dans la page */
   .projet {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .colonne {
-    position: static;
-    height: auto;
+    display: contents;
+  }
+
+  .cartel,
+  .corps,
+  .colonne :deep(.pager) {
+    padding-inline: var(--marge);
+    background: var(--aplat);
+    color: var(--aplat-texte);
+  }
+
+  .cartel {
+    order: 1;
+    padding-top: var(--espace-4);
+    padding-bottom: var(--espace-4);
   }
 
   .images {
-    padding: var(--espace-2) 0 var(--espace-5);
+    order: 2;
+    padding: var(--espace-2) 0;
   }
 
-  /* Mobile : la colonne défile avec la page, le bloc reste sous la fiche */
+  .corps {
+    order: 3;
+    padding-top: var(--espace-4);
+  }
+
   .colonne :deep(.pager) {
+    order: 4;
     position: static;
+    margin: 0;
   }
 
   .colonne :deep(.pager)::before {

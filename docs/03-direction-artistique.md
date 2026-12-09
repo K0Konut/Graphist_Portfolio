@@ -1,6 +1,6 @@
 # Direction artistique — Mandolina, graphiste
 
-Version 0.12 — 09/12/2026 — **statut : à valider** (v0.12 : logo plus gros et burger sur une bande au fond du site, menu à la place de l'image de l'accueil, image sur toute la hauteur, mentions légales en pied du menu, site en français seul ; v0.11 : StaggeredMenu de Vue Bits à la place du header de costamask.dev, logo et « Menu » en noir posés sur la page ; couverture de l'accueil plus grande ; v0.10 : bloc précédent / suivant opaque sous un trait, plus de barre fixe sur mobile ; v0.9 : précédent / suivant en deux cases encadrées ; v0.8 : visionneuse moins zoomée, pastille « agrandir », fermeture au clic à côté ; v0.7 : bandeau et surlignage de l'accueil en vert sapin, provisoire ; v0.6 : retours de la cliente du 07/12 : galerie en lignes de 1 à 3 images, précédent / suivant toujours à portée, visionneuse, surlignage d'une seule couleur, fond crème ; v0.5 : page projet « Colonne fixe », choisie par la cliente ; v0.4 : accueil « Index et image » et header de costamask.dev, choisis par la cliente sur les maquettes ; v0.3 : île de navigation ; v0.2 : page projet d'après la maquette de la cliente)
+Version 0.13 — 09/12/2026 — **statut : à valider** (v0.13 : page projet « Cartel » ; v0.12 : logo plus gros et burger sur une bande au fond du site, menu à la place de l'image de l'accueil, image sur toute la hauteur, mentions légales en pied du menu, site en français seul ; v0.11 : StaggeredMenu de Vue Bits à la place du header de costamask.dev, logo et « Menu » en noir posés sur la page ; couverture de l'accueil plus grande ; v0.10 : bloc précédent / suivant opaque sous un trait, plus de barre fixe sur mobile ; v0.9 : précédent / suivant en deux cases encadrées ; v0.8 : visionneuse moins zoomée, pastille « agrandir », fermeture au clic à côté ; v0.7 : bandeau et surlignage de l'accueil en vert sapin, provisoire ; v0.6 : retours de la cliente du 07/12 : galerie en lignes de 1 à 3 images, précédent / suivant toujours à portée, visionneuse, surlignage d'une seule couleur, fond crème ; v0.5 : page projet « Colonne fixe », choisie par la cliente ; v0.4 : accueil « Index et image » et header de costamask.dev, choisis par la cliente sur les maquettes ; v0.3 : île de navigation ; v0.2 : page projet d'après la maquette de la cliente)
 
 S'appuie sur le PRD v0.4 (index des projets, aplat coloré par projet au survol, WCAG 2.2 AA) et le territoire de marque v0.1 (retenue, clarté, soin du détail ; « le site s'efface derrière les images »). Planche de tendance : `docs/06-maquettes/moodboard.html`.
 
@@ -132,17 +132,20 @@ Mobile — accueil
 ```
 
 - **Grille** : marges latérales de 24 px (mobile) à 48 px (ordinateur) pour l'accueil, les pages de texte et les deux colonnes de la page projet.
-- **Coins** : aucun arrondi, sauf la pastille « agrandir » de la page projet. **Ombres** : aucune. **Bordures** : aucune, sauf les soulignements, les deux cases précédent / suivant, le trait au-dessus d'elles et le contour de focus.
-- **Page projet « Colonne fixe »** (choix de la cliente parmi dix maquettes, 03/12/2026 ; remplace le bandeau et la mosaïque du 17/11/2026) :
-  - à gauche, une **colonne à l'aplat du projet** (36 % de la largeur, 340 px au moins), qui **reste en place** pendant que la page défile ; texte noir ou blanc selon `aplat()` ;
-  - dans la colonne, de haut en bas : titre « Client — Discipline » en 800, accroche en 700, présentation (intertitres à la taille du texte), et en bas la **fiche** sur deux colonnes : client, discipline, année, livrables (libellés en 400, valeurs en 700, en petit) ;
-  - si le texte dépasse la hauteur de l'écran, la colonne défile seule ;
-  - en bas de la colonne, **projet précédent / suivant**, toujours à portée : un bloc collé en bas même quand le texte fait défiler la colonne (retour du 07/12) ; **deux cases encadrées côte à côte** (trait de 1,5 px, bord du milieu partagé), flèche puis nom du projet visé en 700 (croquis de la cliente, 08/12) ; le bloc est **opaque jusqu'au bord bas**, à l'aplat du projet, sous un **trait de 1,5 px sur toute la largeur de la colonne** : le texte long passe dessous sans se voir, et s'efface dans un fondu de 24 px juste au-dessus du trait au lieu d'être coupé (retour du 08/12) ;
-  - à droite, les **images en lignes de 1 à 3**, composées par la cliente (case « Même ligne » dans Dashility) : sur une ligne, les images ont la même hauteur et remplissent la largeur, chacune selon son format ; une image seule prend toute la largeur, même en portrait (elle peut dépasser la hauteur de l'écran) ; 48 px entre les images (retour du 07/12) ;
-  - une **pastille « agrandir »** dans le coin bas droit de chaque image (icône sur fond crème, arrondie) montre qu'elle s'ouvre en grand ; au survol ou au focus, elle s'ouvre sur « voir en grand » ;
+- **Coins** : aucun arrondi, sauf la pastille « agrandir » de la page projet. **Ombres** : aucune. **Bordures** : aucune, sauf les soulignements, les deux traits du cartel, le trait au-dessus de précédent / suivant et le contour de focus.
+- **Page projet « Cartel »** (maquette A, choisie par la cliente parmi trois le 09/12/2026, après l'audit de la page « Colonne fixe » du 03/12/2026) :
+  - à gauche, une **colonne à l'aplat du projet**, de la largeur de la liste de l'accueil (`--largeur-liste`), qui **reste en place** pendant que la page défile ; texte noir ou blanc selon `aplat()`. La **bande du header prend la couleur de la colonne** : l'aplat monte jusqu'en haut de l'écran, logo et burger compris ;
+  - le texte de la colonne et la première image partent de la même ligne, juste sous la bande ;
+  - en haut de la colonne, le **cartel** : le nom du projet en 800 (`clamp(1.75rem, 2.6vw, 2.5rem)`, une ou deux lignes), la discipline en 700 dessous, puis client, année et livrables entre **deux traits de 1,5 px** (libellés en 400, valeurs en 700, en petit ; les livrables sur une ligne, séparés par des virgules), comme le cartel à côté d'une œuvre ;
+  - ensuite l'accroche en 700 et la présentation, à intertitres (« La demande », « La réponse »… saisis dans Dashility, à la taille du texte) ;
+  - si le texte dépasse la hauteur de l'écran, la colonne défile seule, **sans barre de défilement** (molette, doigt, clavier) ;
+  - en bas de la colonne, **projet précédent / suivant**, toujours à portée, même quand le texte est court : **deux liens texte**, « Projet précédent » / « Projet suivant » en petit puis le nom du projet visé en 700, avec sa flèche ; le bloc est opaque jusqu'au bord bas, sous un trait de 1,5 px sur toute la largeur de la colonne, et le texte long s'efface dans un fondu de 24 px au-dessus du trait (retour du 08/12). Les cases encadrées du 08/12 attiraient plus l'œil que le cartel ;
+  - à droite, les **images en lignes de 1 à 3**, composées par la cliente (case « Même ligne » dans Dashility) : sur une ligne, les images ont la même hauteur et remplissent la largeur, chacune selon son format ; **une image seule prend toute la largeur, même en portrait** (elle peut dépasser la hauteur de l'écran) ; 48 px entre les images ;
+  - pendant le chargement, une image laisse un **fond neutre** (`--attente`, crème un peu plus foncé), et non l'aplat du projet, qui faisait de grands rectangles de couleur au défilement ;
+  - une **pastille « agrandir »** (icône sur fond crème, arrondie) n'apparaît que dans le coin de l'image **survolée ou focalisée**, et s'ouvre sur « voir en grand » ; une pastille sur chaque image faisait du bruit ;
   - un clic sur une image l'ouvre dans la **visionneuse** : l'image entière sur le fond du site, à 85 % de la place au plus pour garder de l'air autour (toute la largeur sur mobile), « Fermer » en haut à droite, flèches de part et d'autre, compteur « 2 / 6 » en dessous ; un clic à côté de l'image la referme ;
   - pas de fond teinté : la couleur du projet vit dans la colonne ;
-  - sur mobile (700 px et moins), la colonne passe au-dessus, en pleine largeur, et les images suivent en dessous, une par ligne ; le bloc précédent / suivant suit la fiche, sans rester fixé à l'écran ni fondu (retour du 08/12) ; dans la visionneuse, les flèches passent en bas, autour du compteur.
+  - sur mobile (800 px et moins) : le cartel, puis les images, une par ligne, puis le texte, puis précédent / suivant, sans fondu ; on voit le travail tout de suite ; dans la visionneuse, les flèches passent en bas, autour du compteur.
 - **Accueil « Index et image »** (choix de la cliente, 03/12/2026) :
   - à gauche, la **liste des projets** : nom en 700, discipline en petit dans une colonne qui commence toujours au même endroit (la colonne des noms fait 18rem) ; le projet survolé ou focalisé est **surligné à la couleur du bandeau**, texte blanc ;
   - la liste fait 34rem au plus (40 % de la largeur), juste de quoi tenir les noms et les disciplines ; l'image prend le reste (retour de la cliente du 09/12) ;
@@ -180,7 +183,7 @@ Mobile — accueil
 - **Surlignage de l'index** (le moment mémorable) : la couleur du bandeau balaie la ligne du projet survolé de gauche à droite (250 ms, `--ease-signature`) et le texte passe en blanc ; il quitte le projet plus vite qu'il n'arrive (150 ms, `--ease-sortie`). La couverture change en fondu (250 ms).
 - **Menu** (StaggeredMenu de Vue Bits, animé avec GSAP) : à l'ouverture, les deux calques glissent de la droite à 70 ms d'écart (500 ms, `power4.out`), puis le panneau (650 ms) ; les liens montent un à un depuis le bas de leur ligne en se redressant (1 s, 100 ms d'écart), suivis des numéros et des mentions légales en fondu. Les traits du haut et du bas du burger se croisent en « × » pendant que celui du milieu s'efface (500 ms). À la fermeture, tout ressort vers la droite en 320 ms (`power3.in`). Seule exception à « posée » : ce menu est un choix de la cliente.
 - **Visionneuse** : elle apparaît en fondu (250 ms, `--ease-signature`) pendant que l'image grandit à peine, de 97 à 100 % ; elle disparaît en fondu plus court (150 ms, `--ease-sortie`). Le passage d'une image à l'autre est immédiat.
-- **Pastille « agrandir »** : au survol ou au focus, le texte « voir en grand » se déroule à côté de l'icône (250 ms, `--ease-signature`) et se replie plus vite (150 ms, `--ease-sortie`).
+- **Pastille « agrandir »** : elle apparaît en fondu sur l'image survolée ou focalisée, puis « voir en grand » se déroule à côté de l'icône (250 ms, `--ease-signature`) ; elle se replie et disparaît plus vite (150 ms, `--ease-sortie`).
 
 **Ce qui ne s'anime jamais** : un défilement automatique, les images dans la page (ni zoom, ni parallaxe ; seule exception, l'ouverture de la visionneuse, en réponse à un clic), les apparitions au défilement de la page, le texte courant, les chargements (pas d'écran de chargement).
 
@@ -190,7 +193,7 @@ Mobile — accueil
 - Le surlignage de l'index apparaît d'un coup, sans balayage ; la couverture change en fondu court (150 ms).
 - Le menu apparaît et disparaît d'un coup : ni calques qui glissent, ni liens qui montent.
 - La visionneuse apparaît en fondu court (150 ms), l'image ne grandit pas.
-- La pastille se déroule en 150 ms.
+- La pastille apparaît et se déroule en 150 ms.
 
 ---
 

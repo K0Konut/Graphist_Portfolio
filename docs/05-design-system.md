@@ -1,6 +1,6 @@
 # Design system — Mandolina, graphiste
 
-Version 0.11 — 09/12/2026 — **statut : à valider** (v0.11 : `AppHeader` avec burger, bande au fond du site et prop `pied` à la place des langues ; tokens `--largeur-liste`, `--entete-hauteur` et `--entete-logo` variables ; `ProjectIndex` à image pleine hauteur ; v0.10 : `AppHeader` d'après le StaggeredMenu de Vue Bits (GSAP), tokens du header de costamask.dev et `--gris-sur-bandeau` retirés, `ProjectIndex` à image plus grande ; v0.9 : `ProjectPager` opaque sous un trait dans la colonne, plus de barre fixe sur mobile ; v0.8 : `ProjectPager` en deux cases encadrées ; v0.7 : `ProjectViewer` moins zoomée et fermée au clic à côté, prop `couleur`, icône `agrandir`, pastille de la galerie ; v0.6 : jetons `--bandeau` et `--gris-sur-bandeau`, surlignage de l'index ; v0.5 : `ProjectViewer`, galerie en lignes, `ProjectPager` dans la colonne, `--fond` ; v0.4 : tokens de la page projet « Colonne fixe » ; v0.3 : `ProjectIndex` remplace le carrousel et la carte, header de costamask.dev à la place de l'île ; v0.2 : carrousel)
+Version 0.12 — 09/12/2026 — **statut : à valider** (v0.12 : page projet « Cartel » : `ProjectPager` en liens texte, prop `couleurs` d'`AppHeader`, `--attente`, `--taille-titre-colonne` réduit, `--largeur-colonne*` retirés ; v0.11 : `AppHeader` avec burger, bande au fond du site et prop `pied` à la place des langues ; tokens `--largeur-liste`, `--entete-hauteur` et `--entete-logo` variables ; `ProjectIndex` à image pleine hauteur ; v0.10 : `AppHeader` d'après le StaggeredMenu de Vue Bits (GSAP), tokens du header de costamask.dev et `--gris-sur-bandeau` retirés, `ProjectIndex` à image plus grande ; v0.9 : `ProjectPager` opaque sous un trait dans la colonne, plus de barre fixe sur mobile ; v0.8 : `ProjectPager` en deux cases encadrées ; v0.7 : `ProjectViewer` moins zoomée et fermée au clic à côté, prop `couleur`, icône `agrandir`, pastille de la galerie ; v0.6 : jetons `--bandeau` et `--gris-sur-bandeau`, surlignage de l'index ; v0.5 : `ProjectViewer`, galerie en lignes, `ProjectPager` dans la colonne, `--fond` ; v0.4 : tokens de la page projet « Colonne fixe » ; v0.3 : `ProjectIndex` remplace le carrousel et la carte, header de costamask.dev à la place de l'île ; v0.2 : carrousel)
 
 S'appuie sur la DA v0.4 (« Aplats » : tokens de couleur, typographie, motion, index et header) et l'architecture UX v0.4 (pages, index, états). Vitrine : `npm run dev`, puis `/design-system.html` (développement seulement, absente du build).
 
@@ -19,14 +19,14 @@ S'appuie sur la DA v0.4 (« Aplats » : tokens de couleur, typographie, motion, 
 
 | Famille | Jetons | Source |
 |---|---|---|
-| Couleurs | `--fond` (crème, fond des pages), `--blanc`, `--noir`, `--gris`, `--bandeau` (calques et accents du menu, surlignage de l'index) ; l'aplat de chaque projet et son texte viennent de `aplat()` (seule source du gris par défaut) | DA §3, UX §7 |
+| Couleurs | `--fond` (crème, fond des pages), `--blanc`, `--noir`, `--gris`, `--bandeau` (calques et accents du menu, surlignage de l'index), `--attente` (crème plus foncé, place d'une image de la page projet en chargement) ; l'aplat de chaque projet et son texte viennent de `aplat()` (seule source du gris par défaut) | DA §3, UX §7 |
 | Police et graisses | `--police` (Chivo Variable), `--graisse-texte` 400, `--graisse-intertitre` 700, `--graisse-titre` 800 | DA §4 |
-| Tailles | `--taille-legende`, `--taille-texte`, `--taille-intertitre`, `--taille-lien-menu` (`min(3.25rem, 12vw)`), `--taille-titre-projet` (pages de texte), `--taille-titre-colonne` et `--taille-accroche` (page projet) | DA §4 |
+| Tailles | `--taille-legende`, `--taille-texte`, `--taille-intertitre`, `--taille-lien-menu` (`min(3.25rem, 12vw)`), `--taille-titre-projet` (pages de texte), `--taille-titre-colonne` (nom du projet dans le cartel, `clamp(1.75rem, 2.6vw, 2.5rem)`) et `--taille-accroche` (page projet) | DA §4 |
 | Interlignes | `--interligne-serre`, `--interligne-titre`, `--interligne-legende`, `--interligne-texte` | DA §4 |
 | Texte | `--mesure` (65ch), `--soulignement` (2 px), `--soulignement-decalage` (0,2em) | DA §4 |
 | Espacements | `--espace-1` à `--espace-6` (4 → 96 px), `--marge`, `--gouttiere` (header) | DA §5 |
-| Header | `--entete-hauteur` (bande du header, `clamp(60px, 4vw + 44px, 76px)`), `--entete-logo` (logotype, `clamp(28px, 3vw, 44px)`), `--degagement` (header + 24 px, pour le contenu qui commence en haut), `--largeur-liste` (colonne de la liste de l'accueil, `max(320px, min(40%, 34rem))` : aussi la largeur de la rangée du header sur ordinateur et ce que le panneau du menu laisse à gauche) | DA §5 |
-| Mise en page | `--hauteur-logo`, `--largeur-colonne` (36 %) et `--largeur-colonne-min` (340 px) pour la colonne de la page projet, `--contour-focus` | DA §5 |
+| Header | `--entete-hauteur` (bande du header, `clamp(60px, 4vw + 44px, 76px)`), `--entete-logo` (logotype, `clamp(28px, 3vw, 44px)`), `--degagement` (header + 24 px, pour le contenu qui commence en haut), `--largeur-liste` (colonne de la liste de l'accueil, `max(320px, min(40%, 34rem))` : aussi la largeur de la rangée du header sur ordinateur et ce que le panneau du menu laisse à gauche, et la largeur de la colonne de la page projet) | DA §5 |
+| Mise en page | `--hauteur-logo`, `--contour-focus` | DA §5 |
 | Mouvement | `--duree-rapide` / `-standard` / `-lente`, `--ease-signature`, `--ease-sortie` (le menu garde les courbes GSAP de Vue Bits, dans le composant) | DA §7 |
 
 **Police** : Chivo variable (version 2022, licence OFL) par `@fontsource-variable/chivo`, importée dans `base.css` ; le navigateur ne télécharge que les sous-ensembles utiles (latin, latin étendu). Pas d'appel à Google Fonts.
@@ -75,6 +75,7 @@ Règle de la DA §3, testée sur les 17 couleurs de la cliente (`tests/unit/apla
 - Rôle : le StaggeredMenu de Vue Bits (vue-bits.dev), adapté (DA §5) : logotype vers l'accueil puis burger, en noir, sur une bande au fond du site ; le burger ouvre, sur tous les écrans, un panneau avec les liens et, en pied, les mentions légales. Contient aussi le lien d'évitement « Aller au contenu » (vers `main#contenu`).
 - Adaptations par rapport à Vue Bits : `<dialog>` modal au lieu d'un `aside` (focus piégé, `Échap`, focus rendu), repère `<nav>`, burger au lieu de « Menu + », mentions légales à la place des réseaux sociaux, numéros en vrais éléments `aria-hidden`, panneau à la place de l'image de l'accueil, couleurs et tailles des tokens, `SiteLogo` au lieu d'une image, mouvement réduit.
 - Props : `accueilHref`, `logoLabel`, `liens` (`{ href, label, courant? }[]`, en grand et numérotés), `pied` (`{ href, label, courant? }`, en petit en bas du panneau : mentions légales), `ouvrirLabel` (« Menu », nom accessible du burger), `fermerLabel` (« Fermer », nom accessible de la croix), `menuLabel`, `evitementLabel`. `v-model:ouvert` (menu ouvert).
+- Couleurs de la bande (prop `couleurs?: { fond, texte }`) : sur la page projet, `App.vue` passe l'aplat du projet de l'adresse et son texte (`aplat()`), posés en `--entete-fond` / `--entete-texte` sur la bande et la copie de la rangée du menu ouvert ; calculées depuis la route, elles sont dans le HTML pré-rendu. Sans elles, fond du site et noir. Sous 800 px, la copie du menu reste noire (elle est alors sur le panneau crème).
 - Structure : la rangée du header (logotype, burger) sur sa bande `--fond` et, dans le `<dialog>`, deux calques, le panneau, et une copie transparente de la rangée au-dessus du panneau, dont le burger devient une croix sur place. Tant que le `<dialog>` est ouvert, le burger du dessous est à opacité nulle (il resterait visible sous la croix là où le panneau ne couvre pas) ; l'opacité, et non `visibility`, lui laisse recevoir le focus à la fermeture.
 - Mise en page : sur ordinateur (au-dessus de 800 px), la rangée a la largeur `--largeur-liste`, le logo à gauche (`--marge`) et le burger aligné sur le bord droit du surlignage de l'index ; au-dessous, toute la largeur, burger au bord droit. Hauteur `--entete-hauteur`, logotype `--entete-logo`.
 - États :
@@ -103,10 +104,10 @@ Règle de la DA §3, testée sur les 17 couleurs de la cliente (`tests/unit/apla
 
 | État | Rendu |
 |---|---|
-| Chargement | Aplat du projet à la taille finale (`aspect-ratio` d'après largeur et hauteur) : pas de saut de mise en page |
+| Chargement | Fond `couleur` à la taille finale (`aspect-ratio` d'après largeur et hauteur) : pas de saut de mise en page. La page projet passe `var(--attente)`, neutre |
 | Chargée | L'image recouvre l'aplat |
 | Entière (page projet) | À la largeur de son parent : toute la largeur, ou sa part de la ligne de galerie ; peut dépasser la hauteur de l'écran |
-| Introuvable | L'image est retirée ; l'aplat reste, avec `role="img"` et le texte alternatif |
+| Introuvable | L'image est retirée ; le fond reste, avec `role="img"` et le texte alternatif |
 
 ### `ProjectIndex`
 
@@ -130,9 +131,9 @@ Règle de la DA §3, testée sur les 17 couleurs de la cliente (`tests/unit/apla
 ### `ProjectPager`
 
 - Props : `precedent?`, `suivant?` (`{ href, nom }`), `label`, `precedentLabel`, `suivantLabel`.
-- Rendu : deux cases encadrées côte à côte (grille à deux colonnes, trait de 1,5 px `currentColor`, bord du milieu partagé par une marge négative), 44 px de cible au moins ; dans chaque case, la flèche puis le nom en gras, à gauche pour le précédent, à droite pour le suivant. « Projet précédent » / « Projet suivant » en `.visuellement-masque` : ils restent dans le nom accessible. `rel="prev"` / `rel="next"`.
+- Rendu : deux liens texte légers, aux deux bouts (`justify-content: space-between`), 44 px de cible au moins ; dans chaque lien, la flèche puis « Projet précédent » en petit (`--taille-legende`) au-dessus du nom en 700, à gauche pour le précédent ; à droite et flèche après pour le suivant. Libellés visibles (ils étaient masqués dans les cases encadrées du 08/12). `rel="prev"` / `rel="next"`.
 - Survol : le nom se souligne. Sans cible (un seul projet), le composant ne rend rien.
-- Sur la page projet : en bas de la colonne fixe, collé en bas (`position: sticky`), traits et texte à la couleur du texte de la colonne, noms à la taille du texte. Le bloc s'étend sur toute la largeur de la colonne (marges négatives de `--marge`), fond `--aplat` opaque jusqu'au bord bas (la colonne n'a plus de marge basse), trait de 1,5 px `currentColor` en haut ; un fondu de `--espace-4` (24 px) vers `--aplat` au-dessus du trait (`::before`, sans capter les clics) efface le texte qui passe dessous. Sur mobile, `position: static` et sans fondu : le bloc suit la fiche.
+- Sur la page projet : en bas de la colonne fixe, poussé en bas même quand le texte est court (`margin-top: auto`) et collé en bas (`position: sticky`), texte et trait à la couleur du texte de la colonne. Le bloc s'étend sur toute la largeur de la colonne (marges négatives de `--marge`), fond `--aplat` opaque jusqu'au bord bas, trait de 1,5 px `currentColor` en haut ; un fondu de `--espace-4` (24 px) vers `--aplat` au-dessus du trait (`::before`, sans capter les clics) efface le texte qui passe dessous. Sous 800 px, `position: static` et sans fondu : le bloc vient en dernier, après le texte.
 
 ### `ProjectViewer`
 
@@ -142,7 +143,7 @@ Règle de la DA §3, testée sur les 17 couleurs de la cliente (`tests/unit/apla
 - Gestes : boutons et touches `←` `→`, en boucle. Une seule image : ni flèches ni compteur. Un clic hors de l'image et des boutons (fond, marges, compteur) referme la visionneuse ; l'image a exactement la taille visible, donc un clic à côté ne tombe jamais sur elle.
 - Mobile (700 px et moins) : l'image prend toute la place (100 %), flèches en bas autour du compteur.
 - Motion : fondu d'opacité 250 ms (`--ease-signature`) et image de 97 à 100 % à l'ouverture (`@starting-style`), fondu 150 ms (`--ease-sortie`) à la fermeture (`transition-behavior: allow-discrete`). Mouvement réduit : fondu court seul. Un navigateur sans `@starting-style` ouvre et ferme sans transition.
-- Sur la page : chaque image de la galerie est un lien vers l'image seule (curseur loupe, texte masqué « voir en grand ») ; le clic l'ouvre dans la visionneuse. Une pastille `aria-hidden` (icône `agrandir`, fond `--fond`, arrondie) est posée en bas à droite de l'image ; au survol ou au focus, « voir en grand » s'y déroule (piste de grille `0fr` → `1fr`, 250 ms). Au toucher, elle reste une icône. Sans JavaScript, le lien ouvre l'image.
+- Sur la page : chaque image de la galerie est un lien vers l'image seule (curseur loupe, texte masqué « voir en grand ») ; le clic l'ouvre dans la visionneuse. Une pastille `aria-hidden` (icône `agrandir`, fond `--fond`, arrondie) apparaît en bas à droite de l'image survolée ou focalisée seulement (opacité 0 → 1) ; « voir en grand » s'y déroule (piste de grille `0fr` → `1fr`, 250 ms). Au toucher, pas de pastille : le toucher ouvre l'image. Sans JavaScript, le lien ouvre l'image.
 
 ---
 
