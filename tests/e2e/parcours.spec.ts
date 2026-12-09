@@ -48,50 +48,37 @@ test.describe('ordinateur', () => {
   })
 })
 
-test('sur ordinateur, le header montre les liens, la page en cours et les langues', async ({
+test('le menu garde le focus, se ferme avec Échap, montre la page en cours et change de langue', async ({
   page,
-  isMobile,
 }) => {
-  test.skip(isMobile, 'menu plein écran sur mobile')
-  await page.goto('/fr/projets/jenlain')
-  await expect(page.getByRole('button', { name: 'Menu' })).toBeHidden()
-  await expect(page.getByRole('link', { name: 'Projets' })).toHaveAttribute('aria-current', 'page')
-  await page.getByRole('link', { name: 'À propos' }).click()
-  await expect(page).toHaveURL('/fr/a-propos')
-  await expect(page.getByRole('link', { name: 'À propos' })).toHaveAttribute('aria-current', 'page')
-
-  await page.goto('/fr/projets/jenlain')
-  await page.getByRole('link', { name: 'EN', exact: true }).click()
-  await expect(page).toHaveURL('/en/projects/jenlain')
-  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
-})
-
-test('sur mobile, le menu plein écran garde le focus, se ferme avec Échap et change de langue', async ({
-  page,
-  isMobile,
-}) => {
-  test.skip(!isMobile, 'liens visibles sur ordinateur')
   await page.goto('/fr/projets/jenlain')
   const bouton = page.getByRole('button', { name: 'Menu' })
   await bouton.click()
   await expect(page.getByRole('button', { name: 'Fermer' })).toBeFocused()
   await expect(bouton).toHaveAttribute('aria-expanded', 'true')
+  const menu = page.getByRole('dialog')
+  await expect(menu.getByRole('link', { name: 'Projets' })).toHaveAttribute('aria-current', 'page')
   await page.keyboard.press('Escape')
+  await expect(menu).toBeHidden()
   await expect(bouton).toBeFocused()
   await expect(bouton).toHaveAttribute('aria-expanded', 'false')
 
   // Le lien de la page en cours referme aussi le menu
   await page.goto('/fr')
   await bouton.click()
-  await page.getByRole('dialog').getByRole('link', { name: 'Projets' }).click()
-  await expect(page.getByRole('dialog')).toBeHidden()
+  await menu.getByRole('link', { name: 'Projets' }).click()
+  await expect(menu).toBeHidden()
+
+  await bouton.click()
+  await menu.getByRole('link', { name: 'À propos' }).click()
+  await expect(page).toHaveURL('/fr/a-propos')
 
   await page.goto('/fr/projets/jenlain')
   await bouton.click()
-  await page.getByRole('link', { name: 'EN', exact: true }).click()
+  await menu.getByRole('link', { name: 'EN', exact: true }).click()
   await expect(page).toHaveURL('/en/projects/jenlain')
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
-  await expect(page.getByRole('dialog')).toBeHidden()
+  await expect(menu).toBeHidden()
 })
 
 test('le lien d’évitement mène au contenu', async ({ page }) => {
