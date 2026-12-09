@@ -24,16 +24,12 @@ for (const chemin of pages) {
   })
 }
 
-test("le menu plein écran ouvert n'a aucune violation WCAG AA détectée", async ({
-  page,
-  isMobile,
-}) => {
-  test.skip(!isMobile, 'le menu plein écran est celui du mobile')
+test("le menu ouvert n'a aucune violation WCAG AA détectée", async ({ page }) => {
+  // Mouvement réduit : le menu est en place d'un coup, le texte en cours d'animation fausserait l'analyse
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/fr')
   await page.getByRole('button', { name: 'Menu' }).click()
   await expect(page.getByRole('link', { name: 'À propos' })).toBeVisible()
-  // Après le déroulé du menu : pendant l'animation, le texte coupé fausse l'analyse
-  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'))
   expect((await analyser(page)).violations).toEqual([])
 })
 

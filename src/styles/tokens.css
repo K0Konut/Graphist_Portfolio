@@ -19,7 +19,7 @@
   --taille-legende: 0.875rem;
   --taille-texte: 1.0625rem;
   --taille-intertitre: 1.5rem;
-  --taille-lien-menu: 3.25rem; /* liens du menu plein écran (mobile) */
+  --taille-lien-menu: 3.25rem; /* liens du menu */
   --taille-titre-projet: clamp(2.5rem, 6vw, 4.5rem);
   --taille-titre-colonne: clamp(2rem, 3.4vw, 3rem); /* titre de la page projet */
   --taille-accroche: 1.25rem;
@@ -44,10 +44,8 @@
 
   /* Mise en page */
   --hauteur-logo: clamp(28px, 3.4vw, 44px);
-  /* Header (repris de costamask.dev, choix de la cliente) : barre noire suspendue au bord haut, coins du bas arrondis */
+  /* Header (StaggeredMenu de Vue Bits, choix de la cliente) : logo et bouton « Menu » en pastilles posées sur la page */
   --entete-hauteur: 60px;
-  --entete-largeur: 1240px;
-  --entete-rayon: 28px;
   --entete-logo: 18px;
   --gouttiere: clamp(1rem, 4vw, 3rem);
   /* Le contenu qui commence en haut de page laisse passer le header */
@@ -62,8 +60,7 @@
   --duree-lente: 500ms;
   --ease-signature: cubic-bezier(0.2, 0, 0, 1);
   --ease-sortie: cubic-bezier(0.3, 0, 1, 1);
-  --ease-trace: cubic-bezier(0.22, 1, 0.36, 1); /* trait sous les liens du header */
-}
+  }
 
 /* Mouvement réduit : fondus courts, aucun déplacement (DA §7) */
 @media (prefers-reduced-motion: reduce) {
