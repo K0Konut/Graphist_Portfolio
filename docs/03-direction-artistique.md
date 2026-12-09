@@ -1,6 +1,6 @@
 # Direction artistique — Mandolina, graphiste
 
-Version 0.10 — 08/12/2026 — **statut : à valider** (v0.10 : bloc précédent / suivant opaque sous un trait, plus de barre fixe sur mobile ; v0.9 : précédent / suivant en deux cases encadrées ; v0.8 : visionneuse moins zoomée, pastille « agrandir », fermeture au clic à côté ; v0.7 : bandeau et surlignage de l'accueil en vert sapin, provisoire ; v0.6 : retours de la cliente du 07/12 : galerie en lignes de 1 à 3 images, précédent / suivant toujours à portée, visionneuse, surlignage d'une seule couleur, fond crème ; v0.5 : page projet « Colonne fixe », choisie par la cliente ; v0.4 : accueil « Index et image » et header de costamask.dev, choisis par la cliente sur les maquettes ; v0.3 : île de navigation ; v0.2 : page projet d'après la maquette de la cliente)
+Version 0.11 — 09/12/2026 — **statut : à valider** (v0.11 : StaggeredMenu de Vue Bits à la place du header de costamask.dev, logo et « Menu » en noir posés sur la page ; couverture de l'accueil plus grande ; v0.10 : bloc précédent / suivant opaque sous un trait, plus de barre fixe sur mobile ; v0.9 : précédent / suivant en deux cases encadrées ; v0.8 : visionneuse moins zoomée, pastille « agrandir », fermeture au clic à côté ; v0.7 : bandeau et surlignage de l'accueil en vert sapin, provisoire ; v0.6 : retours de la cliente du 07/12 : galerie en lignes de 1 à 3 images, précédent / suivant toujours à portée, visionneuse, surlignage d'une seule couleur, fond crème ; v0.5 : page projet « Colonne fixe », choisie par la cliente ; v0.4 : accueil « Index et image » et header de costamask.dev, choisis par la cliente sur les maquettes ; v0.3 : île de navigation ; v0.2 : page projet d'après la maquette de la cliente)
 
 S'appuie sur le PRD v0.4 (index des projets, aplat coloré par projet au survol, WCAG 2.2 AA) et le territoire de marque v0.1 (retenue, clarté, soin du détail ; « le site s'efface derrière les images »). Planche de tendance : `docs/06-maquettes/moodboard.html`.
 
@@ -8,7 +8,7 @@ S'appuie sur le PRD v0.4 (index des projets, aplat coloré par projet au survol,
 
 ## 1. Direction : « Aplats »
 
-Un book éditorial en noir et blanc, où **chaque projet apporte son propre aplat de couleur**. Le site n'a qu'une couleur à lui, celle du **bandeau** (vert sapin, provisoire) : le header et le surlignage du projet survolé sur l'accueil. Pour le reste, le fond crème du papier, le noir de l'encre et le logotype. La couleur de chaque projet arrive avec son travail, dans la colonne de sa page.
+Un book éditorial en noir et blanc, où **chaque projet apporte son propre aplat de couleur**. Le site n'a qu'une couleur à lui, celle du **bandeau** (vert sapin, provisoire) : les calques du menu, ses accents et le surlignage du projet survolé sur l'accueil. Pour le reste, le fond crème du papier, le noir de l'encre et le logotype. La couleur de chaque projet arrive avec son travail, dans la colonne de sa page.
 
 Pourquoi : c'est la traduction directe de la retenue et de la promesse du territoire (« chaque projet, en grand, à sa juste place »), et c'est ce que montre la maquette de la cliente.
 
@@ -25,7 +25,7 @@ Une seule, fournie par la cliente : sa maquette de l'accueil (header blanc, logo
 
 Écarts assumés avec la maquette :
 - **Index et image** au lieu de trois colonnes égales : la liste des projets à gauche, la couverture du projet survolé à droite (choix de la cliente parmi dix maquettes, 03/12/2026). Il a remplacé le carrousel à carte centrale des versions précédentes.
-- **Header noir de costamask.dev** au lieu du header blanc (choix de la cliente, 03/12/2026).
+- **StaggeredMenu de Vue Bits** au lieu du header blanc : logotype et bouton « Menu » en noir posés sur la page, menu dans un panneau qui glisse de la droite (choix de la cliente, 09/12/2026 ; remplace le header noir de costamask.dev du 03/12/2026).
 - **Texte noir sur les aplats** (blanc seulement sur le gris) au lieu du blanc de la maquette, illisible sur les couleurs claires (contraste 1,9:1 sur le bleu de Lutèce).
 - **Pas de bouton « Voir le projet »** : toute la ligne du projet est le lien (choix du 17/11/2026).
 
@@ -38,10 +38,9 @@ Une seule, fournie par la cliente : sa maquette de l'accueil (header blanc, logo
 | Jeton | Valeur | Rôle | Contraste |
 |---|---|---|---|
 | `--fond` | `#F8F2E6` | Fond de toutes les pages et de la visionneuse : gris chaud tiré vers l'orange (choix de la cliente) | noir 18,8:1, gris 6,3:1 |
-| `--blanc` | `#FFFFFF` | Logotype et liens dans le header | 21:1 sur noir |
-| `--noir` | `#000000` | Texte, focus, lien d'évitement | 21:1 sur blanc |
-| `--bandeau` | `#17453A` (vert sapin, provisoire) | Fond du header et du menu mobile, surlignage du projet actif sur l'accueil | blanc 10,8:1 |
-| `--gris-sur-bandeau` | `#B3B3B3` | Langue non sélectionnée, « / » entre les langues | 5,1:1 sur le bandeau |
+| `--blanc` | `#FFFFFF` | Texte du projet surligné sur l'accueil | 21:1 sur noir |
+| `--noir` | `#000000` | Texte, logotype et bouton « Menu », liens du menu, focus, lien d'évitement | 21:1 sur blanc |
+| `--bandeau` | `#17453A` (vert sapin, provisoire) | Calques du menu, numéros, titre « Langue » et survol des liens du menu, surlignage du projet actif sur l'accueil | blanc 10,8:1, sur `--fond` 9,7:1 |
 | `--gris` | `#595959` | Texte secondaire (légendes, mentions) | 7:1 sur blanc |
 
 Noir pur, comme le logotype de la maquette : pas de noir teinté.
@@ -72,7 +71,7 @@ Saisis dans Dashility (champ texte `RRGGBB`, avec ou sans `#`, PRD §7). Couleur
 | Scénographie de diplôme | `#B9EFED` | noir | 16,6:1 |
 | Jenlain | `#FFC885` | noir | 13,9:1 |
 
-**Surlignage de l'accueil d'une seule couleur** (retour de la cliente du 07/12) : le projet survolé ou focalisé prend la couleur du bandeau, la même pour tous, texte blanc ; la colonne de la page projet garde l'aplat du projet. Vert sapin pour l'instant, choisi sur la planche `docs/06-maquettes/surlignage/` (noir, outremer, bordeaux, vert sapin, violet). Changer de teinte ne touche que `--bandeau` ; revérifier alors `--gris-sur-bandeau` (4,5:1 au moins).
+**Surlignage de l'accueil d'une seule couleur** (retour de la cliente du 07/12) : le projet survolé ou focalisé prend la couleur du bandeau, la même pour tous, texte blanc ; la colonne de la page projet garde l'aplat du projet. Vert sapin pour l'instant, choisi sur la planche `docs/06-maquettes/surlignage/` (noir, outremer, bordeaux, vert sapin, violet). Changer de teinte ne touche que `--bandeau` ; revérifier alors son contraste sur `--fond` (numéros et titre « Langue » du menu, 4,5:1 au moins).
 
 **Aplats opaques** : dans la colonne de la page projet, l'aplat est posé sur le fond du site, jamais sur une image ; c'est la colonne « aplat plein » qui compte, au-dessus de 4,5:1 pour les 17 projets. Le calque à 85 % de la maquette, posé sur l'image, a disparu avec le carrousel.
 
@@ -94,12 +93,13 @@ Chivo est une grotesque au dessin ferme, avec des graisses très lourdes : c'est
 | Intertitre (À propos, mentions) | 700 | 1,5rem | 1,2 |
 | Texte courant | 400 | 1,0625rem (17 px) | 1,55 |
 | Légende, mentions | 400 | 0,875rem | 1,4 |
-| Liens du header | 500 | 1rem | — |
-| Liens du menu plein écran (mobile) | 800 | 3,25rem | 1 |
+| Bouton « Menu » | 700 | 0,875rem | 1 |
+| Liens du menu, en capitales | 800 | 3,25rem (12vw au plus sur un téléphone étroit) | 1,05 |
+| Langues du menu | 700 | 1,5rem | — |
 
 - Échelle de rapport 1,25 autour de 17 px, avec les titres en `clamp()` pour suivre l'écran.
-- **Soulignement** : 2 px d'épaisseur. Sous le lien du header de la page en cours ou survolé (trait qui se déroule de gauche à droite), et sous les liens du texte courant. C'est le seul ornement typographique du site.
-- Texte en casse normale partout (pas de libellés en capitales). Seul le logotype est en capitales, et c'est un dessin, pas du texte.
+- **Soulignement** : 2 px d'épaisseur sous les liens du texte courant ; 4 px sous le lien du menu de la page en cours. C'est le seul ornement typographique du site.
+- Texte en casse normale partout, sauf les liens du menu, en capitales comme dans le StaggeredMenu (09/12/2026). Le logotype est un dessin, pas du texte.
 - Lignes de texte courant limitées à 65 caractères (page projet, À propos).
 - Texte aligné à gauche partout.
 
@@ -111,21 +111,20 @@ Chivo est une grotesque au dessin ferme, avec des graisses très lourdes : c'est
 
 ```
 Ordinateur — accueil
-      ┌───────────────────────────────────────────┐
-      │ MANDOLINA     Projets  À propos  Mentions  FR / EN │  header suspendu, 60 px,
-      └───────────────────────────────────────────┘  coins du bas arrondis
-┌────────────────────────┬────────────────────────────┐
+┌─────────────────────────────────────────────────────┐
+│ MANDOLINA                                   Menu +  │  logo et bouton en noir,
+├────────────────────────┬────────────────────────────┤  sans fond, 60 px
 │▓Lutèce — Logo  Identité▓│                            │
-│ PSWC           Identité │   couverture du projet     │  liste ~2/5, image ~3/5
-│ FR Skates — …  Communic.│   survolé, entière         │  hauteur : écran
-│ …                       │                            │
+│ PSWC           Identité │   couverture du projet     │  liste 34rem au plus
+│ FR Skates — …  Communic.│   survolé, entière         │  (40 %), image : le reste
+│ …                       │                            │  hauteur : écran
 └────────────────────────┴────────────────────────────┘
 
 Mobile — accueil
 ┌───────────────────────┐
-│ MANDOLINA    [≡ Menu] │
+│ MANDOLINA      Menu + │
 ├───────────────────────┤
-│  couverture du projet │  ~46 % de la hauteur
+│  couverture du projet │  62 % de la hauteur
 ├───────────────────────┤
 │▓Lutèce — Logo▓▓▓▓▓▓▓▓▓│  le projet montré est celui
 │ PSWC                  │  qui passe en haut de la liste
@@ -134,25 +133,26 @@ Mobile — accueil
 ```
 
 - **Grille** : marges latérales de 24 px (mobile) à 48 px (ordinateur) pour l'accueil, les pages de texte et les deux colonnes de la page projet.
-- **Coins** : aucun arrondi, sauf les coins du bas du header (28 px) et le bouton « Menu » en pilule. **Ombres** : aucune. **Bordures** : aucune, sauf les soulignements, le contour du bouton « Menu », les deux cases précédent / suivant, le trait au-dessus d'elles et le contour de focus.
+- **Coins** : aucun arrondi, sauf la pastille « agrandir » de la page projet. **Ombres** : aucune. **Bordures** : aucune, sauf les soulignements, les deux cases précédent / suivant, le trait au-dessus d'elles et le contour de focus.
 - **Page projet « Colonne fixe »** (choix de la cliente parmi dix maquettes, 03/12/2026 ; remplace le bandeau et la mosaïque du 17/11/2026) :
   - à gauche, une **colonne à l'aplat du projet** (36 % de la largeur, 340 px au moins), qui **reste en place** pendant que la page défile ; texte noir ou blanc selon `aplat()` ;
   - dans la colonne, de haut en bas : titre « Client — Discipline » en 800, accroche en 700, présentation (intertitres à la taille du texte), et en bas la **fiche** sur deux colonnes : client, discipline, année, livrables (libellés en 400, valeurs en 700, en petit) ;
   - si le texte dépasse la hauteur de l'écran, la colonne défile seule ;
-  - en bas de la colonne, **projet précédent / suivant**, toujours à portée : un bloc collé en bas même quand le texte fait défiler la colonne (retour du 07/12) ; **deux cases encadrées côte à côte** (trait de 1,5 px comme le bouton « Menu », bord du milieu partagé), flèche puis nom du projet visé en 700 (croquis de la cliente, 08/12) ; le bloc est **opaque jusqu'au bord bas**, à l'aplat du projet, sous un **trait de 1,5 px sur toute la largeur de la colonne** : le texte long passe dessous sans se voir, et s'efface dans un fondu de 24 px juste au-dessus du trait au lieu d'être coupé (retour du 08/12) ;
+  - en bas de la colonne, **projet précédent / suivant**, toujours à portée : un bloc collé en bas même quand le texte fait défiler la colonne (retour du 07/12) ; **deux cases encadrées côte à côte** (trait de 1,5 px, bord du milieu partagé), flèche puis nom du projet visé en 700 (croquis de la cliente, 08/12) ; le bloc est **opaque jusqu'au bord bas**, à l'aplat du projet, sous un **trait de 1,5 px sur toute la largeur de la colonne** : le texte long passe dessous sans se voir, et s'efface dans un fondu de 24 px juste au-dessus du trait au lieu d'être coupé (retour du 08/12) ;
   - à droite, les **images en lignes de 1 à 3**, composées par la cliente (case « Même ligne » dans Dashility) : sur une ligne, les images ont la même hauteur et remplissent la largeur, chacune selon son format ; une image seule prend toute la largeur, même en portrait (elle peut dépasser la hauteur de l'écran) ; 48 px entre les images (retour du 07/12) ;
-  - une **pastille « agrandir »** dans le coin bas droit de chaque image (icône sur fond crème, arrondie comme le bouton « Menu ») montre qu'elle s'ouvre en grand ; au survol ou au focus, elle s'ouvre sur « voir en grand » ;
+  - une **pastille « agrandir »** dans le coin bas droit de chaque image (icône sur fond crème, arrondie) montre qu'elle s'ouvre en grand ; au survol ou au focus, elle s'ouvre sur « voir en grand » ;
   - un clic sur une image l'ouvre dans la **visionneuse** : l'image entière sur le fond du site, à 85 % de la place au plus pour garder de l'air autour (toute la largeur sur mobile), « Fermer » en haut à droite, flèches de part et d'autre, compteur « 2 / 6 » en dessous ; un clic à côté de l'image la referme ;
   - pas de fond teinté : la couleur du projet vit dans la colonne ;
   - sur mobile (700 px et moins), la colonne passe au-dessus, en pleine largeur, et les images suivent en dessous, une par ligne ; le bloc précédent / suivant suit la fiche, sans rester fixé à l'écran ni fondu (retour du 08/12) ; dans la visionneuse, les flèches passent en bas, autour du compteur.
 - **Accueil « Index et image »** (choix de la cliente, 03/12/2026) :
   - à gauche, la **liste des projets** : nom en 700, discipline en petit dans une colonne qui commence toujours au même endroit (la colonne des noms fait 18rem) ; le projet survolé ou focalisé est **surligné à la couleur du bandeau**, texte blanc ;
-  - à droite, la **couverture** du projet actif, entière (`object-fit: contain`), dans l'espace laissé par le header ; elle change en fondu ;
-  - sur mobile, la couverture passe au-dessus (environ 46 % de la hauteur), la liste en dessous, sans les disciplines.
-- **Header** (repris de costamask.dev, choix de la cliente, 03/12/2026) : remplace l'île de navigation du 18/11/2026.
-  - **Barre suspendue au bord haut**, à la couleur du bandeau, 60 px de haut, 1240 px de large au plus, centrée, coins du bas arrondis (28 px), **par-dessus le contenu**.
-  - Sur ordinateur : logotype blanc à gauche (lien vers l'accueil), puis à droite Projets, À propos, Mentions légales et FR / EN ; un trait blanc souligne la page en cours.
-  - Sur mobile (767 px et moins) : logotype et bouton « Menu » en pilule ; le menu s'ouvre en **plein écran**, à la couleur du bandeau, liens en très grand (3,25rem, 800), langues en bas.
+  - la liste fait 34rem au plus (40 % de la largeur), juste de quoi tenir les noms et les disciplines ; l'image prend le reste (retour de la cliente du 09/12) ;
+  - à droite, la **couverture** du projet actif, **entière** (`object-fit: contain`) et aussi grande que possible : elle commence juste sous le logo et le bouton « Menu » (60 px), 16 px de marge à droite et en bas ; elle change en fondu. Sans recadrage, une image paysage reste limitée par la largeur ;
+  - sur mobile, la couverture passe au-dessus (62 % de la hauteur), la liste en dessous, sans les disciplines.
+- **Header : StaggeredMenu de Vue Bits** (choix de la cliente, 09/12/2026) : remplace le header de costamask.dev du 03/12/2026.
+  - **Logotype à gauche et bouton « Menu + » à droite, en noir, sans fond ni barre**, posés sur la page, 60 px de haut, **par-dessus le contenu**, sur tous les écrans. Pastilles vertes essayées puis retirées à la demande de la cliente : sur un aplat ou une image foncés, le noir peut manquer de contraste.
+  - Le bouton ouvre le **menu** : deux calques à la couleur du bandeau (le premier à 45 % d'opacité) glissent de la droite l'un après l'autre, puis un **panneau crème** (560 px de large au plus, 42 % de l'écran ; toute la largeur sous 1024 px). Dedans, Projets, À propos et Mentions légales **en capitales** (800, 3,25rem), numérotés 01 à 03 à la couleur du bandeau, le lien de la page en cours souligné ; en pied, « Langue » puis FR / EN (la langue courante en noir et soulignée, l'autre en gris).
+  - Pendant que le menu est ouvert, le bouton devient « Fermer × », au même endroit. Un clic à côté du panneau referme le menu.
   - Le contenu qui commence en haut (accueil, page projet, pages de texte) laisse un dégagement de 84 px (`--degagement`).
 
 ---
@@ -160,7 +160,7 @@ Mobile — accueil
 ## 6. Imagerie et icônes
 
 - **Images** : celles des projets, telles que fournies, entières sur l'accueil comme sur la page projet et dans la visionneuse. Aucun filtre, aucun effet (pas de zoom au survol, pas de noir et blanc). La pastille « agrandir » et le curseur loupe signalent qu'une image de la page projet s'ouvre en grand.
-- **Icônes** : flèches précédent / suivant et « agrandir » (deux flèches vers les coins), dessinées en SVG au trait épais (page projet), et les trois traits du bouton « Menu ». Couleur héritée.
+- **Icônes** : flèches précédent / suivant et « agrandir » (deux flèches vers les coins), dessinées en SVG au trait épais (page projet), et la croix du bouton « Menu » (un « + » qui tourne en « × »). Couleur héritée.
 
 ---
 
@@ -171,15 +171,14 @@ Mobile — accueil
 | Jeton | Valeur | Usage |
 |---|---|---|
 | `--duree-rapide` | 150 ms | Aplat qui quitte un projet, changement de focus, fermeture de la visionneuse |
-| `--duree-standard` | 250 ms | Aplat qui arrive sur un projet, fondu de la couverture, trait sous les liens du header, ouverture de la visionneuse |
-| `--duree-lente` | 500 ms | Ouverture du menu plein écran |
+| `--duree-standard` | 250 ms | Aplat qui arrive sur un projet, fondu de la couverture, ouverture de la visionneuse |
+| `--duree-lente` | 500 ms | (réservé ; le menu suit les durées de Vue Bits, ci-dessous) |
 | `--ease-signature` | `cubic-bezier(0.2, 0, 0, 1)` | 80 % des mouvements : départ net, arrivée douce |
 | `--ease-sortie` | `cubic-bezier(0.3, 0, 1, 1)` | Disparitions (aplat qui quitte un projet) |
-| `--ease-trace` | `cubic-bezier(0.22, 1, 0.36, 1)` | Trait sous les liens du header |
 
 **Ce qui s'anime**
 - **Surlignage de l'index** (le moment mémorable) : la couleur du bandeau balaie la ligne du projet survolé de gauche à droite (250 ms, `--ease-signature`) et le texte passe en blanc ; il quitte le projet plus vite qu'il n'arrive (150 ms, `--ease-sortie`). La couverture change en fondu (250 ms).
-- **Header** : le trait sous un lien se déroule de gauche à droite au survol (250 ms, `--ease-trace`). Le menu plein écran se déroule depuis le haut (500 ms, `--ease-signature`).
+- **Menu** (StaggeredMenu de Vue Bits, animé avec GSAP) : à l'ouverture, les deux calques glissent de la droite à 70 ms d'écart (500 ms, `power4.out`), puis le panneau (650 ms) ; les liens montent un à un depuis le bas de leur ligne en se redressant (1 s, 100 ms d'écart), suivis des numéros et des langues en fondu. Le « + » tourne en « × » et le texte du bouton défile de « Menu » à « Fermer » (deux allers-retours). À la fermeture, tout ressort vers la droite en 320 ms (`power3.in`). Seule exception à « posée » : ce menu est un choix de la cliente.
 - **Visionneuse** : elle apparaît en fondu (250 ms, `--ease-signature`) pendant que l'image grandit à peine, de 97 à 100 % ; elle disparaît en fondu plus court (150 ms, `--ease-sortie`). Le passage d'une image à l'autre est immédiat.
 - **Pastille « agrandir »** : au survol ou au focus, le texte « voir en grand » se déroule à côté de l'icône (250 ms, `--ease-signature`) et se replie plus vite (150 ms, `--ease-sortie`).
 
@@ -189,7 +188,7 @@ Mobile — accueil
 
 **`prefers-reduced-motion: reduce`**
 - Le surlignage de l'index apparaît d'un coup, sans balayage ; la couverture change en fondu court (150 ms).
-- Le menu plein écran apparaît d'un coup, sans se dérouler.
+- Le menu apparaît et disparaît d'un coup : ni calques qui glissent, ni liens qui montent.
 - La visionneuse apparaît en fondu court (150 ms), l'image ne grandit pas.
 - La pastille se déroule en 150 ms.
 
