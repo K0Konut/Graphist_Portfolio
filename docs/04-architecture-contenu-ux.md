@@ -1,6 +1,6 @@
 # Architecture de contenu & UX — Mandolina, graphiste
 
-Version 0.10 — 08/12/2026 — **statut : à valider** (v0.10 : précédent / suivant sous la fiche sur mobile, le texte long passe sous le bloc ; v0.9 : précédent / suivant en deux cases, flèche et nom ; v0.8 : visionneuse, pastille « agrandir » et fermeture au clic à côté ; v0.7 : surlignage de l'index à la couleur du bandeau ; v0.6 : retours de la cliente du 07/12 : galerie en lignes de 1 à 3 images (case « Même ligne »), précédent / suivant toujours à portée, visionneuse ; v0.5 : page projet « Colonne fixe » et champs accroche, année, livrables ; v0.4 : accueil « Index et image » et header de costamask.dev, choisis par la cliente ; v0.3 : île de navigation ; v0.2 : page projet d'après la maquette de la cliente : bandeau, présentation sur deux colonnes, galerie en mosaïque)
+Version 0.11 — 09/12/2026 — **statut : à valider** (v0.11 : menu StaggeredMenu sur tous les écrans, couverture de l'accueil plus grande ; v0.10 : précédent / suivant sous la fiche sur mobile, le texte long passe sous le bloc ; v0.9 : précédent / suivant en deux cases, flèche et nom ; v0.8 : visionneuse, pastille « agrandir » et fermeture au clic à côté ; v0.7 : surlignage de l'index à la couleur du bandeau ; v0.6 : retours de la cliente du 07/12 : galerie en lignes de 1 à 3 images (case « Même ligne »), précédent / suivant toujours à portée, visionneuse ; v0.5 : page projet « Colonne fixe » et champs accroche, année, livrables ; v0.4 : accueil « Index et image » et header de costamask.dev, choisis par la cliente ; v0.3 : île de navigation ; v0.2 : page projet d'après la maquette de la cliente : bandeau, présentation sur deux colonnes, galerie en mosaïque)
 
 S'appuie sur le PRD v0.4 (pages, index des projets, bilingue, Dashility), le territoire de marque v0.1 (ton : « je » + vouvoiement) et la DA v0.7 (« Aplats » : aplat coloré par projet dans sa page, bandeau et surlignage vert sapin, motion posée). Aucune décision visuelle ici : les wireframes ne montrent que la structure.
 
@@ -62,7 +62,7 @@ flowchart LR
 ### P2 — Client freelance : juger, puis contacter
 
 1. Parcourt deux ou trois projets comme P1.
-2. Clique **À propos** dans le header (sur mobile, après avoir ouvert le menu).
+2. Ouvre le menu (« Menu + ») et clique **À propos**.
 3. Lit la présentation, puis clique sur l'adresse mail (ouvre sa messagerie) ou télécharge le book PDF dans sa langue.
 
 ### P3 — Mandolina : publier un projet
@@ -77,7 +77,7 @@ flowchart LR
 
 ### Header (toutes les pages)
 
-Barre suspendue au bord haut de l'écran, à la couleur du bandeau, par-dessus le contenu (DA §5). Un lien d'évitement « Aller au contenu » le précède (visible au focus).
+Logotype et bouton « Menu » posés sur la page, par-dessus le contenu, sans barre (StaggeredMenu de Vue Bits, DA §5). Un lien d'évitement « Aller au contenu » les précède (visible au focus).
 
 | Ordre | Élément | Rôle |
 |---|---|---|
@@ -87,7 +87,7 @@ Barre suspendue au bord haut de l'écran, à la couleur du bandeau, par-dessus l
 | 4 | Mentions légales | Page Mentions légales |
 | 5 | FR / EN | Même page dans l'autre langue ; la langue courante est indiquée (`aria-current`) |
 
-Sur mobile (767 px et moins), les éléments 2 à 5 passent dans un **menu plein écran** ouvert par le bouton « Menu » (`aria-expanded`). C'est une fenêtre modale : le focus y reste, va sur « Fermer » à l'ouverture, et revient au bouton à la fermeture (« Fermer », `Échap`, un lien du menu, ou un changement de page).
+Sur tous les écrans, les éléments 2 à 5 sont dans le **menu**, ouvert par le bouton « Menu » (`aria-expanded`) : un panneau à droite sur ordinateur, toute la largeur sous 1024 px. Les liens 2 à 4 forment un repère de navigation (« Menu principal »), numérotés 01 à 03 ; FR / EN sont en pied de panneau, sous « Langue ». C'est une fenêtre modale : le focus y reste, va sur « Fermer » à l'ouverture, et revient au bouton à la fermeture (« Fermer », `Échap`, un lien du menu, un clic à côté du panneau, ou un changement de page).
 
 ### Accueil
 
@@ -177,34 +177,34 @@ Types créés par le développeur dans l'espace de Mandolina. « Trad. » : sais
 
 ```
 ACCUEIL — ordinateur (header par-dessus)          ACCUEIL — mobile
-  ╭[LOGOTYPE]  Projets  À propos  …  FR/EN╮        ╭[LOGO]   [≡ Menu]╮
-┌──────────────────────┬─────────────────────┐    ├──────────────────────┤
-│▓Nom 1     Discipline▓│                     │    │  couverture du       │
-│ Nom 2     Discipline │  couverture du      │    │  projet actif        │
-│ Nom 3     Discipline │  projet actif       │    ├──────────────────────┤
-│ …                    │                     │    │▓Nom 1▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓│
-└──────────────────────┴─────────────────────┘    │ Nom 2                │
-                                                  └──────────────────────┘
+ LOGOTYPE                             Menu +       LOGO        Menu +
+┌──────────────────┬─────────────────────────┐    ┌────────────────────┐
+│▓Nom 1 Discipline▓│                         │    │  couverture du     │
+│ Nom 2 Discipline │  couverture du projet   │    │  projet actif (62%)│
+│ Nom 3 Discipline │  actif, entière         │    ├────────────────────┤
+│ …                │                         │    │▓Nom 1▓▓▓▓▓▓▓▓▓▓▓▓▓▓│
+└──────────────────┴─────────────────────────┘    │ Nom 2              │
+                                                  └────────────────────┘
 
-MENU OUVERT (mobile)                              PROJET (ordinateur)
-┌────────────────────────────────────────────┐    ┌────────┬─────────────┐
-│ [LOGOTYPE]                       [Fermer]  │    │▓Client▓│ ┌─────────┐ │  colonne à l'aplat,
-│                                            │    │▓— Dis-▓│ │ image 1 │ │  fixe ; les images
-│  Projets                                   │    │▓cipline│ └─────────┘ │  défilent à droite,
-│  À propos                                  │    │▓Accro-▓│ ┌───┐ ┌───┐ │  en lignes de 1 à 3
-│  Mentions légales                          │    │▓che   ▓│ │ 2 │ │ 3 │ │  (« Même ligne »)
-│                                            │    │▓Texte…▓│ └───┘ └───┘ │
-│  FR / EN                                   │    │▓Client▓│ ┌─┐ ┌─┐ ┌─┐ │  précédent / suivant
-│                                            │    │[‹ ][ ›]│ │4│ │5│ │6│ │  deux cases en bas
-└────────────────────────────────────────────┘    │[Nm][Nm]│ └─┘ └─┘ └─┘ │  de la colonne
+MENU OUVERT (ordinateur)                          PROJET (ordinateur)
+┌─────────────────────┬─┬────────────────────┐    ┌────────┬─────────────┐
+│ LOGOTYPE            │▒│          Fermer ×  │    │▓Client▓│ ┌─────────┐ │  colonne à l'aplat,
+│                     │▒│                    │    │▓— Dis-▓│ │ image 1 │ │  fixe ; les images
+│  (page visible)     │▒│ PROJETS        01  │    │▓cipline│ └─────────┘ │  défilent à droite,
+│                     │▒│ À PROPOS       02  │    │▓Accro-▓│ ┌───┐ ┌───┐ │  en lignes de 1 à 3
+│                     │▒│ MENTIONS       03  │    │▓che   ▓│ │ 2 │ │ 3 │ │  (« Même ligne »)
+│                     │▒│ LÉGALES            │    │▓Texte…▓│ └───┘ └───┘ │
+│                     │▒│                    │    │▓Client▓│ ┌─┐ ┌─┐ ┌─┐ │  précédent / suivant
+│                     │▒│ Langue  FR  EN     │    │[‹ ][ ›]│ │4│ │5│ │6│ │  deux cases en bas
+└─────────────────────┴─┴────────────────────┘    │[Nm][Nm]│ └─┘ └─┘ └─┘ │  de la colonne
                                                   └────────┴─────────────┘
 À PROPOS
 ┌────────────────────────────────────────────┐
-│ [LOGOTYPE]  Projets  À propos  …  FR / EN  │
+│ LOGOTYPE                           Menu +  │
 │                                            │
 │ À propos (h1)                              │    INTROUVABLE
 │ Je suis Mandolina, graphiste.              │    ┌──────────────────────┐
-│ Présentation…                              │    │ [LOGOTYPE]  [≡ Menu] │
+│ Présentation…                              │    │ LOGOTYPE      Menu + │
 │                                            │    │ Cette page n'existe  │
 │ Pour un projet, écrivez-moi :              │    │ pas.                 │
 │ adresse@mail                               │    │ Retour aux projets   │

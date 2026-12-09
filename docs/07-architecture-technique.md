@@ -20,7 +20,7 @@ S'appuie sur le PRD v0.3 (bilingue, Dashility, partage, WCAG AA, Lighthouse ≥ 
 | Mesure d'audience | `@dashility/client` | Sans cookies, déjà en place sur Portfolio |
 | Qualité | ESLint + Prettier, Vitest (en place), **Playwright** + axe | Stack par défaut ; parcours critiques et accessibilité vérifiés en CI |
 
-Nouvelles dépendances : `vue-router`, `vite-ssg`, `@dashility/client` ; en développement : `eslint` (+ config Vue/TS), `prettier`, `@playwright/test`, `@axe-core/playwright`.
+Nouvelles dépendances : `vue-router`, `vite-ssg`, `@dashility/client`, puis `gsap` (animation du menu StaggeredMenu de Vue Bits, 09/12/2026) ; en développement : `eslint` (+ config Vue/TS), `prettier`, `@playwright/test`, `@axe-core/playwright`.
 
 ---
 

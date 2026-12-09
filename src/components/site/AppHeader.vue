@@ -1,9 +1,10 @@
 <script setup lang="ts">
-// Header repris de costamask.dev, choisi par la cliente sur les maquettes (docs/06-maquettes/carrousels/commun.css) :
-// barre suspendue au bord haut, à la couleur du bandeau, coins du bas arrondis. Sur ordinateur, liens et langues sont visibles ;
-// sur mobile, « Menu » ouvre un menu plein écran. <dialog> modal : le navigateur piège le focus, ferme avec Échap
-// et rend le focus au bouton.
-import { ref, watch } from 'vue'
+// StaggeredMenu de Vue Bits (vue-bits.dev), choix de la cliente du 09/12 : logo et bouton « Menu » posés sur la page ;
+// le bouton ouvre, sur tous les écrans, un panneau qui glisse de la droite derrière deux calques décalés, puis les
+// liens montent un à un. Adapté : <dialog> modal (le navigateur piège le focus, ferme avec Échap et rend le focus
+// au bouton), langues en pied de panneau, couleurs du site, mouvement réduit.
+import { gsap } from 'gsap'
+import { nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import SiteLogo from './SiteLogo.vue'
 
 export interface LienMenu {
@@ -16,7 +17,7 @@ export interface Langue extends LienMenu {
   courante: boolean
 }
 
-defineProps<{
+const props = defineProps<{
   accueilHref: string
   logoLabel: string
   liens: LienMenu[]
@@ -30,87 +31,178 @@ defineProps<{
 
 const ouvert = defineModel<boolean>('ouvert', { default: false })
 const menu = ref<HTMLDialogElement>()
-watch(ouvert, (o) => (o ? menu.value?.showModal() : menu.value?.close()))
+// Textes qui défilent dans le bouton du menu ouvert : deux allers-retours, comme Vue Bits
+const lignes = ref<string[]>([])
+let anim: gsap.core.Timeline | undefined
 
-// Un lien du menu le referme, même celui de la page en cours (l'adresse ne change pas)
-const clicMenu = (e: MouseEvent) => (e.target as Element).closest('a') && (ouvert.value = false)
+// Mouvement réduit : le menu apparaît et disparaît d'un coup (DA §7)
+const finir = (tl: gsap.core.Timeline) =>
+  matchMedia('(prefers-reduced-motion: reduce)').matches && tl.progress(1)
+
+async function ouvrir() {
+  const d = menu.value
+  if (!d) return
+  lignes.value = [props.ouvrirLabel, props.fermerLabel, props.ouvrirLabel, props.fermerLabel]
+  if (!d.open) d.showModal()
+  await nextTick()
+  anim?.kill() // après l'attente : une ouverture et une fermeture rapprochées ne se chevauchent pas
+  const q = gsap.utils.selector(d)
+  const calques = q('.calque')
+  const panneau = calques.length * 0.07 + 0.01 // le panneau suit le dernier calque
+  const tl = (anim = gsap.timeline())
+  calques.forEach((c, i) =>
+    tl.fromTo(c, { xPercent: 100 }, { xPercent: 0, duration: 0.5, ease: 'power4.out' }, i * 0.07),
+  )
+  tl.fromTo(
+    q('.panneau'),
+    { xPercent: 100 },
+    { xPercent: 0, duration: 0.65, ease: 'power4.out' },
+    panneau,
+  )
+    .fromTo(
+      q('.lien-texte'),
+      { yPercent: 140, rotate: 10 },
+      { yPercent: 0, rotate: 0, duration: 1, ease: 'power4.out', stagger: 0.1 },
+      panneau + 0.1,
+    )
+    .fromTo(
+      q('.numero'),
+      { opacity: 0 },
+      { opacity: 1, duration: 0.6, ease: 'power2.out', stagger: 0.08 },
+      panneau + 0.2,
+    )
+    .fromTo(
+      q('.pied > *'),
+      { y: 25, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.55, ease: 'power3.out', stagger: 0.08 },
+      panneau + 0.26,
+    )
+    .fromTo(q('.croix-h'), { rotate: 0 }, { rotate: 45, duration: 0.5, ease: 'power4.out' }, 0)
+    .fromTo(q('.croix-v'), { rotate: 90 }, { rotate: -45, duration: 0.5, ease: 'power4.out' }, 0)
+    .fromTo(q('.texte'), { yPercent: 0 }, { yPercent: -75, duration: 0.78, ease: 'power4.out' }, 0)
+  finir(tl)
+}
+
+async function fermer() {
+  const d = menu.value
+  if (!d?.open) return
+  lignes.value = [props.fermerLabel, props.ouvrirLabel, props.fermerLabel, props.ouvrirLabel]
+  await nextTick()
+  anim?.kill()
+  const q = gsap.utils.selector(d)
+  // Le <dialog> se ferme une fois tout sorti : le bouton du header, identique, reprend sa place
+  const tl = (anim = gsap.timeline({ onComplete: () => d.close() }))
+  tl.to(
+    [...q('.calque'), ...q('.panneau')],
+    { xPercent: 100, duration: 0.32, ease: 'power3.in' },
+    0,
+  )
+    .fromTo(q('.croix-h'), { rotate: 45 }, { rotate: 0, duration: 0.32, ease: 'power3.inOut' }, 0)
+    .fromTo(q('.croix-v'), { rotate: -45 }, { rotate: 90, duration: 0.32, ease: 'power3.inOut' }, 0)
+    .fromTo(
+      q('.texte'),
+      { yPercent: 0 },
+      { yPercent: -75, duration: 0.32, ease: 'power3.inOut' },
+      0,
+    )
+  finir(tl)
+}
+
+watch(ouvert, (o) => (o ? ouvrir() : fermer()))
+onBeforeUnmount(() => anim?.kill())
+
+// Un lien referme le menu, même celui de la page en cours (l'adresse ne change pas), comme un clic à côté du panneau
+const clic = (e: MouseEvent) => {
+  const cible = e.target as Element
+  if (cible === menu.value || cible.closest('a')) ouvert.value = false
+}
 </script>
 
 <template>
   <a class="evitement" href="#contenu">{{ evitementLabel }}</a>
   <header class="entete">
-    <div class="barre">
-      <a class="nom" :href="accueilHref"><SiteLogo :label="logoLabel" /></a>
-      <nav class="nav" :aria-label="menuLabel">
-        <a
-          v-for="lien in liens"
-          :key="lien.href"
-          :href="lien.href"
-          :aria-current="lien.courant ? 'page' : undefined"
+    <a class="cible nom" :href="accueilHref"><SiteLogo :label="logoLabel" /></a>
+    <button
+      class="cible bouton"
+      type="button"
+      :aria-label="ouvrirLabel"
+      aria-haspopup="dialog"
+      :aria-expanded="ouvert"
+      aria-controls="menu-principal"
+      @click="ouvert = true"
+    >
+      <!-- Les deux textes empilés : le bouton a la même largeur que celui du menu ouvert -->
+      <span class="defile" aria-hidden="true">
+        <span class="texte"
+          ><span>{{ ouvrirLabel }}</span
+          ><span>{{ fermerLabel }}</span></span
         >
-          <span class="trace">{{ lien.label }}</span>
-        </a>
+      </span>
+      <span class="croix" aria-hidden="true"><span class="croix-h" /><span class="croix-v" /></span>
+    </button>
+  </header>
+
+  <dialog
+    id="menu-principal"
+    ref="menu"
+    class="menu"
+    :aria-label="menuLabel"
+    @cancel.prevent="ouvert = false"
+    @close="ouvert = false"
+    @click="clic"
+  >
+    <div class="calques" aria-hidden="true">
+      <div class="calque" />
+      <div class="calque" />
+    </div>
+    <div class="panneau">
+      <nav :aria-label="menuLabel">
+        <ul class="liens">
+          <li v-for="(lien, i) in liens" :key="i">
+            <a class="lien" :href="lien.href" :aria-current="lien.courant ? 'page' : undefined">
+              <span class="lien-texte">{{ lien.label }}</span>
+              <span class="numero" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }}</span>
+            </a>
+          </li>
+        </ul>
       </nav>
-      <ul class="langues" :aria-label="languesLabel">
-        <li v-for="langue in langues" :key="langue.code">
-          <a
-            :href="langue.href"
-            :hreflang="langue.code"
-            :lang="langue.code"
-            :aria-current="langue.courante ? 'page' : undefined"
-          >
-            <span class="trace">{{ langue.label }}</span>
-          </a>
-        </li>
-      </ul>
+      <div class="pied">
+        <p id="titre-langues">{{ languesLabel }}</p>
+        <ul class="langues" aria-labelledby="titre-langues">
+          <li v-for="langue in langues" :key="langue.code">
+            <a
+              :href="langue.href"
+              :hreflang="langue.code"
+              :lang="langue.code"
+              :aria-current="langue.courante ? 'page' : undefined"
+            >
+              {{ langue.label }}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!-- Même rangée que le header, au-dessus du panneau : le bouton se change en « Fermer × » sur place -->
+    <div class="entete">
+      <a class="cible nom" :href="accueilHref"><SiteLogo :label="logoLabel" /></a>
       <button
-        class="bouton-menu"
+        class="cible bouton"
         type="button"
-        aria-haspopup="dialog"
-        :aria-expanded="ouvert"
-        aria-controls="menu-principal"
-        @click="ouvert = true"
+        autofocus
+        :aria-label="fermerLabel"
+        @click="ouvert = false"
       >
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
-        {{ ouvrirLabel }}
+        <span class="defile" aria-hidden="true">
+          <span class="texte"
+            ><span v-for="(ligne, i) in lignes" :key="i">{{ ligne }}</span></span
+          >
+        </span>
+        <span class="croix" aria-hidden="true"
+          ><span class="croix-h" /><span class="croix-v"
+        /></span>
       </button>
     </div>
-
-    <dialog
-      id="menu-principal"
-      ref="menu"
-      class="menu"
-      :aria-label="menuLabel"
-      @close="ouvert = false"
-      @click="clicMenu"
-    >
-      <div class="haut">
-        <a class="nom" :href="accueilHref"><SiteLogo :label="logoLabel" /></a>
-        <button class="bouton-menu" type="button" autofocus @click="ouvert = false">
-          {{ fermerLabel }}
-        </button>
-      </div>
-      <ul class="liens">
-        <li v-for="lien in liens" :key="lien.href">
-          <a :href="lien.href" :aria-current="lien.courant ? 'page' : undefined">{{
-            lien.label
-          }}</a>
-        </li>
-      </ul>
-      <ul class="langues" :aria-label="languesLabel">
-        <li v-for="langue in langues" :key="langue.code">
-          <a
-            :href="langue.href"
-            :hreflang="langue.code"
-            :lang="langue.code"
-            :aria-current="langue.courante ? 'page' : undefined"
-          >
-            {{ langue.label }}
-          </a>
-        </li>
-      </ul>
-    </dialog>
-  </header>
+  </dialog>
 </template>
 
 <style scoped>
@@ -129,240 +221,239 @@ const clicMenu = (e: MouseEvent) => (e.target as Element).closest('a') && (ouver
   transform: none;
 }
 
+/* Rangée posée sur la page, sans barre : seules les cibles captent les clics */
 .entete {
   position: fixed;
   z-index: 20;
   top: 0;
   left: 0;
   right: 0;
-  padding-inline: var(--gouttiere);
-  pointer-events: none; /* seule la barre capte les clics : les bords de la page restent utilisables */
-}
-
-.barre {
-  pointer-events: auto;
-  max-width: var(--entete-largeur);
   min-height: var(--entete-hauteur);
-  margin: 0 auto;
   padding: var(--espace-2) var(--gouttiere);
   display: flex;
   align-items: center;
-  gap: var(--espace-3);
-  border-radius: 0 0 var(--entete-rayon) var(--entete-rayon);
-  background: var(--bandeau);
-  color: var(--blanc);
+  justify-content: space-between;
+  pointer-events: none;
 }
 
-/* Contour de focus en blanc sur le bandeau */
-.entete :focus-visible {
-  outline-color: var(--blanc);
+/* Logo et bouton en noir, posés sur la page sans fond, comme la démo de Vue Bits (retour de la cliente du 09/12) */
+.cible {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-2);
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--noir);
+}
+
+.cible:focus-visible {
+  outline-color: var(--noir);
+  outline-offset: 2px;
 }
 
 .nom {
   --hauteur-logo: var(--entete-logo);
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: inherit;
 }
 
-.nav {
-  display: flex;
-  align-items: center;
-  gap: var(--espace-4);
-  margin-left: auto;
-}
-
-.nav a,
-.barre .langues a {
-  min-width: 44px;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: inherit;
-  font-weight: 500;
-  text-decoration: none;
-}
-
-/* Trait sous le lien survolé ou de la page en cours */
-.trace {
-  position: relative;
-}
-
-.trace::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: calc(-1 * var(--espace-1));
-  height: var(--soulignement);
-  background: var(--blanc);
-  transform: scaleX(0);
-  transform-origin: 0;
-  transition: transform var(--duree-standard) var(--ease-trace);
-}
-
-:hover > .trace::after,
-[aria-current] > .trace::after {
-  transform: scaleX(1);
-}
-
-.langues {
-  display: flex;
-  align-items: center;
-  list-style: none;
-  padding: 0;
-}
-
-/* « / » entre les langues */
-.barre .langues li + li::before {
-  content: '/';
-  color: var(--gris-sur-bandeau);
-}
-
-.barre .langues li {
-  display: flex;
-  align-items: center;
-}
-
-.bouton-menu {
-  display: none;
-  margin-left: auto;
-  align-items: center;
-  gap: var(--espace-2);
-  min-height: 44px;
-  padding: 0 var(--espace-3);
-  border: 1.5px solid currentColor;
-  border-radius: 999px;
+.bouton {
   font-size: var(--taille-legende);
   font-weight: var(--graisse-intertitre);
   line-height: 1;
-  transition:
-    background-color var(--duree-standard) var(--ease-signature),
-    color var(--duree-standard) var(--ease-signature);
 }
 
-.bouton-menu:hover {
-  background: var(--blanc);
-  color: var(--bandeau);
+/* Fenêtre d'une ligne sur la pile de textes, que l'animation fait défiler */
+.defile {
+  height: 1em;
+  overflow: hidden;
+  white-space: nowrap;
 }
 
-.bouton-menu svg {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.5;
-  stroke-linecap: round;
+.texte {
+  display: flex;
+  flex-direction: column;
 }
 
-@media (width <= 767px) {
-  .nav,
-  .barre .langues {
-    display: none;
-  }
-
-  .barre .bouton-menu {
-    display: inline-flex;
-  }
+.texte > span {
+  height: 1em;
 }
 
-/* ---------- Menu plein écran (mobile) ---------- */
+/* « + » qui tourne en « × » */
+.croix {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+
+.croix > span {
+  position: absolute;
+  left: 0;
+  top: calc(50% - 1px);
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.croix-v {
+  transform: rotate(90deg);
+}
+
+/* ---------- Menu ouvert ---------- */
 
 .menu {
-  pointer-events: auto; /* le header laisse passer les clics, pas le menu */
   width: 100%;
   max-width: none;
   height: 100%;
   max-height: none;
+  margin: 0;
+  padding: 0;
   border: 0;
-  padding: var(--espace-2) var(--gouttiere) var(--espace-5);
-  background: var(--bandeau);
-  color: var(--blanc);
-}
-
-.menu[open] {
-  display: flex;
-  flex-direction: column;
-  gap: var(--espace-5);
+  background: transparent;
+  overflow: hidden;
 }
 
 .menu::backdrop {
   background: transparent;
 }
 
-.menu :focus-visible {
-  outline-color: var(--blanc);
+.calques,
+.panneau {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: clamp(320px, 42vw, 560px);
 }
 
-.haut {
-  min-height: var(--entete-hauteur);
+.calques {
+  pointer-events: none;
+}
+
+.calque {
+  position: absolute;
+  inset: 0;
+  background: var(--bandeau);
+}
+
+.calque:first-child {
+  opacity: 0.45;
+}
+
+.panneau {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-inline: var(--gouttiere);
-}
-
-.haut .bouton-menu {
-  display: inline-flex;
+  flex-direction: column;
+  gap: var(--espace-5);
+  padding: calc(var(--degagement) + var(--espace-4)) var(--gouttiere) var(--espace-5);
+  overflow-y: auto;
+  background: var(--fond);
+  color: var(--noir);
 }
 
 .liens {
   list-style: none;
-  padding: 0 var(--gouttiere);
+  padding: 0;
   display: grid;
-  gap: var(--espace-1);
+  gap: var(--espace-2);
 }
 
-.liens a {
-  display: inline-flex;
-  min-height: 44px;
+/* La ligne cache le texte qui monte */
+.liens li {
+  overflow: hidden;
+  line-height: var(--interligne-serre);
+}
+
+.lien {
+  position: relative;
+  display: inline-block;
+  padding-right: 1.6em;
   font-size: var(--taille-lien-menu);
   font-weight: var(--graisse-titre);
-  line-height: 1;
   letter-spacing: -0.02em;
+  text-transform: uppercase;
   color: inherit;
   text-decoration: none;
+  transition: color var(--duree-rapide) var(--ease-signature);
 }
 
-.liens a[aria-current] {
+.lien-texte {
+  display: inline-block;
+  transform-origin: 50% 100%;
+}
+
+.lien:focus-visible {
+  outline-offset: calc(
+    -1 * var(--contour-focus)
+  ); /* à l'intérieur : la ligne coupe ce qui dépasse */
+}
+
+.lien:hover {
+  color: var(--bandeau);
+}
+
+.lien[aria-current] .lien-texte {
   text-decoration: underline;
   text-decoration-thickness: 4px;
   text-underline-offset: 0.12em;
 }
 
-.menu .langues {
-  margin-top: auto;
-  padding-inline: var(--gouttiere);
-  gap: var(--espace-4);
-  font-weight: var(--graisse-intertitre);
+.numero {
+  position: absolute;
+  top: 0.2em;
+  right: 0;
+  font-size: var(--taille-legende);
+  font-weight: var(--graisse-texte);
+  letter-spacing: 0;
+  color: var(--bandeau);
 }
 
-.menu .langues a {
+.pied {
+  margin-top: auto;
+  display: grid;
+  gap: var(--espace-2);
+}
+
+.pied p {
+  font-size: var(--taille-legende);
+  font-weight: var(--graisse-intertitre);
+  color: var(--bandeau);
+}
+
+.langues {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: var(--espace-4);
+}
+
+.langues a {
   display: inline-flex;
+  align-items: center;
   min-width: 44px;
   min-height: 44px;
-  align-items: center;
-  color: var(--gris-sur-bandeau);
+  font-size: var(--taille-intertitre);
+  font-weight: var(--graisse-intertitre);
+  color: var(--gris);
   text-decoration: none;
 }
 
-.menu .langues a[aria-current] {
-  color: var(--blanc);
+.langues a:hover,
+.langues a[aria-current] {
+  color: var(--noir);
+}
+
+.langues a[aria-current] {
   text-decoration: underline;
 }
 
-/* Le menu se déroule depuis le header ; en mouvement réduit, il apparaît d'un coup */
-@media (prefers-reduced-motion: no-preference) {
-  .menu[open] {
-    animation: menu-entre var(--duree-lente) var(--ease-signature);
-  }
-}
-
-@keyframes menu-entre {
-  from {
-    clip-path: inset(0 0 100% 0 round 0 0 var(--entete-rayon) var(--entete-rayon));
+/* Tablette et mobile : le panneau prend toute la largeur, comme Vue Bits */
+@media (width <= 1024px) {
+  .calques,
+  .panneau {
+    width: 100%;
   }
 }
 </style>
