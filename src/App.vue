@@ -5,12 +5,12 @@ import { useRoute } from 'vue-router'
 import SiteLayout from './components/site/SiteLayout.vue'
 import { useSeo } from './composables/useSeo'
 import { textes } from './content/textes'
-import { chemin, LANGUE_PAR_DEFAUT, LANGUES } from './router/pages'
+import { chemin, LANGUE_PAR_DEFAUT } from './router/pages'
 
 const route = useRoute()
 const langue = computed(() => route.meta.langue ?? LANGUE_PAR_DEFAUT)
 const t = computed(() => textes[langue.value])
-const { dans } = useSeo()
+useSeo()
 </script>
 
 <template>
@@ -29,24 +29,12 @@ const { dans } = useSeo()
         label: t.aPropos,
         courant: route.meta.page === 'aPropos',
       },
-      {
-        href: chemin('mentions', langue),
-        label: t.mentions,
-        courant: route.meta.page === 'mentions',
-      },
     ]"
-    :langues="
-      LANGUES.map((l) => ({
-        // Même page dans l'autre langue ; une page qui n'y existe pas mène à son accueil (UX §1)
-        href:
-          route.meta.page === 'introuvable'
-            ? chemin('accueil', l)
-            : (dans(l) ?? chemin('accueil', l)),
-        label: l.toUpperCase(),
-        code: l,
-        courante: l === langue,
-      }))
-    "
+    :pied="{
+      href: chemin('mentions', langue),
+      label: t.mentions,
+      courant: route.meta.page === 'mentions',
+    }"
   >
     <!-- Clé par adresse : une page projet se recrée d'un projet à l'autre -->
     <RouterView :key="route.path" />
