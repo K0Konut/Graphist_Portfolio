@@ -89,7 +89,8 @@ function defiler() {
 <style scoped>
 .index {
   display: grid;
-  grid-template-columns: minmax(320px, 2fr) 3fr;
+  /* Liste juste assez large pour les noms et les disciplines : l'image prend le reste (retour de la cliente du 09/12) */
+  grid-template-columns: minmax(320px, min(40%, 34rem)) 1fr;
   height: 100%;
 }
 
@@ -144,10 +145,10 @@ function defiler() {
   overflow: hidden;
 }
 
-/* La couverture entière, sans recadrage, dans l'espace laissé par le header */
+/* La couverture entière, sans recadrage, aussi grande que possible : juste sous les pastilles du header */
 .couverture {
   position: absolute;
-  inset: var(--degagement) var(--marge) var(--marge);
+  inset: var(--entete-hauteur) var(--espace-3) var(--espace-3) 0;
   opacity: 0;
   transition: opacity var(--duree-standard) var(--ease-signature);
 }
@@ -171,7 +172,7 @@ function defiler() {
 @media (width <= 800px) {
   .index {
     grid-template-columns: 1fr;
-    grid-template-rows: 46svh 1fr;
+    grid-template-rows: 62svh 1fr;
   }
 
   .cadre {
@@ -179,7 +180,7 @@ function defiler() {
   }
 
   .couverture {
-    inset: var(--degagement) var(--marge) 0;
+    inset: var(--entete-hauteur) var(--espace-3) 0;
   }
 
   .liste {
