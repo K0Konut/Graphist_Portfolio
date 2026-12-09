@@ -93,9 +93,9 @@ test('le lien d’évitement mène au contenu', async ({ page }) => {
   await expect(page.locator('#contenu :focus')).toHaveCount(1)
 })
 
-test('une adresse inconnue affiche la page introuvable de sa langue', async ({ page }) => {
-  await page.goto('/en/nothing/here')
-  await expect(page.locator('h1')).toHaveText("This page doesn't exist.")
+test('une adresse inconnue affiche la page introuvable', async ({ page }) => {
+  await page.goto('/fr/rien/ici')
+  await expect(page.locator('h1')).toHaveText("Cette page n'existe pas.")
   await page.goto('/fr/projets/inconnu')
   await expect(page.locator('h1')).toHaveText("Cette page n'existe pas.")
 })

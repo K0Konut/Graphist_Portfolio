@@ -1,14 +1,13 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-// WCAG 2.2 AA (PRD §7) sur chaque page, dans les deux langues, sur ordinateur et sur mobile
+// WCAG 2.2 AA (PRD §7) sur chaque page, sur ordinateur et sur mobile
 const pages = [
   '/fr',
-  '/en',
   '/fr/projets/jenlain',
-  '/en/projects/luminous-fichiers-techniques',
+  '/fr/projets/luminous-fichiers-techniques',
   '/fr/a-propos',
-  '/en/legal-notice',
+  '/fr/mentions-legales',
   '/fr/404',
 ]
 

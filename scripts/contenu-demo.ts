@@ -1,25 +1,8 @@
-/* Contenu de démonstration (architecture technique §4) : écrit content/<langue>/*.json au format de l'API de Dashility,
+/* Contenu de démonstration (architecture technique §4) : écrit content/fr/*.json au format de l'API de Dashility,
    comme `npm run contenu`, sans clé. Vrais noms, disciplines, clients et couleurs des 17 projets (fiche de la cliente) ;
    images et textes PROVISOIRES. Sert à la CI et au développement ; jamais à la mise en ligne (check-content le refuse). */
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { projets as fiche } from '../src/pages/design-system/projets.ts'
-
-type Langue = 'fr' | 'en'
-
-const disciplinesEn: Record<string, string> = {
-  'Identité visuelle': 'Visual identity',
-  'Identité visuelle et événementiel': 'Visual identity and events',
-  Communication: 'Communication',
-  Édition: 'Publishing',
-  Textile: 'Textile',
-  Packaging: 'Packaging',
-  Illustrations: 'Illustrations',
-  'Fichiers techniques': 'Technical files',
-  'Identité visuelle et communication': 'Visual identity and communication',
-  'Édition et événementiel': 'Publishing and events',
-  Scénographie: 'Scenography',
-  'Identité visuelle et packaging': 'Visual identity and packaging',
-}
 
 const slug = (texte: string) =>
   texte
@@ -30,8 +13,8 @@ const slug = (texte: string) =>
     .replace(/^-|-$/g, '')
 
 // Image neutre au format réel attendu, comme une image de Dashility ({ alt, width, height, src })
-function image(nom: string, width: number, height: number, l: Langue) {
-  const legende = l === 'fr' ? 'Image à venir' : 'Image to come'
+function image(nom: string, width: number, height: number) {
+  const legende = 'Image à venir'
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}"><rect width="100%" height="100%" fill="#e6e6e6"/><text x="50%" y="50%" text-anchor="middle" font-family="sans-serif" font-size="${width / 28}" fill="#595959">${legende} — ${nom}</text></svg>`
   return {
     alt: `${legende} : ${nom}`,
@@ -41,45 +24,38 @@ function image(nom: string, width: number, height: number, l: Langue) {
   }
 }
 
-const presentation = (client: string, l: Langue) => ({
-  html:
-    l === 'fr'
-      ? `<p><strong>Texte provisoire.</strong> Ici, Mandolina présentera le projet réalisé pour ${client} : la demande de départ, ce qu'elle a conçu et les supports livrés.</p><p>Deux ou trois paragraphes courts suffisent ; les images prennent le relais juste en dessous.</p>`
-      : `<p><strong>Placeholder text.</strong> Here, Mandolina will present the project made for ${client}: the initial brief, what she designed and the deliverables.</p><p>Two or three short paragraphs are enough; the images take over just below.</p>`,
+const presentation = (client: string) => ({
+  html: `<p><strong>Texte provisoire.</strong> Ici, Mandolina présentera le projet réalisé pour ${client} : la demande de départ, ce qu'elle a conçu et les supports livrés.</p><p>Deux ou trois paragraphes courts suffisent ; les images prennent le relais juste en dessous.</p>`,
 })
 
 const publishedAt = '2026-11-17T00:00:00.000Z'
 
-const contenu = (l: Langue) => ({
+const contenu = {
   projets: fiche.map((p, i) => ({
     slug: slug(p.nom),
     publishedAt,
     fields: {
       nom: p.nom,
-      discipline: l === 'fr' ? p.discipline : disciplinesEn[p.discipline],
+      discipline: p.discipline,
       client: p.client,
-      presentation: presentation(p.client, l),
+      presentation: presentation(p.client),
       // PSWC sans accroche, année ni livrables : la page doit s'en passer (champs facultatifs)
       ...(i === 1
         ? {}
         : {
-            accroche:
-              l === 'fr'
-                ? `Accroche provisoire : ce que ${p.client} retient du projet.`
-                : `Placeholder tagline: what ${p.client} takes from the project.`,
+            accroche: `Accroche provisoire : ce que ${p.client} retient du projet.`,
             annee: 2021 + (i % 5),
-            livrables:
-              l === 'fr' ? 'Logo, Affiches, Réseaux sociaux' : 'Logo, Posters, Social media',
+            livrables: 'Logo, Affiches, Réseaux sociaux',
           }),
-      couverture: image(p.nom, 1200, 1500, l),
+      couverture: image(p.nom, 1200, 1500),
       // Formats variés en lignes de 1, 2 et 3 images (« Même ligne » cochée sur la page projet)
       galerie: [
-        { image: image(p.nom, 2400, 1600, l) },
-        { image: image(p.nom, 1200, 1500, l) },
-        { image: image(p.nom, 1200, 1500, l), memeligne: true },
-        { image: image(p.nom, 1600, 1600, l) },
-        { image: image(p.nom, 2400, 1600, l), memeligne: true },
-        { image: image(p.nom, 1200, 1500, l), memeligne: true },
+        { image: image(p.nom, 2400, 1600) },
+        { image: image(p.nom, 1200, 1500) },
+        { image: image(p.nom, 1200, 1500), memeligne: true },
+        { image: image(p.nom, 1600, 1600) },
+        { image: image(p.nom, 2400, 1600), memeligne: true },
+        { image: image(p.nom, 1200, 1500), memeligne: true },
       ],
       couleur: p.couleur,
       ordre: i + 1,
@@ -88,12 +64,9 @@ const contenu = (l: Langue) => ({
   'a-propos': {
     publishedAt,
     fields: {
-      accroche: l === 'fr' ? 'Je suis Mandolina, graphiste.' : "I'm Mandolina, a graphic designer.",
+      accroche: 'Je suis Mandolina, graphiste.',
       presentation: {
-        html:
-          l === 'fr'
-            ? '<p><strong>Texte provisoire.</strong> Je conçois des identités visuelles, des packagings, des éditions, des illustrations et des scénographies, pour des clubs sportifs, des marques et des studios.</p><p>Ce site rassemble une sélection de mes projets.</p>'
-            : '<p><strong>Placeholder text.</strong> I design visual identities, packaging, publications, illustrations and scenography for sports clubs, brands and studios.</p><p>This site gathers a selection of my work.</p>',
+        html: '<p><strong>Texte provisoire.</strong> Je conçois des identités visuelles, des packagings, des éditions, des illustrations et des scénographies, pour des clubs sportifs, des marques et des studios.</p><p>Ce site rassemble une sélection de mes projets.</p>',
       },
       email: 'adresse@exemple.fr',
     },
@@ -102,20 +75,15 @@ const contenu = (l: Langue) => ({
     publishedAt,
     fields: {
       contenu: {
-        html:
-          l === 'fr'
-            ? "<p><strong>Texte provisoire, à compléter.</strong></p><h2>Éditrice</h2><p>Mandolina [nom complet, statut], contact : adresse@exemple.fr</p><h2>Hébergement</h2><p>[Nom, adresse et téléphone de l'hébergeur]</p><h2>Propriété intellectuelle</h2><p>Les visuels présentés appartiennent à leurs auteurs et à leurs clients respectifs. Toute reproduction sans autorisation est interdite.</p><h2>Données personnelles</h2><p>Ce site ne dépose aucun cookie et ne collecte aucune donnée personnelle.</p>"
-            : '<p><strong>Placeholder text, to be completed.</strong></p><h2>Publisher</h2><p>Mandolina [full name, status], contact: adresse@exemple.fr</p><h2>Hosting</h2><p>[Host name, address and phone number]</p><h2>Intellectual property</h2><p>The visuals shown belong to their authors and their respective clients. Any reproduction without permission is prohibited.</p><h2>Personal data</h2><p>This site sets no cookies and collects no personal data.</p>',
+        html: "<p><strong>Texte provisoire, à compléter.</strong></p><h2>Éditrice</h2><p>Mandolina [nom complet, statut], contact : adresse@exemple.fr</p><h2>Hébergement</h2><p>[Nom, adresse et téléphone de l'hébergeur]</p><h2>Propriété intellectuelle</h2><p>Les visuels présentés appartiennent à leurs auteurs et à leurs clients respectifs. Toute reproduction sans autorisation est interdite.</p><h2>Données personnelles</h2><p>Ce site ne dépose aucun cookie et ne collecte aucune donnée personnelle.</p>",
       },
     },
   },
   // Pas de book.json : le lien de téléchargement est masqué (UX §7)
-})
+}
 
 rmSync('content', { recursive: true, force: true })
-for (const l of ['fr', 'en'] as const) {
-  mkdirSync(`content/${l}`, { recursive: true })
-  for (const [type, data] of Object.entries(contenu(l)))
-    writeFileSync(`content/${l}/${type}.json`, `${JSON.stringify(data, null, 2)}\n`)
-}
-console.log(`Contenu de démonstration écrit : ${fiche.length} projets, FR et EN.`)
+mkdirSync('content/fr', { recursive: true })
+for (const [type, data] of Object.entries(contenu))
+  writeFileSync(`content/fr/${type}.json`, `${JSON.stringify(data, null, 2)}\n`)
+console.log(`Contenu de démonstration écrit : ${fiche.length} projets.`)
