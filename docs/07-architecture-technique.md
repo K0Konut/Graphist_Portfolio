@@ -1,8 +1,8 @@
 # Architecture technique — Mandolina, graphiste
 
-Version 0.1 — 17/11/2026 — **statut : à valider**
+Version 0.2 — 09/12/2026 — **statut : à valider** (v0.2 : site en français seul, redirections des anciennes adresses anglaises, plus de `hreflang`)
 
-S'appuie sur le PRD v0.3 (bilingue, Dashility, partage, WCAG AA, Lighthouse ≥ 90), l'architecture UX v0.1 (adresses, modèle de contenu, états, SEO), le design system v0.2 et les maquettes v0.1. Reprend les choix éprouvés de Portfolio (même serveur, même CMS, même chaîne de mise en ligne) quand rien ne justifie de faire autrement.
+S'appuie sur le PRD v0.3 (Dashility, partage, WCAG AA, Lighthouse ≥ 90), l'architecture UX v0.1 (adresses, modèle de contenu, états, SEO), le design system v0.2 et les maquettes v0.1. Reprend les choix éprouvés de Portfolio (même serveur, même CMS, même chaîne de mise en ligne) quand rien ne justifie de faire autrement.
 
 ---
 
@@ -11,11 +11,11 @@ S'appuie sur le PRD v0.3 (bilingue, Dashility, partage, WCAG AA, Lighthouse ≥ 
 | Besoin | Choix | Pourquoi |
 |---|---|---|
 | Interface | Vue 3 + Vite + TypeScript (en place) | Stack du projet ; composants et pages déjà écrits |
-| Adresses FR/EN | **Vue Router 4** | Pages et adresses de l'UX §1 ; liens natifs des composants interceptés par le routeur |
+| Adresses | **Vue Router 4** | Pages et adresses de l'UX §1 ; liens natifs des composants interceptés par le routeur |
 | Pré-rendu | **vite-ssg** | Une page HTML complète par adresse : titres, descriptions et aperçus lus par les moteurs et les réseaux (UX §8), site lisible sans JavaScript. Déjà utilisé par Portfolio |
-| Balises `<head>` | `@unhead/vue` (fourni avec vite-ssg) | Titre, description, Open Graph, `hreflang` par page |
+| Balises `<head>` | `@unhead/vue` (fourni avec vite-ssg) | Titre, description, Open Graph, `canonical` par page |
 | État partagé | **Aucune librairie** | Le seul état commun est le dernier projet vu (retour à l'accueil) : une `ref` dans un composable suffit. Pas de Pinia |
-| Libellés FR/EN | Dictionnaire typé `src/content/textes.ts` (en place) | ~20 chaînes, ni pluriel ni format : pas de vue-i18n |
+| Libellés | Dictionnaire typé `src/content/textes.ts` (en place), en français seul | ~20 chaînes, ni pluriel ni format : pas de vue-i18n |
 | Contenu | **Dashility**, copié au build | Mandolina publie seule ; le site reste statique |
 | Mesure d'audience | `@dashility/client` | Sans cookies, déjà en place sur Portfolio |
 | Qualité | ESLint + Prettier, Vitest (en place), **Playwright** + axe | Stack par défaut ; parcours critiques et accessibilité vérifiés en CI |
@@ -31,13 +31,13 @@ src/
   components/{site,projets,ui}/   composants du design system (en place)
   pages/                          HomePage, ProjectPage, AboutPage, TextPage (en place)
   pages/design-system/            vitrine, développement seulement (conservée)
-  router/                         routes FR/EN, chemins à pré-rendre
+  router/                         routes, chemins à pré-rendre (LANGUES = ['fr'])
   content/                        textes.ts + lecture du contenu copié (contenu.ts)
   composables/                    useDernierProjet, useSeo
   styles/ utils/                  en place
-content/<langue>/*.json           contenu copié de Dashility (non versionné, §4)
+content/fr/*.json                 contenu copié de Dashility (non versionné, §4)
 public/medias/<id>/               images copiées de Dashility (non versionnées)
-public/book/book-<langue>.pdf     book copié de Dashility (non versionné)
+public/book/book-fr.pdf          book copié de Dashility (non versionné)
 scripts/                          contenu.ts (copie), contenu-demo.ts, check-content.ts, medias.ts ; le sitemap est généré par src/router/pages.ts
 tests/unit/ tests/e2e/            Vitest, Playwright
 docker/                           nginx.conf, compose.yml (en place)
@@ -51,15 +51,16 @@ docker/                           nginx.conf, compose.yml (en place)
 
 | Adresse | Page | Pré-rendue |
 |---|---|---|
-| `/fr`, `/en` | `HomePage` | oui |
-| `/fr/projets/:slug`, `/en/projects/:slug` | `ProjectPage` | une par projet publié dans la langue |
-| `/fr/a-propos`, `/en/about` | `AboutPage` | oui |
-| `/fr/mentions-legales`, `/en/legal-notice` | `TextPage` | oui |
-| `/fr/404`, `/en/404` | `TextPage` (introuvable) | oui ; servie par Nginx pour toute adresse inconnue de la langue |
-| `/` | — | non : Nginx redirige vers `/en` si le navigateur demande l'anglais en premier, sinon `/fr` |
+| `/fr` | `HomePage` | oui |
+| `/fr/projets/:slug` | `ProjectPage` | une par projet publié |
+| `/fr/a-propos` | `AboutPage` | oui |
+| `/fr/mentions-legales` | `TextPage` | oui |
+| `/fr/404` | `TextPage` (introuvable) | oui ; servie par Nginx pour toute adresse inconnue |
+| `/` | — | non : Nginx redirige vers `/fr` (301) |
+| `/en`, `/en/...` | — | non : anciennes adresses anglaises (site en français seul depuis le 09/12/2026), redirigées en 301 par Nginx vers leur équivalent français : `/en/projects/:slug` → `/fr/projets/:slug`, `/en/about` → `/fr/a-propos`, `/en/legal-notice` → `/fr/mentions-legales`, le reste → `/fr` |
 
 - Le routeur est la seule source des chemins : vite-ssg pré-rend la liste qu'il fournit (projets lus dans `content/`).
-- `SiteLayout` reçoit la langue, les liens du menu et l'adresse équivalente dans l'autre langue depuis la route.
+- `SiteLayout` reçoit les liens du menu (Projets, À propos) et le lien de pied (mentions légales) depuis la route. La table des pages garde une liste de langues (`LANGUES = ['fr']`) : réduite au français, elle ne pré-rend, ne copie et ne liste plus que lui.
 - Défilement remis en haut à chaque page ; l'accueil retrouve le dernier projet vu (`useDernierProjet`). Les liens vers une ancre de la page en cours (lien d'évitement) restent au navigateur.
 
 ---
@@ -74,14 +75,14 @@ Un espace **Mandolina** dans Dashility, créé par le super-admin ; Mandolina y 
 |---|---|---|
 | `projets` | Collection | `nom` (texte court, trad.), `discipline` (texte court, trad.), `client` (texte court), `accroche` (texte court, trad., facultatif), `presentation` (texte riche, trad., facultatif), `annee` (nombre, facultatif), `livrables` (texte court, trad., facultatif, séparés par des virgules), `couverture` (image), `galerie` (groupe répétable : `image` ; le sous-champ `largeur` n'est plus lu), `couleur` (texte court `RRGGBB`, avec ou sans `#`), `ordre` (nombre) |
 | `a-propos` | Page unique | `accroche` (texte court, trad.), `presentation` (texte riche, trad.), `email` (texte court) |
-| `book` | Page unique | `fichier` (PDF, un par langue : fonction CV de Dashility) |
+| `book` | Page unique | `fichier` (PDF, fonction CV de Dashility ; seul le français est copié) |
 | `mentions-legales` | Page unique | `contenu` (texte riche, trad.) |
 
 Tri des projets : `ordre` croissant ; à égalité, l'ordre de l'API (dernier publié d'abord) est conservé.
 
 ### Copie au build (`npm run contenu`)
 
-Comme Portfolio : un script lit l'API publique de Dashility (clé de lecture `DASHILITY_KEY`, dans `.env.local` en local, dans un secret GitHub en CI), écrit `content/<langue>/<type>.json`, télécharge les images dans `public/medias/<id>/` et le book dans `public/book/`, et réécrit les adresses des médias en chemins locaux. Le site ne parle jamais à l'API depuis le navigateur.
+Comme Portfolio : un script lit l'API publique de Dashility (clé de lecture `DASHILITY_KEY`, dans `.env.local` en local, dans un secret GitHub en CI), écrit `content/fr/<type>.json` (le français seul), télécharge les images dans `public/medias/<id>/` et le book dans `public/book/`, et réécrit les adresses des médias en chemins locaux. Le site ne parle jamais à l'API depuis le navigateur.
 
 **Différence avec Portfolio : le contenu n'est pas versionné.** Le dépôt est public et les images appartiennent à la cliente ; les versionner alourdirait l'historique à chaque projet. En contrepartie :
 - **`npm run contenu:demo`** écrit dans `content/` le contenu de démonstration (les 17 projets réels, images et textes provisoires des maquettes). La CI des PR et le développement sans clé l'utilisent : même chemin de code que la production.
@@ -89,7 +90,7 @@ Comme Portfolio : un script lit l'API publique de Dashility (clé de lecture `DA
 
 ### Vérification (`npm run check-content`)
 
-Avant chaque build de production : au moins un projet en français ; champs obligatoires présents ; `couleur` au format `RRGGBB`, avec ou sans `#` (sinon avertissement, et le site applique le gris par défaut, UX §7) ; aucun texte marqué provisoire. Un projet incomplet en anglais est déjà absent de l'API anglaise (règle de Dashility) : il n'est simplement pas pré-rendu en anglais.
+Avant chaque build de production : au moins un projet en français ; champs obligatoires présents ; `couleur` au format `RRGGBB`, avec ou sans `#` (sinon avertissement, et le site applique le gris par défaut, UX §7) ; aucun texte marqué provisoire.
 
 ### Images
 
@@ -143,7 +144,7 @@ Le cron du serveur est passé de 5 minutes à 1 minute le 18/11/2026 : avec 5 mi
 - Pages pré-rendues, JavaScript chargé ensuite ; aucune police tierce ; Chivo en `woff2` par sous-ensembles.
 - Images : AVIF/WebP aux tailles utiles, `width`/`height` déclarés, chargement différé hors de l'écran (déjà en place sur l'accueil et dans la galerie).
 - Cache Nginx déjà réglé : fichiers empreintés `immutable`, HTML `no-cache`.
-- Par page : titre, description, `og:title`, `og:description`, `og:image` (couverture du projet, ou du premier projet), `og:locale`, `link rel="alternate" hreflang` FR/EN/x-default, `canonical`. Mentions légales en `noindex`.
+- Par page : titre, description, `og:title`, `og:description`, `og:image` (couverture du projet, ou du premier projet), `og:locale` (`fr_FR`), `canonical` ; pas de `hreflang` (une seule langue). Mentions légales en `noindex`.
 - `sitemap.xml` et `robots.txt` générés au build à partir des routes pré-rendues. Adresse absolue du site lue dans `SITE_URL` (aujourd'hui `https://mandolina.costamask.dev`), pour que le changement de domaine ne demande qu'une variable.
 - Cible : Lighthouse ≥ 90 sur les 4 axes (PRD §3), vérifiée sur la release.
 

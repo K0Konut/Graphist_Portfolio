@@ -1,6 +1,6 @@
 # Territoire de marque — Mandolina, graphiste
 
-Version 0.1 — 17/11/2026 — **statut : à valider**
+Version 0.2 — 09/12/2026 — **statut : à valider** (v0.2 : site en français seul, plus d'exemples en anglais)
 
 S'appuie sur le PRD v0.2 : site vitrine (§2, « le travail de Mandolina d'abord »), cible principale le visiteur curieux, cible secondaire le client freelance (§4).
 
@@ -21,7 +21,7 @@ S'appuie sur le PRD v0.2 : site vitrine (§2, « le travail de Mandolina d'abord
 | **Retenue** | Le site ne rivalise jamais avec les projets : structure neutre, peu de texte, animations discrètes. La couleur est un accent, pas un décor. |
 | **Clarté** | Une idée par écran. Trois pages et les mentions légales, une navigation qu'on comprend sans réfléchir, les images avant le texte. |
 | **Soin du détail** | Alignements justes, typographie maîtrisée, images nettes et rapides à charger. Le site est lui-même un travail de graphiste. |
-| **Ouverture** | Lisible par tous : FR/EN, clavier, lecteur d'écran, contrastes AA, mouvement réduit si le visiteur le demande. |
+| **Ouverture** | Lisible par tous : clavier, lecteur d'écran, contrastes AA, mouvement réduit si le visiteur le demande. |
 
 ---
 
@@ -70,16 +70,16 @@ Pas de référence nommée par la cliente : la comparaison porte sur les trois f
 
 **Exemples**
 
-| Où | FR | EN |
-|---|---|---|
-| Bouton de carte | Voir le projet | View project |
-| Navigation projet | Projet précédent · Projet suivant | Previous project · Next project |
-| À propos (accroche) | Je suis Mandolina, graphiste. Voici une sélection de mes projets. | I'm Mandolina, a graphic designer. Here is a selection of my work. |
-| Contact | Pour un projet, écrivez-moi : … | For a project, write to me: … |
-| Book | Télécharger mon book (PDF) | Download my portfolio (PDF) |
-| Page introuvable | Cette page n'existe pas. Retour aux projets. | This page doesn't exist. Back to projects. |
+| Où | Formulation |
+|---|---|
+| Bouton de carte | Voir le projet |
+| Navigation projet | Projet précédent · Projet suivant |
+| À propos (accroche) | Je suis Mandolina, graphiste. Voici une sélection de mes projets. |
+| Contact | Pour un projet, écrivez-moi : … |
+| Book | Télécharger mon book (PDF) |
+| Page introuvable | Cette page n'existe pas. Retour aux projets. |
 
-L'anglais suit le même registre, écrit naturellement plutôt que traduit mot à mot.
+Le site est en français seul depuis le 09/12/2026 (choix de la cliente).
 
 ---
 

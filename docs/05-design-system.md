@@ -1,6 +1,6 @@
 # Design system — Mandolina, graphiste
 
-Version 0.10 — 09/12/2026 — **statut : à valider** (v0.10 : `AppHeader` d'après le StaggeredMenu de Vue Bits (GSAP), tokens du header de costamask.dev et `--gris-sur-bandeau` retirés, `ProjectIndex` à image plus grande ; v0.9 : `ProjectPager` opaque sous un trait dans la colonne, plus de barre fixe sur mobile ; v0.8 : `ProjectPager` en deux cases encadrées ; v0.7 : `ProjectViewer` moins zoomée et fermée au clic à côté, prop `couleur`, icône `agrandir`, pastille de la galerie ; v0.6 : jetons `--bandeau` et `--gris-sur-bandeau`, surlignage de l'index ; v0.5 : `ProjectViewer`, galerie en lignes, `ProjectPager` dans la colonne, `--fond` ; v0.4 : tokens de la page projet « Colonne fixe » ; v0.3 : `ProjectIndex` remplace le carrousel et la carte, header de costamask.dev à la place de l'île ; v0.2 : carrousel)
+Version 0.11 — 09/12/2026 — **statut : à valider** (v0.11 : `AppHeader` avec burger, bande au fond du site et prop `pied` à la place des langues ; tokens `--largeur-liste`, `--entete-hauteur` et `--entete-logo` variables ; `ProjectIndex` à image pleine hauteur ; v0.10 : `AppHeader` d'après le StaggeredMenu de Vue Bits (GSAP), tokens du header de costamask.dev et `--gris-sur-bandeau` retirés, `ProjectIndex` à image plus grande ; v0.9 : `ProjectPager` opaque sous un trait dans la colonne, plus de barre fixe sur mobile ; v0.8 : `ProjectPager` en deux cases encadrées ; v0.7 : `ProjectViewer` moins zoomée et fermée au clic à côté, prop `couleur`, icône `agrandir`, pastille de la galerie ; v0.6 : jetons `--bandeau` et `--gris-sur-bandeau`, surlignage de l'index ; v0.5 : `ProjectViewer`, galerie en lignes, `ProjectPager` dans la colonne, `--fond` ; v0.4 : tokens de la page projet « Colonne fixe » ; v0.3 : `ProjectIndex` remplace le carrousel et la carte, header de costamask.dev à la place de l'île ; v0.2 : carrousel)
 
 S'appuie sur la DA v0.4 (« Aplats » : tokens de couleur, typographie, motion, index et header) et l'architecture UX v0.4 (pages, index, états). Vitrine : `npm run dev`, puis `/design-system.html` (développement seulement, absente du build).
 
@@ -25,7 +25,7 @@ S'appuie sur la DA v0.4 (« Aplats » : tokens de couleur, typographie, motion, 
 | Interlignes | `--interligne-serre`, `--interligne-titre`, `--interligne-legende`, `--interligne-texte` | DA §4 |
 | Texte | `--mesure` (65ch), `--soulignement` (2 px), `--soulignement-decalage` (0,2em) | DA §4 |
 | Espacements | `--espace-1` à `--espace-6` (4 → 96 px), `--marge`, `--gouttiere` (header) | DA §5 |
-| Header | `--entete-hauteur` (60 px, aussi le haut de la couverture de l'accueil), `--entete-logo`, `--degagement` (header + 24 px, pour le contenu qui commence en haut) | DA §5 |
+| Header | `--entete-hauteur` (bande du header, `clamp(60px, 4vw + 44px, 76px)`), `--entete-logo` (logotype, `clamp(28px, 3vw, 44px)`), `--degagement` (header + 24 px, pour le contenu qui commence en haut), `--largeur-liste` (colonne de la liste de l'accueil, `max(320px, min(40%, 34rem))` : aussi la largeur de la rangée du header sur ordinateur et ce que le panneau du menu laisse à gauche) | DA §5 |
 | Mise en page | `--hauteur-logo`, `--largeur-colonne` (36 %) et `--largeur-colonne-min` (340 px) pour la colonne de la page projet, `--contour-focus` | DA §5 |
 | Mouvement | `--duree-rapide` / `-standard` / `-lente`, `--ease-signature`, `--ease-sortie` (le menu garde les courbes GSAP de Vue Bits, dans le composant) | DA §7 |
 
@@ -72,23 +72,23 @@ Règle de la DA §3, testée sur les 17 couleurs de la cliente (`tests/unit/apla
 
 ### `AppHeader`
 
-- Rôle : le StaggeredMenu de Vue Bits (vue-bits.dev), adapté (DA §5) : logotype vers l'accueil et bouton « Menu + », en noir, posés sur la page ; le bouton ouvre un panneau avec les liens et les langues, sur tous les écrans. Contient aussi le lien d'évitement « Aller au contenu » (vers `main#contenu`).
-- Adaptations par rapport à Vue Bits : `<dialog>` modal au lieu d'un `aside` (focus piégé, `Échap`, focus rendu), repère `<nav>`, langues à la place des réseaux sociaux, numéros en vrais éléments `aria-hidden`, couleurs et tailles des tokens, `SiteLogo` au lieu d'une image, mouvement réduit.
-- Props : `accueilHref`, `logoLabel`, `liens` (`{ href, label, courant? }[]`), `langues` (`{ href, label, code, courante }[]`), `ouvrirLabel` (« Menu »), `fermerLabel` (« Fermer »), `menuLabel`, `languesLabel`, `evitementLabel`. `v-model:ouvert` (menu ouvert).
-- Structure : la rangée du header (logotype, bouton) et, dans le `<dialog>`, deux calques, le panneau, et une copie de la rangée au-dessus du panneau, dont le bouton devient « Fermer × » sur place. Les deux boutons empilent « Menu » et « Fermer » pour avoir la même largeur.
+- Rôle : le StaggeredMenu de Vue Bits (vue-bits.dev), adapté (DA §5) : logotype vers l'accueil puis burger, en noir, sur une bande au fond du site ; le burger ouvre, sur tous les écrans, un panneau avec les liens et, en pied, les mentions légales. Contient aussi le lien d'évitement « Aller au contenu » (vers `main#contenu`).
+- Adaptations par rapport à Vue Bits : `<dialog>` modal au lieu d'un `aside` (focus piégé, `Échap`, focus rendu), repère `<nav>`, burger au lieu de « Menu + », mentions légales à la place des réseaux sociaux, numéros en vrais éléments `aria-hidden`, panneau à la place de l'image de l'accueil, couleurs et tailles des tokens, `SiteLogo` au lieu d'une image, mouvement réduit.
+- Props : `accueilHref`, `logoLabel`, `liens` (`{ href, label, courant? }[]`, en grand et numérotés), `pied` (`{ href, label, courant? }`, en petit en bas du panneau : mentions légales), `ouvrirLabel` (« Menu », nom accessible du burger), `fermerLabel` (« Fermer », nom accessible de la croix), `menuLabel`, `evitementLabel`. `v-model:ouvert` (menu ouvert).
+- Structure : la rangée du header (logotype, burger) sur sa bande `--fond` et, dans le `<dialog>`, deux calques, le panneau, et une copie transparente de la rangée au-dessus du panneau, dont le burger devient une croix sur place. Tant que le `<dialog>` est ouvert, le burger du dessous est à opacité nulle (il resterait visible sous la croix là où le panneau ne couvre pas) ; l'opacité, et non `visibility`, lui laisse recevoir le focus à la fermeture.
+- Mise en page : sur ordinateur (au-dessus de 800 px), la rangée a la largeur `--largeur-liste`, le logo à gauche (`--marge`) et le burger aligné sur le bord droit du surlignage de l'index ; au-dessous, toute la largeur, burger au bord droit. Hauteur `--entete-hauteur`, logotype `--entete-logo`.
 - États :
 
 | État | Rendu |
 |---|---|
-| Fermé | Logotype à gauche, « Menu + » à droite, en noir, sans fond |
-| Menu ouvert | Calques `--bandeau`, panneau `--fond` (`clamp(320px, 42vw, 560px)`, toute la largeur sous 1024 px) : liens en capitales (`--taille-lien-menu`, 800), numéros 01 à 03 en `--bandeau` ; « Langue » et FR / EN en pied (courante noire et soulignée, l'autre en `--gris`) ; « Fermer × » |
-| Page en cours | Lien du menu souligné (4 px), `aria-current="page"` |
+| Fermé | Logotype puis burger (trois traits de 3 px, 26 × 17 px, cible de 44 px), en noir, sur la bande `--fond` |
+| Menu ouvert | Calques `--bandeau`, panneau `--fond` de largeur `calc(100% - var(--largeur-liste))`, toute la hauteur (toute la largeur sous 800 px) : liens en capitales (`--taille-lien-menu`, 800), numéros 01 et 02 en `--bandeau` ; mentions légales en pied (700, `--taille-intertitre`) ; croix à la place du burger |
+| Page en cours | Lien du menu souligné (4 px), mentions légales soulignées, `aria-current="page"` |
 | Survol d'un lien du menu | Texte en `--bandeau` |
 | Focus | Contour noir ; dans le panneau, à l'intérieur du lien (sa ligne coupe ce qui dépasse) |
 
-- Clavier : le `<dialog>` modal piège le focus, qui va sur « Fermer » à l'ouverture ; `Échap`, « Fermer », un lien du menu ou un clic à côté du panneau le referment, et le focus revient au bouton « Menu ». La mise en page le referme aussi à chaque changement de page.
-- Motion (GSAP, timings de Vue Bits, DA §7) : calques puis panneau qui glissent de la droite, liens qui montent un à un, « + » qui tourne en « × », texte du bouton qui défile ; fermeture en 320 ms, le `<dialog>` se ferme à la fin. Mouvement réduit : chaque animation passe directement à sa fin.
-- Limite connue : sans fond, le logotype et « Menu » peuvent manquer de contraste au-dessus d'un aplat ou d'une image foncés (choix de la cliente).
+- Clavier : le `<dialog>` modal piège le focus, qui va sur « Fermer » (la croix) à l'ouverture ; `Échap`, la croix, un lien du menu ou un clic à côté du panneau le referment, et le focus revient au burger. La mise en page le referme aussi à chaque changement de page.
+- Motion (GSAP, timings de Vue Bits, DA §7) : calques puis panneau qui glissent de la droite, liens qui montent un à un, traits du burger qui se croisent en « × » ; fermeture en 320 ms, le `<dialog>` se ferme à la fin. Mouvement réduit : chaque animation passe directement à sa fin.
 - Le lien d'évitement reste un lien natif : le routeur laisse au navigateur les liens vers une ancre de la page en cours (`main.ts`).
 
 ### `BaseIcon`
@@ -110,7 +110,7 @@ Règle de la DA §3, testée sur les 17 couleurs de la cliente (`tests/unit/apla
 
 ### `ProjectIndex`
 
-- Rôle : l'accueil « Index et image » (UX §5) : la liste des projets à gauche (34rem au plus, 40 % de la largeur), la couverture du projet actif à droite, aussi grande que possible (sous le header, 16 px de marge à droite et en bas). Remplit son parent : la page lui donne la hauteur de l'écran.
+- Rôle : l'accueil « Index et image » (UX §5) : la liste des projets à gauche (`--largeur-liste` : 34rem au plus, 40 % de la largeur), la couverture du projet actif à droite, entière, sur toute la hauteur de l'écran (ordinateur ; le header ne passe pas dessus). La liste défile sous la bande du header, sans barre de défilement visible (molette, doigt, flèches). Remplit son parent : la page lui donne la hauteur de l'écran.
 - Props : `projets` (`{ href, nom, discipline, image }[]`, déjà triés par « Ordre »), `label` (« Projets »). `v-model:actif` (index du projet montré) : la page s'en sert pour revenir sur le dernier projet vu.
 - Structure : une liste `ul` de liens (nom en 700, discipline en petit) et, à côté, toutes les couvertures empilées, `aria-hidden` (la liste décrit déjà chaque projet). La colonne des noms fait 18rem : les disciplines commencent toujours au même endroit.
 - États :
