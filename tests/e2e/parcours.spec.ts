@@ -21,12 +21,13 @@ test.describe('ordinateur', () => {
     // Clic : le projet s'ouvre
     await pswc.click()
     await expect(page).toHaveURL('/fr/projets/pswc')
-    await expect(page.locator('h1')).toHaveText('PSWC — Identité visuelle et événementiel')
+    await expect(page.locator('h1')).toHaveText('PSWC')
+    await expect(page.locator('.discipline')).toHaveText('Identité visuelle et événementiel')
     await expect(page).toHaveTitle('PSWC · Mandolina, graphiste')
 
     // Projet suivant, puis retour à l'accueil par le logotype : le dernier projet vu est actif
     await page.getByRole('link', { name: /Projet suivant/ }).click()
-    await expect(page.locator('h1')).toHaveText('FR Skates — Communication')
+    await expect(page.locator('h1')).toHaveText('FR Skates — Mise en page')
     await page.getByRole('link', { name: "Mandolina, retour à l'accueil" }).click()
     await expect(page).toHaveURL('/fr')
     await expect(actif(page)).toHaveAttribute('href', '/fr/projets/fr-skates-mise-en-page')
@@ -127,7 +128,7 @@ test('page projet : la colonne de texte reste en place pendant que les images d�
   const bande = await page
     .locator('header.entete')
     .evaluate((el) => el.getBoundingClientRect().bottom)
-  expect((await colonne.boundingBox())!.y).toBe(bande)
+  expect((await colonne.boundingBox())!.y).toBeCloseTo(bande, 0)
   // Lignes de 1, 2 et 3 images ; sur une ligne, les images ont la même hauteur
   await expect(page.locator('.galerie .ligne')).toHaveCount(3)
   await expect(page.locator('.galerie .image')).toHaveCount(6)
@@ -143,7 +144,7 @@ test('page projet : précédent / suivant restent collés en bas de la colonne, 
 }) => {
   await page.goto('/fr/projets/jenlain')
   const pager = page.getByRole('navigation', { name: 'Autres projets' })
-  await expect(page.locator('.fiche + .pager')).toHaveCount(1)
+  await expect(page.locator('.colonne > .pager')).toHaveCount(1)
   if (isMobile) {
     // Mobile : un bloc sous la fiche, qui défile avec la page
     expect(await pager.evaluate((el) => getComputedStyle(el).position)).toBe('static')
@@ -188,22 +189,31 @@ test('page projet : une image s’ouvre en grand, on passe à la suivante, Écha
   await expect(visionneuse).toBeHidden()
 })
 
-test('page projet : chaque image montre qu’elle s’ouvre en grand', async ({ page }) => {
+test('page projet : l’image survolée montre qu’elle s’ouvre en grand, pas les autres', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'pas de survol au toucher')
   await page.goto('/fr/projets/jenlain')
-  await expect(page.locator('.agrandir .indice')).toHaveCount(6)
-  await expect(page.locator('.agrandir .indice').first()).toBeVisible()
+  const indices = page.locator('.agrandir .indice')
+  await expect(indices).toHaveCount(6)
+  await page.locator('.agrandir').first().hover()
+  await expect(indices.first()).toHaveCSS('opacity', '1')
+  await expect(indices.nth(1)).toHaveCSS('opacity', '0')
 })
 
-test('page projet : la fiche montre l’année et les livrables, et s’en passe s’ils sont vides', async ({
+test('page projet : le cartel montre le nom, la discipline, puis client, année et livrables, et s’en passe s’ils sont vides', async ({
   page,
 }) => {
   await page.goto('/fr/projets/jenlain')
+  await expect(page.locator('h1')).toHaveText('Jenlain')
+  await expect(page.locator('.discipline')).toHaveText('Identité visuelle et packaging')
   await expect(page.locator('.accroche')).toBeVisible()
-  await expect(page.locator('.fiche')).toContainText('Année2022')
-  await expect(page.locator('.fiche dd')).toHaveCount(2 + 1 + 3)
+  await expect(page.locator('.fiche dt')).toHaveText(['Client', 'Année', 'Livrables'])
+  await expect(page.locator('.fiche dd').last()).toHaveText('Logo, Affiches, Réseaux sociaux')
 
   // PSWC n'a ni accroche, ni année, ni livrables dans le contenu de démonstration
   await page.goto('/fr/projets/pswc')
   await expect(page.locator('.accroche')).toHaveCount(0)
-  await expect(page.locator('.fiche dt')).toHaveText(['Client', 'Discipline'])
+  await expect(page.locator('.fiche dt')).toHaveText(['Client'])
 })

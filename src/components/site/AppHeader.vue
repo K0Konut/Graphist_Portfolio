@@ -4,7 +4,7 @@
 // l'image de l'accueil, derrière deux calques décalés, puis les liens montent un à un. <dialog> modal (le navigateur
 // piège le focus, ferme avec Échap et rend le focus au bouton), mentions légales en pied, mouvement réduit.
 import { gsap } from 'gsap'
-import { onBeforeUnmount, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import SiteLogo from './SiteLogo.vue'
 
 export interface LienMenu {
@@ -13,7 +13,7 @@ export interface LienMenu {
   courant?: boolean
 }
 
-defineProps<{
+const props = defineProps<{
   accueilHref: string
   logoLabel: string
   liens: LienMenu[] // en grand, numérotés
@@ -22,7 +22,14 @@ defineProps<{
   fermerLabel: string
   menuLabel: string
   evitementLabel: string
+  // Fond et texte de la bande (page projet : ceux de la colonne, maquette Cartel) ; sinon le fond du site
+  couleurs?: { fond: string; texte: string }
 }>()
+const teinte = computed(() =>
+  props.couleurs
+    ? { '--entete-fond': props.couleurs.fond, '--entete-texte': props.couleurs.texte }
+    : undefined,
+)
 
 const ouvert = defineModel<boolean>('ouvert', { default: false })
 const menu = ref<HTMLDialogElement>()
@@ -109,7 +116,7 @@ const clic = (e: MouseEvent) => {
 
 <template>
   <a class="evitement" href="#contenu">{{ evitementLabel }}</a>
-  <header class="entete">
+  <header class="entete" :style="teinte">
     <a class="cible nom" :href="accueilHref"><SiteLogo :label="logoLabel" /></a>
     <button
       class="cible bouton"
@@ -131,6 +138,7 @@ const clic = (e: MouseEvent) => {
     id="menu-principal"
     ref="menu"
     class="menu"
+    :style="teinte"
     :aria-label="menuLabel"
     @cancel.prevent="ouvert = false"
     @close="((ouvert = false), (affiche = false))"
@@ -218,10 +226,16 @@ const clic = (e: MouseEvent) => {
    Elle capte les clics, pour ne pas toucher le contenu caché dessous. La copie dans le menu ouvert reste transparente */
 header.entete {
   pointer-events: auto;
-  background: var(--fond);
+  background: var(--entete-fond, var(--fond));
+  color: var(--entete-texte, var(--noir));
 }
 
-/* Logo et burger en noir, sans fond */
+/* Copie de la rangée dans le menu ouvert : à gauche du panneau, elle passe sur la bande ; sous 800 px, sur le panneau crème */
+.menu .entete {
+  color: var(--entete-texte, var(--noir));
+}
+
+/* Logo et burger sans fond, à la couleur du texte de la bande (noir sur le fond du site) */
 .cible {
   pointer-events: auto;
   display: inline-flex;
@@ -231,11 +245,11 @@ header.entete {
   padding: 0;
   border: 0;
   background: none;
-  color: var(--noir);
+  color: inherit;
 }
 
 .cible:focus-visible {
-  outline-color: var(--noir);
+  outline-color: currentColor;
   outline-offset: 2px;
 }
 
@@ -411,6 +425,10 @@ header.entete {
   .calques,
   .panneau {
     width: 100%;
+  }
+
+  .menu .entete {
+    color: var(--noir);
   }
 }
 </style>
