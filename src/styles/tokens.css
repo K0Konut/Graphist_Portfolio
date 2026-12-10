@@ -8,7 +8,7 @@
   --noir: #000000;
   --gris: #595959; /* texte secondaire, 7:1 sur blanc */
   --attente: #ece4d4; /* place d'une image de la page projet en chargement : neutre, pas l'aplat */
-  --bandeau: #1afff3; /* calques du menu et surlignage de l'accueil, cyan (retour du 10/12) ; texte noir 16,6:1, illisible en texte sur le fond */
+  --bandeau: #61f3eb; /* calques du menu et surlignage de l'accueil, cyan (retour du 10/12) ; texte noir 15,5:1, illisible en texte sur le fond */
 
   /* Typographie (DA §4) : Chivo seule, la graisse fait la hiérarchie */
   --police: 'Chivo Variable', system-ui, sans-serif;
