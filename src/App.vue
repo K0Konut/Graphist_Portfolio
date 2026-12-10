@@ -3,7 +3,7 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import SiteLayout from './components/site/SiteLayout.vue'
-import { projets } from './content/contenu'
+import { contact, projets } from './content/contenu'
 import { useSeo } from './composables/useSeo'
 import { textes } from './content/textes'
 import { chemin, LANGUE_PAR_DEFAUT } from './router/pages'
@@ -43,11 +43,16 @@ const couleurs = computed(() => {
         label: t.aPropos,
         courant: route.meta.page === 'aPropos',
       },
-      {
-        href: chemin('contact', langue),
-        label: t.pageContact,
-        courant: route.meta.page === 'contact',
-      },
+      // Contact : seulement une fois publiée dans Dashility, pour ne pas mener à la page introuvable
+      ...(contact(langue)
+        ? [
+            {
+              href: chemin('contact', langue),
+              label: t.pageContact,
+              courant: route.meta.page === 'contact',
+            },
+          ]
+        : []),
     ]"
     :pied="{
       href: chemin('mentions', langue),
