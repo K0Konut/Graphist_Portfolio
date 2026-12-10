@@ -1,6 +1,6 @@
 # Direction artistique — Mandolina, graphiste
 
-Version 0.13 — 09/12/2026 — **statut : à valider** (v0.13 : page projet « Cartel » ; v0.12 : logo plus gros et burger sur une bande au fond du site, menu à la place de l'image de l'accueil, image sur toute la hauteur, mentions légales en pied du menu, site en français seul ; v0.11 : StaggeredMenu de Vue Bits à la place du header de costamask.dev, logo et « Menu » en noir posés sur la page ; couverture de l'accueil plus grande ; v0.10 : bloc précédent / suivant opaque sous un trait, plus de barre fixe sur mobile ; v0.9 : précédent / suivant en deux cases encadrées ; v0.8 : visionneuse moins zoomée, pastille « agrandir », fermeture au clic à côté ; v0.7 : bandeau et surlignage de l'accueil en vert sapin, provisoire ; v0.6 : retours de la cliente du 07/12 : galerie en lignes de 1 à 3 images, précédent / suivant toujours à portée, visionneuse, surlignage d'une seule couleur, fond crème ; v0.5 : page projet « Colonne fixe », choisie par la cliente ; v0.4 : accueil « Index et image » et header de costamask.dev, choisis par la cliente sur les maquettes ; v0.3 : île de navigation ; v0.2 : page projet d'après la maquette de la cliente)
+Version 0.14 — 10/12/2026 — **statut : à valider** (v0.14 : couverture de l'accueil en plein cadre, recadrée si besoin ; v0.13 : page projet « Cartel » ; v0.12 : logo plus gros et burger sur une bande au fond du site, menu à la place de l'image de l'accueil, image sur toute la hauteur, mentions légales en pied du menu, site en français seul ; v0.11 : StaggeredMenu de Vue Bits à la place du header de costamask.dev, logo et « Menu » en noir posés sur la page ; couverture de l'accueil plus grande ; v0.10 : bloc précédent / suivant opaque sous un trait, plus de barre fixe sur mobile ; v0.9 : précédent / suivant en deux cases encadrées ; v0.8 : visionneuse moins zoomée, pastille « agrandir », fermeture au clic à côté ; v0.7 : bandeau et surlignage de l'accueil en vert sapin, provisoire ; v0.6 : retours de la cliente du 07/12 : galerie en lignes de 1 à 3 images, précédent / suivant toujours à portée, visionneuse, surlignage d'une seule couleur, fond crème ; v0.5 : page projet « Colonne fixe », choisie par la cliente ; v0.4 : accueil « Index et image » et header de costamask.dev, choisis par la cliente sur les maquettes ; v0.3 : île de navigation ; v0.2 : page projet d'après la maquette de la cliente)
 
 S'appuie sur le PRD v0.4 (index des projets, aplat coloré par projet au survol, WCAG 2.2 AA) et le territoire de marque v0.1 (retenue, clarté, soin du détail ; « le site s'efface derrière les images »). Planche de tendance : `docs/06-maquettes/moodboard.html`.
 
@@ -114,7 +114,7 @@ Ordinateur — accueil
 │ MANDOLINA            ≡ │                            │  logo et burger en noir,
 │                         │                            │  bande de 76 px au fond
 │▓Lutèce — Logo  Identité▓│   couverture du projet     │  du site ; liste 34rem
-│ PSWC           Identité │   survolé, entière, sur    │  au plus (40 %), image :
+│ PSWC           Identité │   survolé, plein cadre, sur│  au plus (40 %), image :
 │ FR Skates — …  Communic.│   toute la hauteur         │  le reste, de haut en bas
 │ …                       │                            │
 └────────────────────────┴────────────────────────────┘
@@ -149,7 +149,7 @@ Mobile — accueil
 - **Accueil « Index et image »** (choix de la cliente, 03/12/2026) :
   - à gauche, la **liste des projets** : nom en 700, discipline en petit dans une colonne qui commence toujours au même endroit (la colonne des noms fait 18rem) ; le projet survolé ou focalisé est **surligné à la couleur du bandeau**, texte blanc ;
   - la liste fait 34rem au plus (40 % de la largeur), juste de quoi tenir les noms et les disciplines ; l'image prend le reste (retour de la cliente du 09/12) ;
-  - à droite, la **couverture** du projet actif, **entière** (`object-fit: contain`), **sur toute la hauteur de l'écran**, sans rien par-dessus : le logo et le burger sont au-dessus de la liste (retour de la cliente du 09/12) ; elle change en fondu. Sans recadrage, une image paysage reste limitée par la largeur ;
+  - à droite, la **couverture** du projet actif, **en plein cadre** (`object-fit: cover`), **sur toute la hauteur de l'écran**, sans rien par-dessus : le logo et le burger sont au-dessus de la liste (retour de la cliente du 09/12) ; elle change en fondu. Elle remplit tout le cadre, sans bandes : une image très en paysage ou très en portrait est recadrée sur ses bords ;
   - sur mobile, la couverture passe au-dessus (62 % de la hauteur), la liste en dessous, sans les disciplines.
 - **Header : StaggeredMenu de Vue Bits** (choix de la cliente, 09/12/2026) : remplace le header de costamask.dev du 03/12/2026.
   - **Logotype, puis burger, en noir, sans fond**, sur une **bande au fond du site** (crème), de 60 px (téléphone) à 76 px (ordinateur) : le contenu passe dessous, le logo et le menu restent à part, « comme un header mais sans header » (retour de la cliente du 09/12). Le logotype suit la largeur de l'écran, de 28 à 44 px de haut, nettement plus gros que les noms de projets.
@@ -162,7 +162,7 @@ Mobile — accueil
 
 ## 6. Imagerie et icônes
 
-- **Images** : celles des projets, telles que fournies, entières sur l'accueil comme sur la page projet et dans la visionneuse. Aucun filtre, aucun effet (pas de zoom au survol, pas de noir et blanc). La pastille « agrandir » et le curseur loupe signalent qu'une image de la page projet s'ouvre en grand.
+- **Images** : celles des projets, telles que fournies, entières sur la page projet et dans la visionneuse ; sur l'accueil, la couverture remplit son cadre, quitte à être recadrée. Aucun filtre, aucun effet (pas de zoom au survol, pas de noir et blanc). La pastille « agrandir » et le curseur loupe signalent qu'une image de la page projet s'ouvre en grand.
 - **Icônes** : flèches précédent / suivant et « agrandir » (deux flèches vers les coins), dessinées en SVG au trait épais (page projet), et le burger du menu (trois traits qui se croisent en « × »). Couleur héritée.
 
 ---
