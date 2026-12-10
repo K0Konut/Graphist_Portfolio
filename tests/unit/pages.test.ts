@@ -32,7 +32,14 @@ describe('cheminDansLangue', () => {
 describe('cheminsAPreRendre', () => {
   it('pré-rend les projets publiés et seulement les pages uniques qui existent, en français seul', () => {
     expect(cheminsAPreRendre(contenu).sort()).toEqual(
-      ['/fr', '/fr/projets/a', '/fr/projets/b', '/fr/mentions-legales', '/fr/404'].sort(),
+      [
+        '/fr',
+        '/fr/projets/a',
+        '/fr/projets/b',
+        '/fr/contact',
+        '/fr/mentions-legales',
+        '/fr/404',
+      ].sort(),
     )
   })
 })

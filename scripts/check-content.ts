@@ -1,6 +1,6 @@
 /* Refuse une mise en ligne au contenu incomplet (architecture technique §4) : au moins un projet en français,
    champs obligatoires remplis, À propos et mentions légales publiés en français, aucun texte provisoire ni contenu
-   de démonstration. L'anglais peut manquer : ce qui n'est pas traduit n'apparaît pas sur le site anglais.
+   de démonstration. Contact est facultative : sans elle, son lien n'apparaît pas dans le menu. L'anglais peut manquer : ce qui n'est pas traduit n'apparaît pas sur le site anglais.
    Une couleur invalide n'arrête pas la mise en ligne : le site applique le gris par défaut (UX §7). */
 import { existsSync, readFileSync } from 'node:fs'
 import { estCouleurValide } from '../src/utils/aplat.ts'
@@ -33,7 +33,7 @@ for (const langue of LANGUES) {
         `Projet « ${slug} » : couleur « ${fields.couleur} » invalide (RRGGBB attendu, avec ou sans #), gris par défaut`,
       )
   }
-  for (const type of ['projets', 'a-propos', 'mentions-legales', 'book']) {
+  for (const type of ['projets', 'a-propos', 'contact', 'mentions-legales', 'book']) {
     const chemin = `content/${langue}/${type}.json`
     const texte = existsSync(chemin) ? readFileSync(chemin, 'utf8') : ''
     for (const marque of MARQUES_PROVISOIRES)

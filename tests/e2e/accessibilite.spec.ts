@@ -7,6 +7,7 @@ const pages = [
   '/fr/projets/jenlain',
   '/fr/projets/luminous-fichiers-techniques',
   '/fr/a-propos',
+  '/fr/contact',
   '/fr/mentions-legales',
   '/fr/404',
 ]
