@@ -1,6 +1,6 @@
 # Design system — Mandolina, graphiste
 
-Version 0.14 — 10/12/2026 — **statut : à valider** (v0.14 : trait sous la bande d'`AppHeader` quand il reçoit `couleurs` ; v0.13 : `ProjectIndex` laisse la couverture en `object-fit: cover`, plein cadre ; v0.12 : page projet « Cartel » : `ProjectPager` en liens texte, prop `couleurs` d'`AppHeader`, `--attente`, `--taille-titre-colonne` réduit, `--largeur-colonne*` retirés ; v0.11 : `AppHeader` avec burger, bande au fond du site et prop `pied` à la place des langues ; tokens `--largeur-liste`, `--entete-hauteur` et `--entete-logo` variables ; `ProjectIndex` à image pleine hauteur ; v0.10 : `AppHeader` d'après le StaggeredMenu de Vue Bits (GSAP), tokens du header de costamask.dev et `--gris-sur-bandeau` retirés, `ProjectIndex` à image plus grande ; v0.9 : `ProjectPager` opaque sous un trait dans la colonne, plus de barre fixe sur mobile ; v0.8 : `ProjectPager` en deux cases encadrées ; v0.7 : `ProjectViewer` moins zoomée et fermée au clic à côté, prop `couleur`, icône `agrandir`, pastille de la galerie ; v0.6 : jetons `--bandeau` et `--gris-sur-bandeau`, surlignage de l'index ; v0.5 : `ProjectViewer`, galerie en lignes, `ProjectPager` dans la colonne, `--fond` ; v0.4 : tokens de la page projet « Colonne fixe » ; v0.3 : `ProjectIndex` remplace le carrousel et la carte, header de costamask.dev à la place de l'île ; v0.2 : carrousel)
+Version 0.15 — 10/12/2026 — **statut : à valider** (v0.15 : `--bandeau` en cyan, texte noir sur le surlignage, numéros et survol du menu en `--gris` ; v0.14 : trait sous la bande d'`AppHeader` quand il reçoit `couleurs` ; v0.13 : `ProjectIndex` laisse la couverture en `object-fit: cover`, plein cadre ; v0.12 : page projet « Cartel » : `ProjectPager` en liens texte, prop `couleurs` d'`AppHeader`, `--attente`, `--taille-titre-colonne` réduit, `--largeur-colonne*` retirés ; v0.11 : `AppHeader` avec burger, bande au fond du site et prop `pied` à la place des langues ; tokens `--largeur-liste`, `--entete-hauteur` et `--entete-logo` variables ; `ProjectIndex` à image pleine hauteur ; v0.10 : `AppHeader` d'après le StaggeredMenu de Vue Bits (GSAP), tokens du header de costamask.dev et `--gris-sur-bandeau` retirés, `ProjectIndex` à image plus grande ; v0.9 : `ProjectPager` opaque sous un trait dans la colonne, plus de barre fixe sur mobile ; v0.8 : `ProjectPager` en deux cases encadrées ; v0.7 : `ProjectViewer` moins zoomée et fermée au clic à côté, prop `couleur`, icône `agrandir`, pastille de la galerie ; v0.6 : jetons `--bandeau` et `--gris-sur-bandeau`, surlignage de l'index ; v0.5 : `ProjectViewer`, galerie en lignes, `ProjectPager` dans la colonne, `--fond` ; v0.4 : tokens de la page projet « Colonne fixe » ; v0.3 : `ProjectIndex` remplace le carrousel et la carte, header de costamask.dev à la place de l'île ; v0.2 : carrousel)
 
 S'appuie sur la DA v0.4 (« Aplats » : tokens de couleur, typographie, motion, index et header) et l'architecture UX v0.4 (pages, index, états). Vitrine : `npm run dev`, puis `/design-system.html` (développement seulement, absente du build).
 
@@ -19,7 +19,7 @@ S'appuie sur la DA v0.4 (« Aplats » : tokens de couleur, typographie, motion, 
 
 | Famille | Jetons | Source |
 |---|---|---|
-| Couleurs | `--fond` (crème, fond des pages), `--blanc`, `--noir`, `--gris`, `--bandeau` (calques et accents du menu, surlignage de l'index), `--attente` (crème plus foncé, place d'une image de la page projet en chargement) ; l'aplat de chaque projet et son texte viennent de `aplat()` (seule source du gris par défaut) | DA §3, UX §7 |
+| Couleurs | `--fond` (crème, fond des pages), `--blanc`, `--noir`, `--gris`, `--bandeau` (calques du menu, surlignage de l'index ; jamais en texte), `--attente` (crème plus foncé, place d'une image de la page projet en chargement) ; l'aplat de chaque projet et son texte viennent de `aplat()` (seule source du gris par défaut) | DA §3, UX §7 |
 | Police et graisses | `--police` (Chivo Variable), `--graisse-texte` 400, `--graisse-intertitre` 700, `--graisse-titre` 800 | DA §4 |
 | Tailles | `--taille-legende`, `--taille-texte`, `--taille-intertitre`, `--taille-lien-menu` (`min(3.25rem, 12vw)`), `--taille-titre-projet` (pages de texte), `--taille-titre-colonne` (nom du projet dans le cartel, `clamp(1.75rem, 2.6vw, 2.5rem)`) et `--taille-accroche` (page projet) | DA §4 |
 | Interlignes | `--interligne-serre`, `--interligne-titre`, `--interligne-legende`, `--interligne-texte` | DA §4 |
@@ -83,9 +83,9 @@ Règle de la DA §3, testée sur les 17 couleurs de la cliente (`tests/unit/apla
 | État | Rendu |
 |---|---|
 | Fermé | Logotype puis burger (trois traits de 3 px, 26 × 17 px, cible de 44 px), en noir, sur la bande `--fond` |
-| Menu ouvert | Calques `--bandeau`, panneau `--fond` de largeur `calc(100% - var(--largeur-liste))`, toute la hauteur (toute la largeur sous 800 px) : liens en capitales (`--taille-lien-menu`, 800), numéros 01 et 02 en `--bandeau` ; mentions légales en pied (700, `--taille-intertitre`) ; croix à la place du burger |
+| Menu ouvert | Calques `--bandeau`, panneau `--fond` de largeur `calc(100% - var(--largeur-liste))`, toute la hauteur (toute la largeur sous 800 px) : liens en capitales (`--taille-lien-menu`, 800), numéros 01 et 02 en `--gris` ; mentions légales en pied (700, `--taille-intertitre`) ; croix à la place du burger |
 | Page en cours | Lien du menu souligné (4 px), mentions légales soulignées, `aria-current="page"` |
-| Survol d'un lien du menu | Texte en `--bandeau` |
+| Survol d'un lien du menu | Texte en `--gris` |
 | Focus | Contour noir ; dans le panneau, à l'intérieur du lien (sa ligne coupe ce qui dépasse) |
 
 - Clavier : le `<dialog>` modal piège le focus, qui va sur « Fermer » (la croix) à l'ouverture ; `Échap`, la croix, un lien du menu ou un clic à côté du panneau le referment, et le focus revient au burger. La mise en page le referme aussi à chaque changement de page.
@@ -119,7 +119,7 @@ Règle de la DA §3, testée sur les 17 couleurs de la cliente (`tests/unit/apla
 | État | Rendu |
 |---|---|
 | Au repos | Nom en noir, discipline à 70 % d'opacité |
-| Actif (survol, focus, ou dernier projet vu) | Surlignage `--bandeau` sur toute la ligne, texte blanc ; sa couverture est affichée, en plein cadre |
+| Actif (survol, focus, ou dernier projet vu) | Surlignage `--bandeau` sur toute la ligne, texte noir ; sa couverture est affichée, en plein cadre |
 | Mobile | Couverture au-dessus (62 % de la hauteur), liste en dessous, sans les disciplines |
 
 - Gestes : survol ou focus d'un lien = projet actif ; `↑` `↓` déplacent le focus dans la liste (sans boucler), en partant du lien focalisé ; au doigt (`hover: none`), le projet actif est celui qui passe en haut de la liste au défilement.
