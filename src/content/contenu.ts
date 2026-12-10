@@ -91,6 +91,19 @@ export const aPropos = (langue: Langue) =>
     'a-propos',
   )?.fields
 
+export const contact = (langue: Langue) =>
+  lire<
+    PageUnique<{
+      prenom: string
+      nom: string
+      titre: string
+      texte: TexteRiche
+      email: string
+      linkedin?: string | null
+      portfolio?: string | null
+    }>
+  >(langue, 'contact')?.fields
+
 export const mentions = (langue: Langue) =>
   lire<PageUnique<{ contenu: TexteRiche }>>(langue, 'mentions-legales')?.fields.contenu?.html
 
@@ -112,5 +125,6 @@ export function book(langue: Langue) {
 /** Le contenu publié tel que la table des pages le lit (changement de langue, hreflang) */
 export const contenuPublie: ContenuPublie = {
   slugs: (l) => projets(l).map((p) => p.slug),
-  existe: (l, type) => (type === 'a-propos' ? !!aPropos(l) : !!mentions(l)),
+  existe: (l, type) =>
+    !!{ 'a-propos': aPropos, contact, 'mentions-legales': mentions }[type](l),
 }

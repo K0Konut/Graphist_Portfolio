@@ -3,7 +3,7 @@
 import { useHead, useSeoMeta } from '@unhead/vue'
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { aPropos, contenuPublie, projets } from '../content/contenu'
+import { aPropos, contact, contenuPublie, projets } from '../content/contenu'
 import { textes } from '../content/textes'
 import { cheminDansLangue, LANGUE_PAR_DEFAUT, NON_INDEXEES } from '../router/pages'
 
@@ -38,6 +38,7 @@ export function useSeo() {
       accueil: undefined,
       projet: projet.value?.nom,
       aPropos: t.value.aPropos,
+      contact: t.value.pageContact,
       mentions: t.value.mentions,
       introuvable: t.value.introuvable.replace(/\.$/, ''),
     }[page.value]
@@ -55,6 +56,7 @@ export function useSeo() {
         aPropos: resume(
           `${aPropos(langue.value)?.accroche ?? ''} ${aPropos(langue.value)?.presentation?.html ?? ''}`,
         ),
+        contact: resume(contact(langue.value)?.texte?.html),
         mentions: undefined,
         introuvable: undefined,
       })[page.value],

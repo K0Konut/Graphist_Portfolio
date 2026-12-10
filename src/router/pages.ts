@@ -10,6 +10,7 @@ export const PAGES = {
   accueil: { fr: '/fr' },
   projet: { fr: '/fr/projets/:slug' },
   aPropos: { fr: '/fr/a-propos' },
+  contact: { fr: '/fr/contact' },
   mentions: { fr: '/fr/mentions-legales' },
   introuvable: { fr: '/fr/404' },
 } as const
@@ -25,7 +26,7 @@ export const chemin = (page: Page, langue: Langue, slug = '') =>
 /** Ce que la table doit savoir du contenu publié, au build (fichiers) comme dans le navigateur (contenu.ts) */
 export interface ContenuPublie {
   slugs: (l: Langue) => string[]
-  existe: (l: Langue, type: 'a-propos' | 'mentions-legales') => boolean
+  existe: (l: Langue, type: 'a-propos' | 'contact' | 'mentions-legales') => boolean
 }
 
 /** L'adresse de la page, si elle existe : un projet ou une page unique peut ne pas être publié. */
@@ -34,6 +35,7 @@ export function cheminDansLangue(contenu: ContenuPublie, page: Page, l: Langue, 
     accueil: true,
     projet: contenu.slugs(l).includes(slug),
     aPropos: contenu.existe(l, 'a-propos'),
+    contact: contenu.existe(l, 'contact'),
     mentions: contenu.existe(l, 'mentions-legales'),
     introuvable: true,
   }[page]
