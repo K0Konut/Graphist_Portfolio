@@ -78,7 +78,7 @@ const contenu = {
       nom: 'Langlois-Berthelot',
       titre: 'Graphiste senior',
       texte: {
-        html: "<p><strong>Texte provisoire.</strong> Identité visuelle, packaging, édition : je conçois des images qui servent un propos, pour des clubs, des marques et des studios.</p><p>Un projet, une question ? Écrivez-moi, je réponds sous quelques jours.</p>",
+        html: '<p><strong>Texte provisoire.</strong> Identité visuelle, packaging, édition : je conçois des images qui servent un propos, pour des clubs, des marques et des studios.</p><p>Un projet, une question ? Écrivez-moi, je réponds sous quelques jours.</p>',
       },
       email: 'adresse@exemple.fr',
       linkedin: 'https://www.linkedin.com/',

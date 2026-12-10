@@ -125,6 +125,5 @@ export function book(langue: Langue) {
 /** Le contenu publié tel que la table des pages le lit (changement de langue, hreflang) */
 export const contenuPublie: ContenuPublie = {
   slugs: (l) => projets(l).map((p) => p.slug),
-  existe: (l, type) =>
-    !!{ 'a-propos': aPropos, contact, 'mentions-legales': mentions }[type](l),
+  existe: (l, type) => !!{ 'a-propos': aPropos, contact, 'mentions-legales': mentions }[type](l),
 }
