@@ -1,6 +1,6 @@
 # Design system — Mandolina, graphiste
 
-Version 0.12 — 09/12/2026 — **statut : à valider** (v0.12 : page projet « Cartel » : `ProjectPager` en liens texte, prop `couleurs` d'`AppHeader`, `--attente`, `--taille-titre-colonne` réduit, `--largeur-colonne*` retirés ; v0.11 : `AppHeader` avec burger, bande au fond du site et prop `pied` à la place des langues ; tokens `--largeur-liste`, `--entete-hauteur` et `--entete-logo` variables ; `ProjectIndex` à image pleine hauteur ; v0.10 : `AppHeader` d'après le StaggeredMenu de Vue Bits (GSAP), tokens du header de costamask.dev et `--gris-sur-bandeau` retirés, `ProjectIndex` à image plus grande ; v0.9 : `ProjectPager` opaque sous un trait dans la colonne, plus de barre fixe sur mobile ; v0.8 : `ProjectPager` en deux cases encadrées ; v0.7 : `ProjectViewer` moins zoomée et fermée au clic à côté, prop `couleur`, icône `agrandir`, pastille de la galerie ; v0.6 : jetons `--bandeau` et `--gris-sur-bandeau`, surlignage de l'index ; v0.5 : `ProjectViewer`, galerie en lignes, `ProjectPager` dans la colonne, `--fond` ; v0.4 : tokens de la page projet « Colonne fixe » ; v0.3 : `ProjectIndex` remplace le carrousel et la carte, header de costamask.dev à la place de l'île ; v0.2 : carrousel)
+Version 0.13 — 10/12/2026 — **statut : à valider** (v0.13 : `ProjectIndex` laisse la couverture en `object-fit: cover`, plein cadre ; v0.12 : page projet « Cartel » : `ProjectPager` en liens texte, prop `couleurs` d'`AppHeader`, `--attente`, `--taille-titre-colonne` réduit, `--largeur-colonne*` retirés ; v0.11 : `AppHeader` avec burger, bande au fond du site et prop `pied` à la place des langues ; tokens `--largeur-liste`, `--entete-hauteur` et `--entete-logo` variables ; `ProjectIndex` à image pleine hauteur ; v0.10 : `AppHeader` d'après le StaggeredMenu de Vue Bits (GSAP), tokens du header de costamask.dev et `--gris-sur-bandeau` retirés, `ProjectIndex` à image plus grande ; v0.9 : `ProjectPager` opaque sous un trait dans la colonne, plus de barre fixe sur mobile ; v0.8 : `ProjectPager` en deux cases encadrées ; v0.7 : `ProjectViewer` moins zoomée et fermée au clic à côté, prop `couleur`, icône `agrandir`, pastille de la galerie ; v0.6 : jetons `--bandeau` et `--gris-sur-bandeau`, surlignage de l'index ; v0.5 : `ProjectViewer`, galerie en lignes, `ProjectPager` dans la colonne, `--fond` ; v0.4 : tokens de la page projet « Colonne fixe » ; v0.3 : `ProjectIndex` remplace le carrousel et la carte, header de costamask.dev à la place de l'île ; v0.2 : carrousel)
 
 S'appuie sur la DA v0.4 (« Aplats » : tokens de couleur, typographie, motion, index et header) et l'architecture UX v0.4 (pages, index, états). Vitrine : `npm run dev`, puis `/design-system.html` (développement seulement, absente du build).
 
@@ -99,7 +99,7 @@ Règle de la DA §3, testée sur les 17 couleurs de la cliente (`tests/unit/apla
 
 ### `ProjectImage`
 
-- Props : `src`, `alt`, `couleur` (aplat), `largeur`, `hauteur`, `remplir` (remplit son parent : l'index la passe en `object-fit: contain` et en couleur transparente), `srcset`, `sizes`, `chargement` (`lazy` par défaut).
+- Props : `src`, `alt`, `couleur` (aplat), `largeur`, `hauteur`, `remplir` (remplit son parent en `object-fit: cover`, recadrée si besoin ; l'index la passe en couleur transparente), `srcset`, `sizes`, `chargement` (`lazy` par défaut).
 - États :
 
 | État | Rendu |
@@ -111,7 +111,7 @@ Règle de la DA §3, testée sur les 17 couleurs de la cliente (`tests/unit/apla
 
 ### `ProjectIndex`
 
-- Rôle : l'accueil « Index et image » (UX §5) : la liste des projets à gauche (`--largeur-liste` : 34rem au plus, 40 % de la largeur), la couverture du projet actif à droite, entière, sur toute la hauteur de l'écran (ordinateur ; le header ne passe pas dessus). La liste défile sous la bande du header, sans barre de défilement visible (molette, doigt, flèches). Remplit son parent : la page lui donne la hauteur de l'écran.
+- Rôle : l'accueil « Index et image » (UX §5) : la liste des projets à gauche (`--largeur-liste` : 34rem au plus, 40 % de la largeur), la couverture du projet actif à droite, en plein cadre (recadrée si besoin), sur toute la hauteur de l'écran (ordinateur ; le header ne passe pas dessus). La liste défile sous la bande du header, sans barre de défilement visible (molette, doigt, flèches). Remplit son parent : la page lui donne la hauteur de l'écran.
 - Props : `projets` (`{ href, nom, discipline, image }[]`, déjà triés par « Ordre »), `label` (« Projets »). `v-model:actif` (index du projet montré) : la page s'en sert pour revenir sur le dernier projet vu.
 - Structure : une liste `ul` de liens (nom en 700, discipline en petit) et, à côté, toutes les couvertures empilées, `aria-hidden` (la liste décrit déjà chaque projet). La colonne des noms fait 18rem : les disciplines commencent toujours au même endroit.
 - États :
@@ -119,7 +119,7 @@ Règle de la DA §3, testée sur les 17 couleurs de la cliente (`tests/unit/apla
 | État | Rendu |
 |---|---|
 | Au repos | Nom en noir, discipline à 70 % d'opacité |
-| Actif (survol, focus, ou dernier projet vu) | Surlignage `--bandeau` sur toute la ligne, texte blanc ; sa couverture est affichée, entière |
+| Actif (survol, focus, ou dernier projet vu) | Surlignage `--bandeau` sur toute la ligne, texte blanc ; sa couverture est affichée, en plein cadre |
 | Mobile | Couverture au-dessus (62 % de la hauteur), liste en dessous, sans les disciplines |
 
 - Gestes : survol ou focus d'un lien = projet actif ; `↑` `↓` déplacent le focus dans la liste (sans boucler), en partant du lien focalisé ; au doigt (`hover: none`), le projet actif est celui qui passe en haut de la liste au défilement.

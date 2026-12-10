@@ -72,7 +72,7 @@ function defiler() {
         class="couverture"
         :class="{ actif: i === actif }"
       >
-        <!-- Couleur transparente : l'image est entière (contain), l'aplat ferait des bandes autour -->
+        <!-- Couleur transparente : l'image recouvre tout le cadre (cover) -->
         <ProjectImage
           v-bind="projet.image"
           alt=""
@@ -145,7 +145,7 @@ function defiler() {
   overflow: hidden;
 }
 
-/* La couverture entière, sans recadrage, sur toute la hauteur de l'écran (retour de la cliente du 09/12) */
+/* La couverture remplit tout le cadre, sur toute la hauteur de l'écran, quitte à être recadrée (ProjectImage `remplir`) */
 .couverture {
   position: absolute;
   inset: 0;
@@ -155,10 +155,6 @@ function defiler() {
 
 .couverture.actif {
   opacity: 1;
-}
-
-.couverture :deep(img) {
-  object-fit: contain;
 }
 
 /* Mouvement réduit : le surlignage apparaît d'un coup au lieu de balayer la ligne (DA §7) */
