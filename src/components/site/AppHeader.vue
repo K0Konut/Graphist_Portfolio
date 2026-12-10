@@ -116,7 +116,7 @@ const clic = (e: MouseEvent) => {
 
 <template>
   <a class="evitement" href="#contenu">{{ evitementLabel }}</a>
-  <header class="entete" :style="teinte">
+  <header class="entete" :class="{ trait: couleurs }" :style="teinte">
     <a class="cible nom" :href="accueilHref"><SiteLogo :label="logoLabel" /></a>
     <button
       class="cible bouton"
@@ -228,6 +228,12 @@ header.entete {
   pointer-events: auto;
   background: var(--entete-fond, var(--fond));
   color: var(--entete-texte, var(--noir));
+}
+
+/* Page projet : un trait sépare la bande de la colonne, comme celui au-dessus de précédent / suivant
+   (retour de la cliente du 10/12) */
+header.trait {
+  border-bottom: 1.5px solid currentColor;
 }
 
 /* Copie de la rangée dans le menu ouvert : à gauche du panneau, elle passe sur la bande ; sous 800 px, sur le panneau crème */
