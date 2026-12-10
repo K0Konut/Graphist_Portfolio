@@ -391,7 +391,7 @@ header.trait {
 
 .lien:hover,
 .pied:hover {
-  color: var(--bandeau);
+  color: var(--gris);
 }
 
 .lien[aria-current] .lien-texte {
@@ -407,7 +407,7 @@ header.trait {
   font-size: var(--taille-legende);
   font-weight: var(--graisse-texte);
   letter-spacing: 0;
-  color: var(--bandeau);
+  color: var(--gris);
 }
 
 .pied {

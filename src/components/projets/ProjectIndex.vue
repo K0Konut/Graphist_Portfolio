@@ -122,7 +122,6 @@ function defiler() {
 
 .projet.actif {
   background-size: 100% 100%;
-  color: var(--blanc);
   transition:
     background-size var(--duree-standard) var(--ease-signature),
     color var(--duree-standard) var(--ease-signature);
