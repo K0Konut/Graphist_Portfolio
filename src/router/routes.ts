@@ -1,7 +1,7 @@
 /* Routes du site (architecture technique §3), construites depuis la table des pages. Les pages reçoivent leur
    contenu en props : elles ne savent rien du routeur ni de Dashility. */
 import type { RouteRecordRaw } from 'vue-router'
-import { aPropos, book, mentions, projets } from '../content/contenu'
+import { aPropos, book, contact, mentions, projets } from '../content/contenu'
 import { textes } from '../content/textes'
 import { chemin, LANGUES, PAGES, type Langue } from './pages'
 
@@ -13,6 +13,7 @@ declare module 'vue-router' {
 }
 
 const AboutPage = () => import('../pages/AboutPage.vue')
+const ContactPage = () => import('../pages/ContactPage.vue')
 const HomePage = () => import('../pages/HomePage.vue')
 const ProjectPage = () => import('../pages/ProjectPage.vue')
 const TextPage = () => import('../pages/TextPage.vue')
@@ -75,6 +76,18 @@ function routesDe(l: Langue): RouteRecordRaw[] {
         ...aPropos(l),
         presentation: aPropos(l)?.presentation?.html ?? '',
         book: book(l),
+      }),
+    },
+    {
+      path: PAGES.contact[l],
+      component: ContactPage,
+      meta: { langue: l, page: 'contact' },
+      beforeEnter: () => !!contact(l) || versIntrouvable,
+      props: () => ({
+        t,
+        ...contact(l),
+        texte: contact(l)?.texte?.html ?? '',
+        cv: book(l),
       }),
     },
     {

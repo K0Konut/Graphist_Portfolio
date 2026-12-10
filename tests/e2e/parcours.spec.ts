@@ -74,6 +74,10 @@ test('le menu garde le focus, se ferme avec Échap, montre la page en cours et m
   await menu.getByRole('link', { name: 'À propos' }).click()
   await expect(page).toHaveURL('/fr/a-propos')
 
+  await bouton.click()
+  await menu.getByRole('link', { name: 'Contact' }).click()
+  await expect(page).toHaveURL('/fr/contact')
+
   // Mentions légales, en pied du panneau
   await bouton.click()
   await menu.getByRole('link', { name: 'Mentions légales' }).click()

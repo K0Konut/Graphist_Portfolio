@@ -1,5 +1,5 @@
 /* Refuse une mise en ligne au contenu incomplet (architecture technique §4) : au moins un projet en français,
-   champs obligatoires remplis, À propos et mentions légales publiés en français, aucun texte provisoire ni contenu
+   champs obligatoires remplis, À propos, Contact et mentions légales publiés en français, aucun texte provisoire ni contenu
    de démonstration. L'anglais peut manquer : ce qui n'est pas traduit n'apparaît pas sur le site anglais.
    Une couleur invalide n'arrête pas la mise en ligne : le site applique le gris par défaut (UX §7). */
 import { existsSync, readFileSync } from 'node:fs'
@@ -12,7 +12,7 @@ const avertissements: string[] = []
 const lire = (chemin: string) =>
   existsSync(chemin) ? (JSON.parse(readFileSync(chemin, 'utf8')) as unknown) : undefined
 
-for (const type of ['projets', 'a-propos', 'mentions-legales'])
+for (const type of ['projets', 'a-propos', 'contact', 'mentions-legales'])
   if (!existsSync(`content/fr/${type}.json`))
     problemes.push(
       `content/fr/${type}.json manquant : publier « ${type} » dans Dashility, puis npm run contenu`,
@@ -33,7 +33,7 @@ for (const langue of LANGUES) {
         `Projet « ${slug} » : couleur « ${fields.couleur} » invalide (RRGGBB attendu, avec ou sans #), gris par défaut`,
       )
   }
-  for (const type of ['projets', 'a-propos', 'mentions-legales', 'book']) {
+  for (const type of ['projets', 'a-propos', 'contact', 'mentions-legales', 'book']) {
     const chemin = `content/${langue}/${type}.json`
     const texte = existsSync(chemin) ? readFileSync(chemin, 'utf8') : ''
     for (const marque of MARQUES_PROVISOIRES)

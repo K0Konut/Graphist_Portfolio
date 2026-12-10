@@ -14,8 +14,10 @@ const langue = computed(() => route.meta.langue ?? LANGUE_PAR_DEFAUT)
 const t = computed(() => textes[langue.value])
 useSeo()
 
-// Page projet : la bande du header prend les couleurs de la colonne (maquette Cartel), dès le pré-rendu
+// Page projet : la bande du header prend les couleurs de la colonne (maquette Cartel), dès le pré-rendu.
+// Contact : celles du site, pour le trait sous la bande (croquis de la cliente du 10/12)
 const couleurs = computed(() => {
+  if (route.meta.page === 'contact') return { fond: 'var(--fond)', texte: 'var(--noir)' }
   if (route.meta.page !== 'projet') return undefined
   const p = projets(langue.value).find((p) => p.slug === route.params.slug)
   if (!p) return undefined
@@ -40,6 +42,11 @@ const couleurs = computed(() => {
         href: chemin('aPropos', langue),
         label: t.aPropos,
         courant: route.meta.page === 'aPropos',
+      },
+      {
+        href: chemin('contact', langue),
+        label: t.pageContact,
+        courant: route.meta.page === 'contact',
       },
     ]"
     :pied="{

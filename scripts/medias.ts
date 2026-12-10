@@ -3,7 +3,7 @@
 export const ORIGIN = 'https://dashility.costamask.dev'
 
 /** Les types de l'espace Mandolina, par leur clé dans Structure (architecture technique §4) */
-export const TYPES = ['projets', 'a-propos', 'mentions-legales', 'book'] as const
+export const TYPES = ['projets', 'a-propos', 'contact', 'mentions-legales', 'book'] as const
 
 /** Remplace les adresses des médias de Dashility par leur chemin dans le site (`/medias/<id>/<fichier>`) :
     la CSP reste en `img-src 'self'`. Renvoie aussi les fichiers à télécharger, chemin local → adresse. */
